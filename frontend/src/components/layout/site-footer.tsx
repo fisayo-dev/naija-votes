@@ -52,9 +52,9 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="container-page flex flex-col gap-2 border-t py-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+      <div className="container-page flex flex-col gap-2 border-t py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
         <span>© 2026 NaijaVotes</span>
-        <span>Candidate data: INEC final lists, photos via Wikipedia</span>
+        <span>Built by <Link className="hover:underline text-foreground font-bold" target="__blank" href="https://fisayobadina.vercel.app">Fisayo Obadina</Link></span>
       </div>
     </footer>
   );
