@@ -70,7 +70,7 @@ async function VoteSteps() {
 export default function VotePage() {
   return (
     <section className="container-page max-w-3xl py-14 sm:py-20">
-      <h1 className="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">Your ballot</h1>
+      <h1 className="text-5xl font-extralight tracking-[-0.04em] sm:text-6xl">Your ballot</h1>
       <Suspense fallback={<div className="mt-12 h-80 rounded-[2rem] bg-muted/50" />}>
         <VoteSteps />
       </Suspense>

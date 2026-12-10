@@ -34,7 +34,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify"
 
   return (
     <>
-      <h1 className="text-5xl font-semibold tracking-[-0.04em]">{view.title}</h1>
+      <h1 className="text-5xl font-extralight tracking-[-0.04em]">{view.title}</h1>
       <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{view.body}</p>
       <div className="mt-10">
         {outcome.status === "approved" ? (

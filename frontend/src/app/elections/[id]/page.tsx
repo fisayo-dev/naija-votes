@@ -60,7 +60,7 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
         ← All ballots
       </Link>
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="text-5xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+        <h1 className="text-5xl font-extralight leading-[0.98] tracking-[-0.04em] sm:text-6xl">
           {election.type === "presidential" ? "President" : election.state}
           <span className="block text-muted-foreground">
             {election.type === "presidential" ? "2027" : "Governor 2027"}

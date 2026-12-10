@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /** The mark: an "N" whose last stroke rises into a tick. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-8", className)}>
+    <svg viewBox="0 0 32 32" aria-hidden className={cn("block size-8 shrink-0 overflow-visible", className)}>
       <circle cx="16" cy="16" r="16" className="fill-primary" />
       <path
         d="M9.5 22V10.5L19 21l4.5-11"

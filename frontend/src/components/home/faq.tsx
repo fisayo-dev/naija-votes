@@ -35,7 +35,7 @@ export function Faq() {
   return (
     <section id="faq" className="container-page scroll-mt-24 border-t py-20 lg:py-28">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
+        <h2 className="text-4xl font-extralight leading-[1.02] tracking-[-0.035em] sm:text-5xl">
           Questions,
           <br />
           answered.

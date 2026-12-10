@@ -1,0 +1,42 @@
+name: API CI
+
+on:
+  pull_request:
+    paths: ["api/**", ".github/workflows/api-*.yml"]
+  push:
+    branches-ignore: [main]
+    paths: ["api/**", ".github/workflows/api-*.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Schema changes have a committed migration
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci # generate doesn't connect
+        run: |
+          npx drizzle-kit generate
+          if [ -n "$(git status --porcelain drizzle)" ]; then
+            echo "::error::src/db/schema changed without a migration. Run 'npm run db:generate' in api/ and commit drizzle/."
+            git status --porcelain drizzle
+            exit 1
+          fi
