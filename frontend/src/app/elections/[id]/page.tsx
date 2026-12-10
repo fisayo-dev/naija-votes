@@ -76,7 +76,7 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
       <div className="mt-12">
         <CandidateResults electionId={id} initial={firstPage} parties={getParties()} />
       </div>
-      <p className="mt-6 text-xs text-muted-foreground">Source: {election.source}. Simulation only.</p>
+      <p className="mt-6 text-xs text-center text-muted-foreground">Source: {election.source}. Simulation only.</p>
     </section>
   );
 }
