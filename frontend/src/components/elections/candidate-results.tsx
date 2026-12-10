@@ -47,7 +47,7 @@ export function CandidateResults({
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="flex text-center items-center justify-center gap-x-6 gap-y-2">
         <div>
           {title && <h2 className="text-lg font-semibold tracking-tight">{title}</h2>}
           <p className="text-sm text-muted-foreground">

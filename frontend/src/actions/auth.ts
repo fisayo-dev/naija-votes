@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { api, ApiError } from "@/lib/api";
-import { clearSession, setSessionToken } from "@/lib/session";
+import { clearSession, getSessionToken, setSessionToken } from "@/lib/session";
 import type { ActionState, User } from "@/types/user";
 
 const name = z
@@ -68,6 +68,9 @@ export async function login(_: ActionState, formData: FormData) {
 }
 
 export async function logout() {
+  const token = await getSessionToken();
+  // Revoke the session server-side too; the cookie goes either way.
+  if (token) await api("/auth/logout", { method: "POST", token }).catch(() => {});
   await clearSession();
   redirect("/");
 }
