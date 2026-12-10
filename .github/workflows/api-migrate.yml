@@ -1,0 +1,50 @@
+name: Migrate database
+
+# Production: runs on every push/merge to main that touches the schema or migrations.
+# Development: run it by hand from the Actions tab (Run workflow -> development).
+on:
+  push:
+    branches: [main]
+    paths: ["api/drizzle/**", "api/src/db/schema/**"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Which database to migrate
+        type: choice
+        options: [development, production]
+        default: development
+
+permissions:
+  contents: read
+
+# Never run two migrations against the same database at once.
+concurrency:
+  group: migrate-${{ github.event.inputs.environment || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    # Each GitHub environment holds its own DATABASE_URL secret.
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - name: Refuse to migrate when the schema has no committed migration
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+        run: |
+          npx drizzle-kit generate
+          test -z "$(git status --porcelain drizzle)" || { echo "::error::Uncommitted migration. Run 'npm run db:generate'."; exit 1; }
+      - name: Apply migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx drizzle-kit migrate
