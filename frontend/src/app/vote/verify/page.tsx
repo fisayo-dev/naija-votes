@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Button } from "@/components/ui/button";
+import { VerifyButton } from "@/components/vote/verify-button";
+import { api, ApiError } from "@/lib/api";
+import { requireUser } from "@/lib/session";
+
+export const metadata: Metadata = { title: "Verification", robots: { index: false } };
+
+type Outcome = { status: "approved" | "declined" | "in_review" | "pending"; reason?: string; state?: string | null };
+
+/** Didit redirects here with ?verificationSessionId=…; the API confirms the decision server-to-server. */
+async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify">["searchParams"] }) {
+  const { token } = await requireUser("/vote");
+  const sp = await searchParams;
+  const sessionId = typeof sp.verificationSessionId === "string" ? sp.verificationSessionId : null;
+
+  let outcome: Outcome;
+  try {
+    outcome = sessionId
+      ? await api<Outcome>("/verification/complete", { method: "POST", token, body: { sessionId } })
+      : { status: "declined", reason: "We didn't get a verification session back from Didit." };
+  } catch (e) {
+    outcome = { status: "declined", reason: e instanceof ApiError ? e.message : "Verification failed." };
+  }
+
+  const view = {
+    approved: { title: "You're verified", body: outcome.state ? `Your card is registered in ${outcome.state} State.` : "Your card checks out." },
+    in_review: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
+    pending: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
+    declined: { title: "We couldn't verify you", body: outcome.reason ?? "The card or selfie didn't pass. Good light and a flat card usually fix it." },
+  }[outcome.status];
+
+  return (
+    <>
+      <h1 className="text-5xl font-semibold tracking-[-0.04em]">{view.title}</h1>
+      <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{view.body}</p>
+      <div className="mt-10">
+        {outcome.status === "approved" ? (
+          <Button asChild size="lg"><Link href="/vote">Continue to your ballot</Link></Button>
+        ) : outcome.status === "declined" ? (
+          <VerifyButton label="Try again" />
+        ) : (
+          <Button asChild size="lg" variant="outline"><Link href="/vote">Back to your ballot</Link></Button>
+        )}
+      </div>
+    </>
+  );
+}
+
+export default function VerifyPage(props: PageProps<"/vote/verify">) {
+  return (
+    <section className="container-page max-w-3xl py-20 sm:py-28">
+      <Suspense fallback={<p className="text-lg text-muted-foreground">Checking your verification…</p>}>
+        <Result searchParams={props.searchParams} />
+      </Suspense>
+    </section>
+  );
+}

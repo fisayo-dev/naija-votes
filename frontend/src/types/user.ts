@@ -1,0 +1,17 @@
+export type User = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  /** True once Didit has approved the voter's card / ID scan. */
+  verified: boolean;
+  /** State on the verified document; decides which governorship race they can vote in. */
+  state: string | null;
+  /** Election ids this user has already voted in. */
+  votedIn: string[];
+};
+
+export type ActionState = {
+  error?: string;
+  fieldErrors?: Partial<Record<string, string>>;
+} | null;

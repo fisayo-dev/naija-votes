@@ -1,0 +1,5518 @@
+{
+  "Abia": [
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Umezurike Doris Uzumma",
+        "age": 39,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Chionye Nnabugwu Chukwudi",
+        "age": 42,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Kalu Kalu Agu",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Alozie Ogadinma Darlington",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Ikechukwu George Nwachukwu",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Obasi Rossy Emmanuel",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Opah Eric Chinemeucheya",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Egbe Godswill Agu",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Ijioma Uchechukwu Charles",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ehiemere Augustine Chinonye",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Umunnah Victor Jireh",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwosu Emmanuella Nnenna",
+        "age": 54,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Ijioma Nwokoro Ijioma",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwoloki Lucky Eze",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Otti Alex Chioma",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Emetu Ikechukwu Lekwachi",
+        "age": 42,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ogah Iroetugo Ndubuisi",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Alaribe Bright Medozie",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Leo Onyekwere",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Uchenna Oleh",
+        "age": 48,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Anthony Kelechi Apugo",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwokoji Chris Nwaobilor",
+        "age": 42,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Jerry Jerry",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nathaniel Ngozi Oyedia",
+        "age": 38,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Anosike Kelechi",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Amah Abraham Nnanna",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Obasi Uba Ekeagbara",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Atuzie Loveday",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Onukwue Prince Chibunna",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abalogu Doris Odochi",
+        "age": 42,
+        "gender": "F"
+      }
+    }
+  ],
+  "Adamawa": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Cholli Yahaya",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yunusa Peter",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Dawa Philip B",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdulkadir Mohammed",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Hussaini Sulaiman Tahir",
+        "age": 71,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Calvin Yusuf Pelene",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Modibbo Hammantukur Ribadu",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aguwa Kevin Iliya",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Umaru Babangida Bajabure",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Zakariya Suzana",
+        "age": 42,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Aminu Ahmed Galadima",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Adamu Dali Kamale",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Bashir Suleiman Alhaji",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Leneke Elliot Jesmiel",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Abdulrahman Bashir Haske",
+        "age": 36,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Onatola Morakinyo Safriel",
+        "age": 57,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Aliyu Suleiman",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Emmanuel Ibrahim",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Tame Vadlya Tizhe",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ali Amina Muhammad",
+        "age": 46,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Ishaku Elisha Cliff",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jauro Faruk Sanusi",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Dahiru Aishatu Ahmed",
+        "age": 55,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Dominic Emmanuel Mapeo",
+        "age": 55,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Bundi Ahmadu Pius",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Abubakar",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Samuel Faith Monday",
+        "age": 41,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Usman Hassan",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Vunobolki Maurice Michael",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Wambai Abubakar Mahmud",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Nathaniel Christopher Osim",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Rufai Ahmad",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Theman Wafarninyi",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abba Ahmed Sudi",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Alahirah Maimako",
+        "age": 68,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adamu Abdullahi",
+        "age": 44,
+        "gender": "M"
+      }
+    }
+  ],
+  "Akwa Ibom": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Akpan Ignatius Cyril",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Essien Mfon Bassey",
+        "age": 52,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Otong Edidiong Effiong",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Etto Maikhael Bassey",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Udoh Stephen Mfon",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Anthony Emem Frank",
+        "age": 42,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "John James Akpanudoedehe",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nsien Mkpombuk Tommy",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Archibong Inimbom Nsikak",
+        "age": 39,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Ekerette Solomon",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Eno Umo Bassey",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Eyakenyi Akon Etim",
+        "age": 66,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Jimmy Stella Monday",
+        "age": 41,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Akpaetor Augustine Augustine",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Udokpan Nsidibe Sampson",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Uttah Udoibe Idorcnyin",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Umoh Emem",
+        "age": 36,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Nene Okon Ekpo",
+        "age": 38,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Ekpenyong Akaninyene Efiong",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ufot Akaninyene Sunday",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Akpan Jeremiah Udoh",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Afahameh Effiong Okon",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Mbaba Michael Bush",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mathew Salome Ignatius",
+        "age": 56,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Enyong Michael Okon",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Owoh Nnamdie Brown",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Akpan Michael Udo",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Orok Asuquo Ekpeyong",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Inemesit Edem Akpan",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Okodi Josephine Ntukenyin",
+        "age": 36,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Ekong Mfon Udo",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "James Abraham Okon",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Brownson Ibanga Akpan",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jonathan Philomena Joe",
+        "age": 42,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "George Mfonobong Edet",
+        "age": 45,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bassey Samuel Emmanuel Jimmy",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Effiong Asuomo Rosemary",
+        "age": 49,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Bassey-Esang Eti Effiong",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Umo Blessing Okon",
+        "age": 48,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Ebienang Bassey Udo",
+        "age": 66,
+        "gender": "M"
+      }
+    }
+  ],
+  "Bauchi": [
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Adamu Abdullahi",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Imam Shehu",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Halliru Dauda Jika",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sama'ila Mohammed Kabir",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Shehu Jinda Yunusa",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Badia Lawan",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Abubakar Mohammed Abdullahi",
+        "age": 69,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mustapha Farouk",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Naziru Usman",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aminu Mohammed Kabiru",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Adamu Yakubu",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Babamaji Mahmood",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Abdulhamid Kabiru Shuwa",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yunusa Mamuda",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Aliyu Idris Muhammad",
+        "age": 36,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samako Yilkat",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Kashim Ibrahim Muhammad",
+        "age": 65,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Tata Alhaji",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Haruna Muhammad Ningi",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shehu Usman Abdu",
+        "age": 70,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Zaharaddin Muhammad Muhammad",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Kabiru",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Adamu Usman Ahmed",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Alin Bababa Abdulkadir",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Umar Shehu Buba",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aliyu Tijjani Mohammed",
+        "age": 55,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Aliyu Umar A.g",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bello Buhari",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Babageidam Lami",
+        "age": 56,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Aliyu Shafiu Garba",
+        "age": 35,
+        "gender": "M"
+      }
+    }
+  ],
+  "Benue": [
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Hembe Iorwase Herman",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abba John Abba",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Nyibiam Kwaghshir",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abu Adanu",
+        "age": 33,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Alia Hyacinth Iormem",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ode Samuel",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Adagba D. Iorhen",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Alade Ojonugwa Martha",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Ujah Mercy Engole",
+        "age": 43,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Gwanger Samuel Kavnen",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Ochenehi Dominic",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Omeji Ochoechi",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Byuan Mathias Terwase",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Obetta Juliana",
+        "age": 53,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Shija Terhemba",
+        "age": 65,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Edoh Raymond",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Wombo Terese Paul",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ogbu Pius Ogbu",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Aondoakaa Michael Kaase",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ogbenjuwa Oyije",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Chenge Roseline Ada",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ibu Emmanuel Gwaza",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Ogbe Simon Ocheme",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Gboko Robert",
+        "age": 41,
+        "gender": "M"
+      }
+    }
+  ],
+  "Borno": [
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Goni Bulama",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ibrahim Garba",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Babagana Buhari",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Biu Abdulmalik Bulama",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Monguno Rufai Alhaji",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Fatima Umar",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Gubio Alhaji Mustapha",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Isa Ali Abdullahi",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Ahmad Tijjani Isah",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bala Usman",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Garga Bukar",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Karub Jidda",
+        "age": 51,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Konto Umar",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mamman Habu",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ibrahim Sanusi Kashim",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ali Bala Abubakar",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Muhammad Bukar",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ahmodu Sheriff",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Mustapha Umar Mustapha",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Isah Biu",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Abba-Gana Ibrahim Baba",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mustapha Aliyu Maina Ibrahim",
+        "age": 76,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Abba Alhaji Modu",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Abubakar Maikobi",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Abdulhakeem Muhammad",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sulum Adam Modu",
+        "age": 60,
+        "gender": "M"
+      }
+    }
+  ],
+  "Cross River": [
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Ali Patrick",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ashipu Joseph Agaba",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Joelyne Ita Hogan-Bassey",
+        "age": 39,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Obeten Etta Onen",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Otu Bassey Edet",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Odey Peter Agbe",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Esege Ntami Nkanu",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umeren Prince Emmanuel",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Nya Basil Bassey",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oshaka Mathias Egba",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Obu Ogar Osim",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Unoh Ikoh",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Chigbe Chioma Vivian",
+        "age": 46,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Etim Offiong Effiong",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Archibong Arthur Javis",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Eba Alphonsus Ogar",
+        "age": 51,
+        "gender": "M"
+      }
+    }
+  ],
+  "Delta": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Obi Ijeomah Frederick",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ikezume Obakore Testimony",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Itokwe Simon Ekaghogho",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Asuebi Johnson",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Eshor Omozojie Isaac",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oromoni Clement Lucky",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Ogboru Ovedje Great",
+        "age": 68,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ejidoh Chinwe Regina",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Egboh Michael Uwaejenume",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Okoro Elias Ogheneochuko",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Oborevwori Sheriff Francis Orohwedor",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Onyeme Monday",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Ndidi Andrew Chukwudi",
+        "age": 40,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shenuwa Blessing",
+        "age": 39,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Okolo Emeka Onyeamasife",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sawacha Eniyekediyerin",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Umudjane Sylvester",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oyibo Jeremiah",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Omo-Idonor Gavin Freeborn",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Okafor Tony",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "James Esther",
+        "age": 39,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Odafe Ahworegba Alex",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Iyovwaye Chris",
+        "age": 62,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Ossai Godwin Osumili",
+        "age": 70,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Henry Francis Ofubu",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Amakpo Elohor Maureen",
+        "age": 43,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Mrakpor Peter Adogbejire",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Agbabi Onyeka Fidelis",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Odigbo Ikechukwu Aloysius",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Akpe Godwin Avwogua",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Obuseh Felix Ogechukwu",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Tebekaemi David Permobowei",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YP",
+      "candidate": {
+        "name": "Denila Joshua Akporowho",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olomu Ngozi Blessing",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Nkwoala Emeka Mathias",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abele Heartrest Nonso",
+        "age": 38,
+        "gender": "M"
+      }
+    }
+  ],
+  "Ebonyi": [
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Ukpai Mba Udeh",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Onwe Daniel Ede",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Okorie Ogochukwu",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Igwe Joel",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Nwifuru Ogbonna Francis",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Obila Patricia Onyemaechi",
+        "age": 56,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Nwodom Lucy Chinwe",
+        "age": 44,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Aluu Ogbonnaya Terry",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Nwankwo Martha Ebere",
+        "age": 54,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Naza Christian Iruka",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Ubasinachi Destiny Chimeremeze",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ofoke Onyekachi Kingsley",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Eze Oko Splendour",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwede Joshua Igwebuike",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Igwe Nwagu Paulinus",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Uka Chris Ndubuisi",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Ojeogu Ifeanyi Stephen",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nnoruka Oluchi Faith",
+        "age": 36,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Chukwuma Odii Ifeanyi",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mgbebu Patrick Nworu",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Agbo Kingsley Obinna",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Udogu Susan",
+        "age": 36,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Nwinyinya Juliet",
+        "age": 50,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Nwali Nkiruka",
+        "age": 44,
+        "gender": "F"
+      }
+    }
+  ],
+  "Enugu": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Alor Edwin Ikechukwu",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Owube Godwin Chukwudi",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Ocho Obodoeze Chukwuma",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Eze Arinze Christopher",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Ayogu Sam Ayogu",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Okechukwu Chetachi Maureen",
+        "age": 40,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Mbah Peter Ndubuisi",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ossai Ifeanyi Martins",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Ikeh Ken",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Christian Chimezie Omeh",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Ani Afamefuna Samuel",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Idokoh Nelson Ndudi",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Nnamani Obioma Nnaemeka",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ikenta Chinwendu Perpetual",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Ugwu Nnamdi",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Omaga Gerald Chukwuka",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Ugwu Okwudilichukwu Chukwudera",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Asogwa Eluma Kennedy",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ohaa Chinyeaka Christian",
+        "age": 65,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Omeje Frank Okenwa",
+        "age": 65,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "J. Nnaji",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Obeta David Uchenna",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Okonkwo Christopher Ndubuisi",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwabuisi Uchenna",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Nnaji Uchechukwu Geoffrey",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ngwu Robert Ogbonna",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Iloka Friday",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ogbodo Patience",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Udeani Anthony Ifeanyi",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwachukwu Gloria",
+        "age": 40,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Ugwoke Elvis Chinazam",
+        "age": 40,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Uchechi Lucy",
+        "age": 44,
+        "gender": "F"
+      }
+    }
+  ],
+  "Gombe": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Madaki Auwal Haruna",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Muhammad Adamu",
+        "age": 70,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Benson Bobo Bagwiba",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Yahaya",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Bala Bello",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aliyu Ngolmo Poyilma",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Adeh Nuhu Milah",
+        "age": 72,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Abdullahi",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Gwamna Jamil Isyaku",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Balah Adams",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Lemela Lenos Silas",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Lawan Wadaji Umar",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Yahaya Bappaji",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adamu Hassan Ibrahim",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Sani Muhammad",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samuel Joy",
+        "age": 43,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Muazu Zubairu Halilu",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Defle Burga",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ardo Babayo Kumo",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umaru Sunday",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Aliyu Adamu Danmacca",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sulaiman Mariyatu Aliyu",
+        "age": 66,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Abdullahi Maikano Umar",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Victor Iliya Jatau",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Yahya Bashir",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sulaiman Kumo Mohammed",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Ibrahim Abubakar Jalo",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Anthony Augustine Maidaka",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Ma'aji Adamu Muhammed",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Magaji Ibrahim",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Gana Aliyu Muhammad",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Garba Abdullahi",
+        "age": 41,
+        "gender": "M"
+      }
+    }
+  ],
+  "Jigawa": [
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Usman Ismail",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Tijjani Mustapha",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Sabo Mohammed Nakudu",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Ya'u Balarabe",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Sulaiman Ibrahim",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ahmad Ali",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Namadi Umar A.",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Aminu",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Yero Ahmed",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Isiyaku Musa",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Umar Ahmad",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Lawan Usman",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Musa Mubarak",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Suleman Abubakar",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Abdul'aziz Aminu",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Liman Aliyu",
+        "age": 65,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Dutse Aminu Sani",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Babangida Haruna",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Aminu Hassan Ibrahim",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bala Abbas",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Sule Mustapha Lamido",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Tahir Muhammad Inuwa",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Ahmed Adamu Kaugama",
+        "age": 76,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yasin Ibrahim Muhammad",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Musa Namadori Garba",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Akilu Yusuf",
+        "age": 61,
+        "gender": "M"
+      }
+    }
+  ],
+  "Kaduna": [
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Adamu Alhaji Ahamed",
+        "age": 65,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yakubu Emmaunel Yav",
+        "age": 147,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Isa Mohammed Ashiru",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kantiok Irmiya Ishaku",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Solomon John Yayock",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Rahinatu",
+        "age": 57,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Sani Uba",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adams Jerry",
+        "age": 55,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Tukur Rabiu",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Silas Tanko Musa",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Haruna Yunusa Saeed",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ahmad Rufai Shehu",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Chado Adamu Idrisu",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mustapha Shuaibu",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Rilwanu Muhammad Lawal",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Esuga Faith Zainab",
+        "age": 56,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Ali Godday",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sani Uba Usman",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Abubakar Abdullahi",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Salima Likko",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Kallah Yahaya Musa",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samuel Zippora Bijeh",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Bawa Shehu Usman",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adamu Amos Gandu",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Abdulfattah Muhammad Aminu",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abubakar Sani Tijjani",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Idris Adamu Abubakar",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shamaki Dorcas Arthus",
+        "age": 44,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Mohammed Jamila",
+        "age": 44,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Ramson Nwoha",
+        "age": 51,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Makama Yahaya",
+        "age": 40,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Abdulrahaham",
+        "age": 42,
+        "gender": "M"
+      }
+    }
+  ],
+  "Kano": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Gashash Mukhtar",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Safiyanu",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Haruna Abdullahi",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ismail Abdulmajin Nuhu",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Sharif Abba",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Idris Uzairu",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Ibrahim Ali Amin",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shehu Abdulkadir Bari",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Muhammad Abdullahi",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mainika Rabiu",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Yusuf Abba Kabir",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Garo Murtala Sule",
+        "age": 48,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Tijjani Sukairaju Tijjani",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Auwalu Ismail Yahaya",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Muhammad Bashir Galadanchi",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Abdullahi",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Tukur Aliyu Malam",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Ibrahim",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Ahmad Furera",
+        "age": 45,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Muhammad Usman",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Bari Mustapha Bello",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Abubakar Isyaku",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Santuraki Hamisu",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ibrahim Abbas",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Abdullahi Mustapha",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samira Bala Usman",
+        "age": 40,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Abacha Muhammed Sani",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kibiya Yusuf Ado",
+        "age": 68,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Koguna Nasiru Hassan",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kabir Abdulhamid Abdulhamid",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Hussaini Bello Ado",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Garba Lurwan Gaya",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Nuhu Isa",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Rabi'u Ibrahim",
+        "age": 54,
+        "gender": "M"
+      }
+    }
+  ],
+  "Katsina": [
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Kado Mashi Babangida",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bala Jibrin Audu",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Ahmad Babba Kaita",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aminu Yar'adua Ahmed",
+        "age": 69,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Ahmed Murtala",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sama'ila Bello",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Umaru Dikko Radda",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Lawal Faruk",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Abdullahi Nura",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salihu Sade",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ilu-Barde Aliyu",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Suleiman Abdullahi",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Ahmad Tijani",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salisu Babangid Ibrahim",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Sade Salisu",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sa'idu Abdulhamid",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Garba Yakubu Lado",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mamman Rumah Yakubu",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Kabir Hassan Yar'adua",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Musa Kankara",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Dansarai Mni Magajio Aliyu",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sani Abdullahi Mustapha",
+        "age": 35,
+        "gender": "M"
+      }
+    }
+  ],
+  "Kebbi": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Muhammed Sani Abdullahi",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Muhammed",
+        "age": 51,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Garba Illo Kabiru",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sahabi Nill",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Nataala Nura",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hussaini Bala Muhammad",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Malami Abubakar",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Zagi Musa Mohammed",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Yahaya Ayuba",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jibrin Bala",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Idris Nasir",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Ibrahim",
+        "age": 69,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Abubakar Suru Abdullahi",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kabiru Haruna Muhammad",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Usman Kaoje Aliyu",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Fatima",
+        "age": 47,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Abdullahi Nasiru Maiyaki Illo",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hassan Joy Habiba",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Umar Isah",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Salai",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Usman Aliyu",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Sabitu Saukia",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Ahmadu Zumaru",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Zayyanu Abdullahi",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Umar Faruk",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mahdi Abubakar",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Basiru Musa",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hassan Yahaya Gezah",
+        "age": 42,
+        "gender": "M"
+      }
+    }
+  ],
+  "Kwara": [
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Kolo Ezekiel",
+        "age": 45,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olanipekun Ismail Olabode",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Zakari Mohammed",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olawuyi Julius Olayide",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Adeshina Ajisafe",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sulieman Jibril",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Yakubu Danladi Salihu",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ogunniyi David Oluwaseun",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Sule Ajayi",
+        "age": 71,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Afolabi Moses Folorunsho",
+        "age": 71,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Jaiyeola Motunrayo",
+        "age": 46,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Oluwole Tolu",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Omotosho Bamidele Olaitan",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aremu Toyin Wahab",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Abdulmumin Yinka Ajia",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ajayi Israel Awolowo",
+        "age": 72,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Deacon Shola Victor Abioye",
+        "age": 69,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Issa Salihu",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Omokanye David Adetoyese",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Zubair Zururat Romoke",
+        "age": 58,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Kawu Sulaiman Bolakale",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Fawenu Cornelius Olaosebikan Sunday",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Apaokagi Ridwan Salahudeen",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kolawole Funsho Thawphic",
+        "age": 51,
+        "gender": "M"
+      }
+    }
+  ],
+  "Lagos": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Sowore Otitoloju Robert",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Chinyere Akabueze",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Salawu Kamarudeen",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ganiu Ismail Samuel",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Sol-Nuyi Oluwadamola Adesoca",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samson Emem Efuntola",
+        "age": 46,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Gbadebo Rhodes Vivour",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Gbadamosi Babatunde Olalere",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Bolaji Nasir Adewale",
+        "age": 73,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ojo Olaojo Samuel",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Hamzat Kadri Obafemi",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "James Damilola Sonayon",
+        "age": 42,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Adeoye Adelaja Azeez",
+        "age": 45,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adenuga Oluwakemi Rahmat",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Adeyemi Abiola",
+        "age": 49,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Olaoye Solomon Adekunle",
+        "age": 42,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Odunaike Oluwapemilerin Olurotimi",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adele Lateef Adekunle Ayinla",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Doherty Olufunso Adeshina",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Anmashaun Moriam Tolani",
+        "age": 59,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Obadia Akinola",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sonitan Grace Motunrayo",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Onifade Ademoyegun Taiwo",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Wonopwa Dauda Magagi",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Onigbokun Ademola Joseph",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Onanuga Abimbola",
+        "age": 44,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Doherty Adedeji Olugbemiga",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bello Khadijat Abike",
+        "age": 46,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Olaniyi Olufemi",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kayode Evelyn Aderiyike",
+        "age": 43,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Taiwo Temitope Elijah",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Anibiniran Iyabode Omolabake",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Peter Helen Ojotule",
+        "age": 36,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Adenipebi Adelani Oriyomi",
+        "age": 40,
+        "gender": "M"
+      }
+    }
+  ],
+  "Nasarawa": [
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Nuhu Angbazo",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hassan Yakubu Anya",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Christopher Mamman",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abubakar Mukaila",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Aliyu Ahmed Wadada",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Michael Emmanuel Ombugadu",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Ibrahim Kasimu Aboh",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Osu Ede",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Onawo Mohammed Ogoshi",
+        "age": 74,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Dangana Faith",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Dahiru Musa Doma",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Arimiku Donatus Lewa",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Gaza Jonathan Gbefwi",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Blanzou Adamu Bako",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Khalid Muhammad",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jacob James Oladipo",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Emmanuel David Ombugadu",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Yahaya Ohinoyi",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Abdullahi Omame Abisabo",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yahuda Francis Sule",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Mohammed Abubakar Adamu",
+        "age": 65,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ada'a Lawrence Dari",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Kigbu Tanko John",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "James Umbugadu",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Giza Abubakar Abdu",
+        "age": 69,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ekwadaga Kagbu Nuhu",
+        "age": 65,
+        "gender": "M"
+      }
+    }
+  ],
+  "Niger": [
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Audu Mohammed",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "El-Abdullahi Hassana",
+        "age": 49,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Mohammed Kpautagi",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Mamman",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Alhaji Idris Usman",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Usman Kasim Bosso",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Mohammed Umaru Bago",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Garba Yakubu",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Mohammed Adamu",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adamu Usman B.",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Abdulmalik Saidu Akpayi",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hadiza I. Danjuma",
+        "age": 44,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Bello Isah Mohammed",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bello Saadatu",
+        "age": 37,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Mohammed Usman",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Francis Aliyu",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Muhammad Yahaya Adam",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mamman Emmanuelkaura Diko",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Sani Alfa",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Musa",
+        "age": 63,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Muhammad Mamman Nami",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Dahir Dan'azumi Abdul",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Adamu Ibrahim",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Saidu Yusuf",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Mohammed Ndarani Mohammed",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Japhet Pada Samson",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Umar Larat Aliyu",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Saidu Shagabe",
+        "age": 35,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Kolo Muhammad Aminu",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salihu Aminu",
+        "age": 54,
+        "gender": "M"
+      }
+    }
+  ],
+  "Ogun": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Okewole Shuaib Olaniyi",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oke Rotimi",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AA",
+      "candidate": {
+        "name": "Awofala Awolola Awoniyi",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Joseph Abosede Oladunni",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Lawal Jimi Adebisi",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olutayo Florence Funlola Folake",
+        "age": 46,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Anifowose Johncrownfit Kayode",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Onifade Saidat Adejoke",
+        "age": 40,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Adeola Solomon Olamilekan",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Balogun Kudirat Abiodun",
+        "age": 56,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Babajide Rotimi Mathew",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Akinwade Abosede Deborah",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Layi Labode Halima",
+        "age": 58,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Olugbenga Adeniyi",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Adenuga Adekunle Dreher",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olokodana Mary Oluwabunmi",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Dasaolu Oluwaseyi Olamilekan",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Akanni Suliat Arike",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Akinbola Hammed Rotham",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adelowo Taiwo",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Fayoyin Olujobi Ezekiel",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olayinka Bisola Deborah",
+        "age": 39,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Ola Willams Adeyinka Penuel",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Fadeyi Abiodun",
+        "age": 46,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Johnson Cyrus Oluwaseun",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aluko Mojisoza Temitayo",
+        "age": 42,
+        "gender": "F"
+      }
+    }
+  ],
+  "Oyo": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Oriyomi Hamzat Abdulrahman",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adesokan Taiwo Bimpe",
+        "age": 64,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Oladele Saheed",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jaye Damola Tunrayo",
+        "age": 45,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Adegoke Taofeek Adegboyega",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salako Aderoju Oladayo",
+        "age": 47,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Olatunji Kunle James",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olanrewaju Taofeek",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Alli Sharafadeen Abiodun",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adedeji Adesoji Michael",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Salami Gbolagade Tajudeen",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oyewole Emmanuel Oyetayo",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Adekanmbi Abimbola",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salawu Muftau Open",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Tijani Ismaila Akinboye",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Faneye Yemisi",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Kareem Thompson Sola",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olabode Simeon Bolaji",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Yusuf Akim Adebola",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olowookere Monsurat Ayoade",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Taiwo Ibiyemi Otegbeye",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adeniji Seliat Olajumoke",
+        "age": 65,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Afolabi Taofeek Ademola",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oyinola Oluwakemi Toyin",
+        "age": 44,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Gbolarumi Hazeem Ola",
+        "age": 69,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aderoju Ademola Emmanuel",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Yinusa Kazeem Ayandoye",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Olaifa Sola Otolola",
+        "age": 66,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Adeyemi Idowu Adedeji",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Adetunji Adeniyi Temitope",
+        "age": 65,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Azzan Waheed Olanrewaju",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Oladokun Ajibola Johnson",
+        "age": 73,
+        "gender": "M"
+      }
+    }
+  ],
+  "Plateau": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Umaru Ankara Yakubu",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sati Monica Dangkat",
+        "age": 40,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Ayuba Adams Pangk",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "David Eunice Irimiya",
+        "age": 43,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Sura John Sunday",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Pwajok-Kele Chundung Bitrus",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Dawop Sani Sa'idu",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Badung Gabriel Sunday",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Mutfwang Caleb Manasseh",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Piyo Josephine Chundung",
+        "age": 70,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Jiga Isa Jarzuka",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Coker Olu Dayo",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Danauta Kyarshik Samuel",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Rwang-Pam Kaneng",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Muhammad Aminu Hadi",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Dapas Nanchin Dala",
+        "age": 38,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Yusuf Sani Umar",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Datit Tongriang Mildred",
+        "age": 36,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Nura Tanko",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nancwat Joseph",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Akuns Jonathan Sunday",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Pwajok Jonathan Jahwon",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Yohanna Wilson Yilpan",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Zahiri Idris",
+        "age": 44,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Cosmas Jarlath",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kaduna Charity",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Ropshik Kefas Wungak",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kim Daniel Dung",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Dafup Simput Eagles",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ruth Botsha Kim,",
+        "age": 44,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Jonathan Dalong Dogara",
+        "age": 37,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Izi Ruth Odi",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Bingel Hurung Philomina",
+        "age": 46,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Sani Yusuf",
+        "age": 42,
+        "gender": "M"
+      }
+    }
+  ],
+  "Rivers": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Chibuzor Israel Rain",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Davies Joy Jebba Ikubogh",
+        "age": 51,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "West Ivy",
+        "age": 47,
+        "gender": "F"
+      },
+      "runningMate": {
+        "name": "Eletuo Ezekiel Ijendu",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Pidomson Gabriel Baritulem",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Okumgba David Amapakaye",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Lawson Anyanate Angel",
+        "age": 50,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Orlu Ibrahim Nyekachi",
+        "age": 51,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Chinda Kingsley Ogundu",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jack Major Miakiapuye",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Idoniboye-Obu Omangima",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "John-Woke Geraldine",
+        "age": 41,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Whyte Churchill Dagogo",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Badom Zaavalo",
+        "age": 47,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Atata Okechukwu Kenneth",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Dappa Kelvin",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Benjamin Abednego Oli",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Amadi Justice",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Warigbani Ezekiel Zebulun",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Joseph Parry Udo",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Boms Chima Ernest",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jumbo Jessica Robert",
+        "age": 50,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Lilu-Briggs Dumo Owukori",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nwielaghi Barieenee Michael",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Opusunju Silva",
+        "age": 68,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Darlington Derek Chibuikem Nwaigwe",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Pepple Wari Dienye",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Gorgewill Abiye",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Minaibim Harry",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Njoku Nkwachukwu",
+        "age": 54,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Ejekwu Samuel Soni",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ehuwa Pirinye Kabaka",
+        "age": 50,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Kieghe Nature Dumale",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Membere Ibigbeye Deborah",
+        "age": 52,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Ben-Gurion J. Peter",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ugochukwu Hekerem",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Hart Victor Godwin",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Akpelu Nnamdi Aguma",
+        "age": 39,
+        "gender": "M"
+      }
+    }
+  ],
+  "Sokoto": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Bello Hassan",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Aliyu Abubakar Abubakar",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Abubakar Bello Dangaskiya",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sani Bello",
+        "age": 48,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Manir Muhammad Dan'iya",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Isah Bello Ambarura",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Sarkin Larabawa Nasiru",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muawuya Aliyu Hussaini",
+        "age": 45,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Aliyu Ahmed Sokoto",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mohammed Gobir Idris",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Ibrahim Mansur Gada",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bello Wadata",
+        "age": 57,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Abubakar Haruna",
+        "age": 36,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hauwau Isah Bello",
+        "age": 42,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Sidi Almustapha Ahmed",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhd Danmowa Hajiya Luba",
+        "age": 50,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Haliru Abubakar Dikko",
+        "age": 64,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jamilu Adamu",
+        "age": 50,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Aliyu Shamsudeen Ahmad",
+        "age": 45,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Tukur Aminu",
+        "age": 66,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Auwal Umar",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shehu Muhammad Akwara",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Malami Garba",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Shehu Kabiru",
+        "age": 49,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Aliyu Sulaiman",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Sani",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Abdullahi Sokoto Abubakar",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammed Rabah Altine",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Mohammed Faruku Yabo",
+        "age": 41,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hamza Yusuf",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Shehu Ibrahim",
+        "age": 35,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ibrahim Mansur",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Mu'azu Abdullahi",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Habibu",
+        "age": 46,
+        "gender": "M"
+      }
+    }
+  ],
+  "Taraba": [
+    {
+      "party": "A",
+      "candidate": {
+        "name": "Prof. Jerome Nyameh",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ali Ibrahim Tanimu",
+        "age": 58,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Gago Magaji Bulus",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sokira Salihu Mbaah Njeke",
+        "age": 60,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Abubakar Umar Tutare",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kwetishe Haruna Kwenyan",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Hamman Abubakar Mustapha",
+        "age": 68,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Wesley Ekanah",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Kefas Agbu",
+        "age": 55,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Ibrahim Zainab Abubakar",
+        "age": 54,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Shiddi Danjuma Usman",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kawuwa Sani Muhammad",
+        "age": 40,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Bawa Ishaka Mohammed",
+        "age": 58,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Daren Rebecca James",
+        "age": 48,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Henry Haniel Banti",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Jamilu Aliyu",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "BP",
+      "candidate": {
+        "name": "Kabiru Bala",
+        "age": 59,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nawukari Sonweh Adams",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "DLA",
+      "candidate": {
+        "name": "Aboki Boyonga Stephen",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Maryam Musa Geda",
+        "age": 36,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Nathan Sanda",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Foku Ibrahim Gaddas",
+        "age": 68,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Yahaya Mohammed Sani",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bala Susana Alfred Kona",
+        "age": 57,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Nuhu Abubakar Atta",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abubakar Umar Bitako",
+        "age": 52,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Uba Sani Abdullahi",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Emmaunel Yakubu Luka",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Bwacha Emmanuel",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Zakari Aminu",
+        "age": 42,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Josiah Wukari Wasa",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Hamman Saadu Abubakar",
+        "age": 67,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Yusuf Ali",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Nathan Danladi",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Sa’ad Hassan Abubakar",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdul’alim Umar",
+        "age": 46,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Bello Adamu",
+        "age": 54,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yakubu Nuhu",
+        "age": 53,
+        "gender": "M"
+      }
+    }
+  ],
+  "Yobe": [
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Kassim Gaidam",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Kori Lawan Mohammed",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Mohammed Nasiru Saleh",
+        "age": 45,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Haruna Saleh Lawan",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Wali Baba Mallam",
+        "age": 67,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Samanja Saleh",
+        "age": 69,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Ibrahim Idrissa Madaki",
+        "age": 44,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bukar Hamza Kolo",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Adamu Umar",
+        "age": 47,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Zarau Hassan Daya",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Kolomi Aji",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yawale Hassan",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Ibrahim Mallam Shuaibu",
+        "age": 63,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Modu Kalarembe",
+        "age": 62,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Umar Mohammed",
+        "age": 42,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Mohammed",
+        "age": 37,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Abbagana Grema Muhammad",
+        "age": 38,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Muhammad",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Usman Abdullahi",
+        "age": 46,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Masta Goni Mallam",
+        "age": 59,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Bature Abba",
+        "age": 57,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Haruna Sale",
+        "age": 56,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "YPP",
+      "candidate": {
+        "name": "Dawud Muhammad",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bashir Batta Abdallah",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ZLP",
+      "candidate": {
+        "name": "Abubakar Bakura",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Mohammed Abaka",
+        "age": 54,
+        "gender": "M"
+      }
+    }
+  ],
+  "Zamfara": [
+    {
+      "party": "AAC",
+      "candidate": {
+        "name": "Ahmad Shehu Isah",
+        "age": 60,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abubakar Bilyaminu",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADC",
+      "candidate": {
+        "name": "Shinkafi Bilyaminu Yusuf",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammad Abdulmuddalib Auwal",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "ADP",
+      "candidate": {
+        "name": "Usman Isah",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Abdullahi Samira",
+        "age": 38,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "APC",
+      "candidate": {
+        "name": "Lawal Dauda",
+        "age": 61,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Mummuni Malam Mani",
+        "age": 65,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APGA",
+      "candidate": {
+        "name": "Aliyu Bashir",
+        "age": 49,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Musa Abubakar Lawal",
+        "age": 39,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APM",
+      "candidate": {
+        "name": "Salisu Sulaiman Bungudu",
+        "age": 43,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Umar Sani",
+        "age": 43,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "APP",
+      "candidate": {
+        "name": "Muazu Aminu Ab",
+        "age": 62,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Muhammed Bello Kucheri",
+        "age": 53,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "LP",
+      "candidate": {
+        "name": "Yusuf Sani Danmasani",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Sani Mailafiya Asmau",
+        "age": 35,
+        "gender": "F"
+      }
+    },
+    {
+      "party": "NDC",
+      "candidate": {
+        "name": "Marafa Kabiru Garba",
+        "age": 66,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Dan-Isah Lawal Husaini",
+        "age": 38,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NDP",
+      "candidate": {
+        "name": "Idris Musa",
+        "age": 48,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bello Abubakak Usman",
+        "age": 64,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NNPP",
+      "candidate": {
+        "name": "Abubakar Sani",
+        "age": 53,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Salmanu Lawal",
+        "age": 36,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "NRM",
+      "candidate": {
+        "name": "Sabitu Chafe Magaji",
+        "age": 52,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Yusuf Hashimu",
+        "age": 41,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PDP",
+      "candidate": {
+        "name": "Shehu-Gusau Ibrahim",
+        "age": 56,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Falale Isah Tudu",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "PRP",
+      "candidate": {
+        "name": "Abdulkarim Abubakar Sadiq",
+        "age": 51,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Halilu Sani Kaura",
+        "age": 61,
+        "gender": "M"
+      }
+    },
+    {
+      "party": "SDP",
+      "candidate": {
+        "name": "Musa Hamza",
+        "age": 39,
+        "gender": "M"
+      },
+      "runningMate": {
+        "name": "Bala Suleiman",
+        "age": 62,
+        "gender": "M"
+      }
+    }
+  ]
+}

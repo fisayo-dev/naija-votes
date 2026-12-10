@@ -1,0 +1,82 @@
+import "server-only";
+import data from "@/data/elections.json";
+import { PAGE_SIZE } from "@/configs/site";
+import type { Candidate, Election, ElectionSummary, Page, Party } from "@/types/election";
+
+/**
+ * Candidate data is reference data published by INEC, so it ships with the
+ * frontend. Votes, users and tallies live in the API.
+ */
+const elections = data.elections as Election[];
+const parties = data.parties as Record<string, Party>;
+const byId = new Map(elections.map((e) => [e.id, e]));
+
+export function electionTitle(e: Pick<Election, "type" | "state">) {
+  return e.type === "presidential" ? "Presidential election" : `${e.state} governorship`;
+}
+
+function paginate<T>(all: T[], cursor = 0, limit = PAGE_SIZE): Page<T> {
+  const size = Math.min(Math.max(limit, 1), PAGE_SIZE);
+  const start = Math.max(cursor, 0);
+  const items = all.slice(start, start + size);
+  const next = start + items.length;
+  return { items, nextCursor: next < all.length ? next : null, total: all.length };
+}
+
+function summarize(e: Election): ElectionSummary {
+  const { candidates, ...rest } = e;
+  return {
+    ...rest,
+    title: electionTitle(e),
+    candidateCount: candidates.length,
+    leaders: candidates
+      .filter((c) => c.candidate.photo)
+      .slice(0, 4)
+      .map(({ id, party, candidate }) => ({ id, party, candidate })),
+  };
+}
+
+export function listElections(opts: { cursor?: number; type?: string; q?: string } = {}) {
+  const q = opts.q?.trim().toLowerCase();
+  const filtered = elections.filter(
+    (e) =>
+      (!opts.type || e.type === opts.type) &&
+      (!q || electionTitle(e).toLowerCase().includes(q)),
+  );
+  const page = paginate(filtered, opts.cursor);
+  return { ...page, items: page.items.map(summarize) };
+}
+
+export function getElection(id: string): Election | null {
+  return byId.get(id) ?? null;
+}
+
+export function getElectionSummary(id: string): ElectionSummary | null {
+  const e = byId.get(id);
+  return e ? summarize(e) : null;
+}
+
+export function listCandidates(electionId: string, cursor?: number): Page<Candidate> | null {
+  const e = byId.get(electionId);
+  return e ? paginate(e.candidates, cursor) : null;
+}
+
+export function getParties() {
+  return parties;
+}
+
+export function getParty(code: string): Party {
+  return parties[code] ?? { code, name: code, logo: null };
+}
+
+export function governorshipForState(state: string) {
+  return elections.find((e) => e.type === "governorship" && e.state === state) ?? null;
+}
+
+export function allElectionIds() {
+  return elections.map((e) => e.id);
+}
+
+export const STATES_WITH_GOVERNORSHIP = elections
+  .filter((e) => e.type === "governorship")
+  .map((e) => e.state as string);
