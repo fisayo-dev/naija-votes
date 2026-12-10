@@ -71,7 +71,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/elections">
 export default function ElectionsPage(props: PageProps<"/elections">) {
   return (
     <section className="container-page py-14 sm:py-20">
-      <h1 className="text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">2027 ballots</h1>
+      <h1 className="text-5xl font-extralight tracking-[-0.04em] sm:text-6xl">2027 ballots</h1>
       <Suspense fallback={<div className="mt-10 h-96" />}>
         <Results searchParams={props.searchParams} />
       </Suspense>

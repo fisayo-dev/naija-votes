@@ -1,39 +1,24 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { PodiumCard } from "@/components/og/podium-card";
+import { OG_SIZE, ogFonts } from "@/lib/og";
+import { getElection } from "@/services/elections";
+import { ogPodium } from "@/services/og";
 
-export const alt = "NaijaVotes — Nigeria's 2027 election, simulated";
-export const size = { width: 1200, height: 630 };
+export const alt = "NaijaVotes: vote in Nigeria's 2027 election before 2027";
+export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default async function Image() {
-  const font = await readFile(path.join(process.cwd(), "public/fonts/Aspekta-650.otf"));
+  const [fonts, podium] = await Promise.all([ogFonts(), ogPodium("presidential-2027")]);
+  const count = getElection("presidential-2027")?.candidates.length ?? 0;
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 72,
-          background: "#0d3b23",
-          color: "#f2fbf5",
-          fontFamily: "Aspekta",
-        }}
-      >
-        <svg width="72" height="72" viewBox="0 0 32 32">
-          <circle cx="16" cy="16" r="16" fill="#3ccf7c" />
-          <path d="M9.5 22V10.5L19 21l4.5-11" fill="none" stroke="#0d3b23" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 104, letterSpacing: -4.5, lineHeight: 0.96 }}>
-          <span>Vote in 2027</span>
-          <span style={{ color: "#3ccf7c" }}>before 2027.</span>
-        </div>
-        <span style={{ fontSize: 30, color: "#9fd9b6" }}>NaijaVotes · Presidential and governorship mock polls</span>
-      </div>
-    ),
-    { ...size, fonts: [{ name: "Aspekta", data: font, weight: 600, style: "normal" }] },
+    <PodiumCard
+      lines={["Vote in 2027", "before 2027."]}
+      accent="2027."
+      chip="naijavotes"
+      footnote={`${count} candidates · live results`}
+      podium={podium}
+    />,
+    { ...size, fonts },
   );
 }

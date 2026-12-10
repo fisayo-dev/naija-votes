@@ -25,7 +25,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="text-4xl font-semibold tracking-[-0.035em]">{c.title}</h1>
+      <h1 className="text-4xl font-extralight tracking-[-0.035em]">{c.title}</h1>
       <form action={action} className="mt-10 space-y-5" noValidate>
         {next && <input type="hidden" name="next" value={next} />}
         {mode === "signup" && (
