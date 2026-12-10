@@ -50,9 +50,9 @@ export function CandidateResults({
       <div className="flex text-center items-center justify-center gap-x-6 gap-y-2">
         <div>
           {title && <h2 className="text-2xl font-extralight tracking-[-0.03em]">{title}</h2>}
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xl text-muted-foreground">
             <span
-              className={cn("font-semibold tabular-nums text-foreground", !title && "text-2xl tracking-tight")}
+              className={cn("font-semibold tabular-nums text-foreground tracking-tight")}
               title={formatExact(total)}
             >
               {formatCount(total)}
