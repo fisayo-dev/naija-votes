@@ -39,9 +39,9 @@
   --card-foreground: var(--foreground);
   --popover: #111113;
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.89 0.19 128);
-  --primary-foreground: #0a0a0b;
-  --primary-soft: oklch(0.25 0.06 128);
+  --primary: oklch(0.52 0.14 152);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --primary-soft: oklch(0.25 0.06 152);
   --secondary: #18181b;
   --secondary-foreground: var(--foreground);
   --accent: #1c1c1f;
@@ -49,7 +49,7 @@
   --destructive: oklch(0.66 0.2 25);
   --border: #232326;
   --input: #2a2a2e;
-  --ring: oklch(0.89 0.19 128);
+  --ring: oklch(0.52 0.14 152);
 }
 
 @theme inline {
@@ -99,6 +99,15 @@
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
+  }
+  /* Theme switch: the new theme is revealed by a growing circle (see ThemeToggle). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    z-index: 1;
   }
   /* Lenis */
   html.lenis,

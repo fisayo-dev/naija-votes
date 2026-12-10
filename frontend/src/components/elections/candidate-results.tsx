@@ -30,7 +30,7 @@ export function CandidateResults({
   title?: string;
 }) {
   const { items, loading, sentinelRef } = useInfiniteList(initial, `/api/elections/${electionId}/candidates`);
-  const { tally, status } = useLiveTally(electionId);
+  const { tally } = useLiveTally(electionId);
   const votes = new Map(tally?.results.map((r) => [r.candidateId, r.votes]));
   const total = tally?.totalVotes ?? 0;
 
@@ -60,15 +60,6 @@ export function CandidateResults({
             votes cast · {ranked.length} candidates
           </p>
         </div>
-        <p className="flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
-          <span
-            className={cn(
-              "size-2 rounded-full",
-              status === "live" ? "bg-primary motion-safe:animate-pulse" : status === "offline" ? "bg-destructive" : "bg-muted-foreground",
-            )}
-          />
-          {status === "live" ? "Live" : status === "offline" ? "Reconnecting" : "Connecting"}
-        </p>
       </div>
 
       <ol className="mx-auto mt-10 grid max-w-3xl grid-cols-3 items-end gap-2 sm:gap-4" aria-label="Top three">

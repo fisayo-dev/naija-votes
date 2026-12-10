@@ -11,17 +11,7 @@ export function Hero() {
   const firstPage = listCandidates(PRESIDENTIAL);
 
   return (
-    <section className="relative isolate overflow-hidden">
-      {/* Dotted field with a green glow underneath, faded at the edges. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] text-foreground/20 [background-image:radial-gradient(currentColor_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_35%,#000_30%,transparent_75%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[360px] -z-10 h-[320px] w-[min(900px,100%)] -translate-x-1/2 rounded-full bg-primary/20 blur-[110px]"
-      />
-
+    <section>
       <div className="container-page flex flex-col items-center pb-14 pt-16 text-center sm:pb-20 sm:pt-24">
         <HeroHeadline lines={["Vote in 2027", "before 2027."]} accent="2027." />
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
