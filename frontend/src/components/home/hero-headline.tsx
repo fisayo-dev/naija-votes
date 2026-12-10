@@ -16,7 +16,7 @@ export function HeroHeadline({ lines, accent }: { lines: string[]; accent?: stri
     { scope: ref },
   );
   return (
-    <h1 ref={ref} className="text-[clamp(2.75rem,8vw,6rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+    <h1 ref={ref} className="text-[clamp(2.5rem,7vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
       {lines.map((line) => (
         <span key={line} className="block overflow-hidden pb-[0.08em]">
           <span data-line className="block">

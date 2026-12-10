@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { aspekta } from "./fonts";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { CustomCursor } from "@/components/providers/custom-cursor";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <SmoothScroll />
-          <CustomCursor />
           <SiteHeader />
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />

@@ -41,6 +41,7 @@ export function CandidateAvatar({
   size = 56,
   className,
   priority,
+  ringColor,
 }: {
   name: string;
   photo: string | null;
@@ -49,11 +50,20 @@ export function CandidateAvatar({
   size?: number;
   className?: string;
   priority?: boolean;
+  /** Optional outer ring, e.g. a medal colour on the podium. */
+  ringColor?: string;
 }) {
   const badge = Math.round(size * 0.38);
   const ring = Math.max(2, Math.round(size * 0.04));
   return (
-    <span className={cn("relative inline-flex shrink-0", className)} style={{ width: size, height: size }}>
+    <span
+      className={cn("relative inline-flex shrink-0 rounded-full", className)}
+      style={{
+        width: size,
+        height: size,
+        ...(ringColor && { outline: `2px solid ${ringColor}`, outlineOffset: 3 }),
+      }}
+    >
       <Avatar name={name} src={photo} size={size} priority={priority} />
       <PartyLogo
         code={party}
