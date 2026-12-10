@@ -1,0 +1,3 @@
+Nigeria votes in January 2027. You can vote today.
+
+NaijaVotes is a simulation of the 2027 general election: scan your voter's card, cast one secret vote for president and governor from INEC's real candidate lists, then watch the count move live.

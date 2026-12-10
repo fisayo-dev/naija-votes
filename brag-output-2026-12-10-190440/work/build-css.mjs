@@ -1,0 +1,15 @@
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
+const fe = path.resolve(here, "../../frontend");
+const require = createRequire(path.join(fe, "package.json"));
+const { compile } = require("@tailwindcss/node");
+const { Scanner } = require("@tailwindcss/oxide");
+const appDir = path.join(fe, "src/app");
+const css = readFileSync(path.join(appDir, "globals.css"), "utf8");
+const compiler = await compile(css, { base: appDir, onDependency() {} });
+const scanner = new Scanner({ sources: [{ base: here, pattern: "index.html", negated: false }] });
+const out = compiler.build(scanner.scan());
+writeFileSync(path.join(here, "app.css"), out);
+console.log("app.css", out.length, "bytes");
