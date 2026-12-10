@@ -137,12 +137,7 @@ export function PodiumCard({
           })}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <span style={{ display: "flex", fontSize: 20, fontWeight: 500, background: C.chip, border: `1px solid ${C.border}`, borderRadius: 999, padding: "10px 22px" }}>
-            {chip}
-          </span>
-          <span style={{ fontSize: 20, fontWeight: 500, color: C.muted }}>{footnote}</span>
-        </div>
+        <span style={{color: C.muted}}>A simulation of the INEC election.</span>
       </div>
 
       <div style={{ display: "flex", flex: 1, alignItems: "flex-end", justifyContent: "center", gap: 12, paddingRight: 56 }}>
