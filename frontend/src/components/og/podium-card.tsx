@@ -37,6 +37,7 @@ function shortName(name: string) {
 }
 
 function Avatar({ c, size, ring }: { c: OgCandidate; size: number; ring: string }) {
+  const badge = Math.round(size * 0.42);
   return (
     <div style={{ display: "flex", position: "relative", width: size + 12, height: size + 12, alignItems: "center", justifyContent: "center", borderRadius: 999, border: `3px solid ${ring}` }}>
       {c.photo ? (
@@ -46,6 +47,26 @@ function Avatar({ c, size, ring }: { c: OgCandidate; size: number; ring: string 
           {initials(c.name)}
         </div>
       )}
+      {c.partyLogo ? (
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            right: -4,
+            bottom: -4,
+            width: badge,
+            height: badge,
+            borderRadius: 999,
+            background: "#fff",
+            border: `3px solid ${C.bg}`,
+            alignItems: "center",
+            justifyContent: "center",
+            overflow: "hidden",
+          }}
+        >
+          <img src={c.partyLogo} width={badge - 8} height={badge - 8} alt="" style={{ objectFit: "contain" }} />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -59,9 +80,6 @@ function Step({ c, slot }: { c: OgCandidate; slot: (typeof SLOTS)[number] }) {
       <div
         style={{
           display: "flex",
-          justifyContent: "center",
-          alignItems: "flex-start",
-          paddingTop: 22,
           marginTop: 16,
           width: "100%",
           height: slot.step,
@@ -71,11 +89,7 @@ function Step({ c, slot }: { c: OgCandidate; slot: (typeof SLOTS)[number] }) {
           // Sheen, metal, then a fade into the background (the site uses a mask; Satori has none).
           backgroundImage: `linear-gradient(to bottom, rgba(10,10,11,0) 40%, ${C.bg} 100%), radial-gradient(120% 70% at 30% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 60%), ${slot.metal.fill}`,
         }}
-      >
-        {c.partyLogo ? (
-          <img src={c.partyLogo} width={44} height={44} alt="" style={{ borderRadius: 999, background: "#fff", objectFit: "contain" }} />
-        ) : null}
-      </div>
+      />
     </div>
   );
 }
