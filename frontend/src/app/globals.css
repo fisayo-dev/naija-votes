@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.993 0.003 150);
+  --foreground: oklch(0.2 0.02 155);
+  --muted: oklch(0.965 0.008 150);
+  --muted-foreground: oklch(0.5 0.018 155);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.52 0.14 152);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --primary-soft: oklch(0.95 0.04 152);
+  --secondary: oklch(0.955 0.012 150);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.95 0.015 150);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.58 0.21 27);
+  --border: oklch(0.91 0.01 150);
+  --input: oklch(0.89 0.012 150);
+  --ring: oklch(0.52 0.14 152);
+  --radius: 999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  /* Near-black neutral base; green is the only hue. */
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --muted: #161618;
+  --muted-foreground: #9a9aa1;
+  --card: #111113;
+  --card-foreground: var(--foreground);
+  --popover: #111113;
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.52 0.14 152);
+  --primary-foreground: oklch(0.99 0.01 150);
+  --primary-soft: oklch(0.25 0.06 152);
+  --secondary: #18181b;
+  --secondary-foreground: var(--foreground);
+  --accent: #1c1c1f;
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.66 0.2 25);
+  --border: #232326;
+  --input: #2a2a2e;
+  --ring: oklch(0.52 0.14 152);
+}
+
+@theme inline {
+  --font-sans: var(--font-aspekta), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 999px;
+  --radius-md: 999px;
+  --radius-lg: 999px;
+  --radius-xl: 999px;
+  --radius-panel: 2rem;
+  --ease-out-strong: var(--ease-out);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Everything is rem-based, so this scales type and spacing down ~10% site-wide. */
+    font-size: 90%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    cursor: url("/cursors/arrow.svg") 6 3, auto;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  /* Theme switch: the new theme is revealed by a growing circle (see ThemeToggle). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    z-index: 1;
+  }
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  /* Apple-style cursors: arrow everywhere, hand on anything clickable, I-beam in text fields. */
+  :is(a[href], button:not(:disabled), [role="button"], [role="tab"], [role="option"], [role="menuitem"], summary, select, label:has(input:not(:disabled)), .cursor-pointer) {
+    cursor: url("/cursors/hand.svg") 10 4, pointer;
+  }
+  :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  /* No shadows anywhere, by design. */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Brushed-metal podium steps. */
+  .metal {
+    background-image:
+      repeating-linear-gradient(100deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 70% at 30% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+      var(--metal);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  }
+  .metal-gold {
+    --metal: linear-gradient(165deg, #f4e3a1 0%, #d6ad45 35%, #a97d1c 65%, #5c430c 100%);
+  }
+  .metal-silver {
+    --metal: linear-gradient(165deg, #f3f5f8 0%, #c5cad2 38%, #959ca7 68%, #5d636c 100%);
+  }
+  .metal-bronze {
+    --metal: linear-gradient(165deg, #f4cdb0 0%, #d0895b 38%, #a25d35 68%, #5f321a 100%);
+  }
+  .pressable {
+    transition: transform 160ms var(--ease-out);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
