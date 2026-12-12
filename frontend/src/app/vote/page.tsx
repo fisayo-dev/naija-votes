@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Check } from "@/components/ui/icons";
+import { VotedRaceRow } from "@/components/elections/voted-race-row";
+import { ArrowRight } from "@/components/ui/icons";
 import { Step } from "@/components/vote/step";
 import { VerifyButton } from "@/components/vote/verify-button";
 import { requireUser } from "@/lib/session";
-import { getElection, getElectionSummary, governorshipForState } from "@/services/elections";
+import { electionTitle, getElection, governorshipForState, votedPick } from "@/services/elections";
 
 export const metadata: Metadata = { title: "Vote", robots: { index: false } };
 
 async function VoteSteps() {
   const { user } = await requireUser("/vote");
-  const races = [getElectionSummary("presidential-2027")];
   const gov = user.state ? governorshipForState(user.state) : null;
-  if (gov) races.push(getElectionSummary(gov.id));
+  const races = [getElection("presidential-2027"), gov]
+    .filter((e) => e !== null)
+    .map((e) => ({ id: e.id, title: electionTitle(e) }));
 
   return (
     <ol className="mt-12">
@@ -36,26 +38,27 @@ async function VoteSteps() {
                 {user.state} doesn&apos;t elect a governor in the 2027 general election, so you&apos;ll only see the presidential ballot.
               </p>
             )}
-            <ul className="grid gap-2 sm:max-w-md">
-              {races.filter(Boolean).map((r) => {
-                const voted = user.votedIn.includes(r!.id);
-                const pick = getElection(r!.id)?.candidates.find((c) => c.id === user.votes?.[r!.id]);
+            <ul className="grid gap-3">
+              {races.map((r) => {
+                const vote = votedPick(r.id, user.votes?.[r.id]);
                 return (
-                  <li key={r!.id}>
-                    <Link
-                      href={voted ? `/elections/${r!.id}` : `/vote/${r!.id}`}
-                      className="group flex items-center justify-between rounded-full border px-6 py-4 transition-colors hover:border-primary/50 hover:bg-accent/50"
-                    >
-                      <span className="min-w-0">
-                        <span className="block font-medium">{r!.title}</span>
-                        {pick && <span className="block truncate text-sm text-muted-foreground">You voted for {pick.candidate.name}</span>}
-                      </span>
-                      {voted && (
-                        <span className="flex items-center gap-1.5 text-sm text-primary">
-                          <Check className="size-4" strokeWidth={3} /> Voted
+                  <li key={r.id}>
+                    {vote ? (
+                      <VotedRaceRow vote={vote} />
+                    ) : (
+                      <Link
+                        href={`/vote/${r.id}`}
+                        className="group flex min-h-20 items-center gap-4 rounded-full border bg-card py-2.5 pl-7 pr-3 transition-colors hover:border-primary/50 sm:pr-4"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{r.title} · 2027</span>
+                          <span className="mt-0.5 block text-[17px] font-medium tracking-tight">Cast your vote</span>
                         </span>
-                      )}
-                    </Link>
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-0.5">
+                          <ArrowRight className="size-[18px]" />
+                        </span>
+                      </Link>
+                    )}
                   </li>
                 );
               })}

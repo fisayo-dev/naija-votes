@@ -85,6 +85,30 @@ export function getCandidate(electionId: string, candidateId: string): Candidate
   return byId.get(electionId)?.candidates.find((c) => c.id === candidateId) ?? null;
 }
 
+export type VotedPick = {
+  electionId: string;
+  candidateId: string;
+  title: string;
+  name: string;
+  photo: string | null;
+  party: Party;
+};
+
+/** What a voter picked in one race, ready to display; null if the race or candidate is unknown. */
+export function votedPick(electionId: string, candidateId: string | undefined): VotedPick | null {
+  const election = byId.get(electionId);
+  const pick = candidateId ? election?.candidates.find((c) => c.id === candidateId) : undefined;
+  if (!election || !pick) return null;
+  return {
+    electionId,
+    candidateId: pick.id,
+    title: electionTitle(election),
+    name: pick.candidate.name,
+    photo: pick.candidate.photo,
+    party: getParty(pick.party),
+  };
+}
+
 /** Public, voter-anonymous link for "I voted for X in this race". */
 export function sharePath(electionId: string, candidateId: string) {
   return `/share/${electionId}/${candidateId}`;
