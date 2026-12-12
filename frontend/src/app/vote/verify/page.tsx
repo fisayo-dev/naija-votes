@@ -8,7 +8,7 @@ import { requireUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Verification", robots: { index: false } };
 
-type Outcome = { status: "approved" | "declined" | "in_review" | "pending"; reason?: string; state?: string | null };
+type Outcome = { status: "approved" | "declined" | "in_review" | "pending"; reason?: string };
 
 /** Didit redirects here with ?verificationSessionId=…; the API confirms the decision server-to-server. */
 async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify">["searchParams"] }) {
@@ -26,7 +26,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify"
   }
 
   const view = {
-    approved: { title: "You're verified", body: outcome.state ? `Your card is registered in ${outcome.state} State.` : "Your card checks out." },
+    approved: { title: "You're verified", body: "Your card checks out." },
     in_review: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
     pending: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
     declined: { title: "We couldn't verify you", body: outcome.reason ?? "The card or selfie didn't pass. Good light and a flat card usually fix it." },

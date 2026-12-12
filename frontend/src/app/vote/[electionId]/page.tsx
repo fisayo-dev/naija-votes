@@ -47,7 +47,7 @@ async function BallotGate({ params }: { params: PageProps<"/vote/[electionId]">[
         {title}
         <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
           Only voters registered in {election.state} can vote in this race.
-          {user.state ? ` Your card is registered in ${user.state} State.` : ""}
+          {user.state ? ` You're registered in ${user.state} State.` : ""}
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           {home && (

@@ -5,7 +5,7 @@ import { sessions, users, votes } from "../db/schema/index.js";
 export type UserRow = typeof users.$inferSelect;
 
 export const userRepository = {
-  async create(data: Pick<UserRow, "firstName" | "lastName" | "email" | "passwordHash">) {
+  async create(data: Pick<UserRow, "firstName" | "lastName" | "email" | "state" | "passwordHash">) {
     const [row] = await db.insert(users).values(data).returning();
     return row!;
   },
@@ -16,10 +16,10 @@ export const userRepository = {
   },
 
   /** No-op if already verified, so the redirect and the webhook can both apply a decision. */
-  async markVerified(id: string, data: { state: string | null; identityHash: string }) {
+  async markVerified(id: string, identityHash: string) {
     await db
       .update(users)
-      .set({ verifiedAt: new Date(), state: data.state, identityHash: data.identityHash })
+      .set({ verifiedAt: new Date(), identityHash })
       .where(and(eq(users.id, id), isNull(users.verifiedAt)));
   },
 

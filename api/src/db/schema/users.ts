@@ -8,7 +8,7 @@ export const users = pgTable("users", {
   passwordHash: varchar({ length: 255 }).notNull(),
   /** Set when Didit approves the voter's card. */
   verifiedAt: timestamp({ withTimezone: true }),
-  /** State read from the verified document; null when it could not be read. */
+  /** State the voter picked at sign-up. Null only for accounts made before it was asked. */
   state: varchar({ length: 40 }),
   /** HMAC of the document number. Unique so one card can back only one account. */
   identityHash: varchar({ length: 64 }).unique(),

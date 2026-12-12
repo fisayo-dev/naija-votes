@@ -50,7 +50,7 @@ async function Profile() {
             <div>
               <p className="font-medium">Verified</p>
               <p className="text-sm text-muted-foreground">
-                {user.state ? `Your voter's card is registered in ${user.state} State.` : "Your voter's card checks out."}
+                Your voter&apos;s card checks out.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ async function Profile() {
         <Row label="First name">{user.firstName}</Row>
         <Row label="Last name">{user.lastName}</Row>
         <Row label="Email">{user.email}</Row>
-        <Row label="State">{user.state ?? "Set when you verify"}</Row>
+        <Row label="State">{user.state ?? "Not set"}</Row>
       </dl>
 
       <h2 className="mt-14 text-xl font-medium tracking-tight">Your votes</h2>

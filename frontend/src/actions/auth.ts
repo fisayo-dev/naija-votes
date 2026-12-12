@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { NIGERIAN_STATES } from "@/configs/states";
 import { api, ApiError } from "@/lib/api";
 import { clearSession, getSessionToken, setSessionToken } from "@/lib/session";
 import type { ActionState, User } from "@/types/user";
@@ -25,6 +26,7 @@ const signupSchema = z.object({
   lastName: name,
   email,
   password: z.string().min(8, "Use at least 8 characters").max(128, "Too long"),
+  state: z.enum(NIGERIAN_STATES, { error: "Pick your state" }),
 });
 
 /** Only allow same-site relative redirects. */
@@ -42,6 +44,7 @@ async function authenticate(path: "/auth/signup" | "/auth/login", formData: Form
           lastName: field("lastName"),
           email: field("email"),
           password: field("password"),
+          state: field("state"),
         })
       : loginSchema.safeParse({ email: field("email"), password: field("password") });
   if (!parsed.success) {

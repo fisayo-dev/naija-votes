@@ -3,6 +3,7 @@ import { SESSION_TTL_MS } from "../configs/constants.js";
 import { sessionRepository, userRepository, type UserRow } from "../repositories/user.repository.js";
 import { conflict, isUniqueViolation, unauthorized } from "../utils/errors.js";
 import { randomToken, sha256 } from "../utils/crypto.js";
+import type { NigerianState } from "../utils/states.js";
 import type { AuthUser, PublicUser } from "../types/user.js";
 
 /** OWASP-recommended Argon2id parameters. */
@@ -37,11 +38,17 @@ export async function toPublicUser(u: AuthUser, ballot?: Record<string, string>)
 }
 
 export const authService = {
-  async signup(input: { firstName: string; lastName: string; email: string; password: string }) {
+  async signup(input: { firstName: string; lastName: string; email: string; password: string; state: NigerianState }) {
     const passwordHash = await hash(input.password, ARGON);
     let user: UserRow;
     try {
-      user = await userRepository.create({ firstName: input.firstName, lastName: input.lastName, email: input.email, passwordHash });
+      user = await userRepository.create({
+        firstName: input.firstName,
+        lastName: input.lastName,
+        email: input.email,
+        state: input.state,
+        passwordHash,
+      });
     } catch (e) {
       if (isUniqueViolation(e)) throw conflict("That email already has an account.", { email: "Already registered. Sign in instead." });
       throw e;

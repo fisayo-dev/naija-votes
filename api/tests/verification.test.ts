@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { verifyWebhookSignature } from "../src/controllers/verification.controller.js";
-import { identityFingerprint, mapStatus, stateFromDocument } from "../src/services/verification.service.js";
+import { identityFingerprint, mapStatus } from "../src/services/verification.service.js";
 import { hmacSha256 } from "../src/utils/crypto.js";
 
 describe("mapStatus", () => {
@@ -14,18 +14,6 @@ describe("mapStatus", () => {
     ["Not Started", "pending"],
     ["In Progress", "pending"],
   ])("%s -> %s", (input, expected) => expect(mapStatus(input)).toBe(expected));
-});
-
-describe("stateFromDocument", () => {
-  it("uses the parsed region first", () => {
-    expect(stateFromDocument({ parsed_address: { region: "Oyo" }, address: "Lagos" })).toBe("Oyo");
-  });
-  it("falls back to the address", () => {
-    expect(stateFromDocument({ address: "3 Ahmadu Bello Way, Kaduna" })).toBe("Kaduna");
-  });
-  it("returns null without a document", () => {
-    expect(stateFromDocument(null)).toBeNull();
-  });
 });
 
 describe("identityFingerprint", () => {

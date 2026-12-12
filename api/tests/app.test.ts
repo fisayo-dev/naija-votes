@@ -51,6 +51,7 @@ vi.mock("../src/repositories/election.repository.js", () => ({
 const { createApp } = await import("../src/app.js");
 const app = createApp();
 const auth = { Authorization: `Bearer ${"a".repeat(43)}` };
+const signupBody = { firstName: "Ada", lastName: "Obi", email: "ada@example.com", password: "correct horse", state: "Kano" };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -76,22 +77,33 @@ describe("auth", () => {
   it("signup returns per-field errors", async () => {
     const res = await request(app).post("/v1/auth/signup").send({ firstName: "A", lastName: "Obi", email: "nope", password: "short" });
     expect(res.status).toBe(400);
-    expect(res.body.error.fields).toMatchObject({ firstName: expect.any(String), email: expect.any(String), password: expect.any(String) });
+    expect(res.body.error.fields).toMatchObject({
+      firstName: expect.any(String),
+      email: expect.any(String),
+      password: expect.any(String),
+      state: expect.any(String),
+    });
+  });
+
+  it("signup rejects a state that isn't Nigerian", async () => {
+    const res = await request(app).post("/v1/auth/signup").send({ ...signupBody, state: "Texas" });
+    expect(res.status).toBe(400);
+    expect(res.body.error.fields.state).toBe("Pick your state");
   });
 
   it("signup returns a token and never the password hash", async () => {
-    mocks.createUser.mockResolvedValue({ ...verifiedLagosUser, verifiedAt: null, state: null });
-    const res = await request(app).post("/v1/auth/signup").send({ firstName: "Ada", lastName: "Obi", email: "ADA@example.com ", password: "correct horse" });
+    mocks.createUser.mockResolvedValue({ ...verifiedLagosUser, verifiedAt: null, state: "Kano" });
+    const res = await request(app).post("/v1/auth/signup").send({ ...signupBody, email: "ADA@example.com " });
     expect(res.status).toBe(201);
     expect(res.body.token).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(res.body.user).toMatchObject({ email: "ada@example.com", verified: false, votedIn: [], votes: {} });
+    expect(res.body.user).toMatchObject({ email: "ada@example.com", verified: false, state: "Kano", votedIn: [], votes: {} });
     expect(JSON.stringify(res.body)).not.toContain("passwordHash");
-    expect(mocks.createUser.mock.calls[0]![0].passwordHash).toMatch(/^\$argon2id\$/);
+    expect(mocks.createUser.mock.calls[0]![0]).toMatchObject({ state: "Kano", passwordHash: expect.stringMatching(/^\$argon2id\$/) });
   });
 
   it("duplicate email is a 409 with a field error", async () => {
     mocks.createUser.mockRejectedValue(Object.assign(new Error("dup"), { cause: { code: "23505" } }));
-    const res = await request(app).post("/v1/auth/signup").send({ firstName: "Ada", lastName: "Obi", email: "ada@example.com", password: "correct horse" });
+    const res = await request(app).post("/v1/auth/signup").send(signupBody);
     expect(res.status).toBe(409);
     expect(res.body.error.fields.email).toBeDefined();
   });
