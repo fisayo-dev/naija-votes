@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Check, Info } from "@/components/ui/icons";
+import { ArrowUpRight, Check, Info } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { CandidateAvatar } from "@/components/elections/avatar";
+import { ShareVoteButton } from "@/components/elections/share-vote-button";
 import { VerifyButton } from "@/components/vote/verify-button";
 import { requireUser } from "@/lib/session";
-import { electionTitle, getElection } from "@/services/elections";
+import { userAvatar } from "@/lib/avatar";
+import { electionTitle, getElection, getParty } from "@/services/elections";
 
 export const metadata: Metadata = { title: "Profile", robots: { index: false } };
 
@@ -22,11 +26,15 @@ async function Profile() {
   const votes = Object.entries(user.votes ?? {}).flatMap(([electionId, candidateId]) => {
     const election = getElection(electionId);
     const pick = election?.candidates.find((c) => c.id === candidateId);
-    return election && pick ? [{ electionId, title: electionTitle(election), name: pick.candidate.name, party: pick.party }] : [];
+    return election && pick
+      ? [{ electionId, candidateId, title: electionTitle(election), name: pick.candidate.name, photo: pick.candidate.photo, party: getParty(pick.party) }]
+      : [];
   });
 
   return (
     <>
+      {/* eslint-disable-next-line @next/next/no-img-element -- inline SVG data URI. */}
+      <img src={userAvatar(user.id)} alt="" width={88} height={88} className="mb-8 size-22 rounded-full ring-1 ring-border" />
       <h1 className="text-5xl font-extralight tracking-[-0.04em] sm:text-6xl">
         {user.firstName} {user.lastName}
       </h1>
@@ -70,23 +78,26 @@ async function Profile() {
 
       <h2 className="mt-14 text-xl font-medium tracking-tight">Your votes</h2>
       {votes.length ? (
-        <ul className="mt-4 grid gap-2">
+        <ul className="mt-4 grid gap-3">
           {votes.map((v) => (
-            <li key={v.electionId}>
-              <Link
-                href={`/elections/${v.electionId}`}
-                className="flex items-center justify-between gap-4 rounded-full border px-6 py-4 transition-colors hover:border-primary/50 hover:bg-accent/50"
-              >
-                <span className="min-w-0">
-                  <span className="block font-medium">{v.title}</span>
-                  <span className="block truncate text-sm text-muted-foreground">
-                    {v.name} · {v.party}
-                  </span>
-                </span>
-                <span className="flex shrink-0 items-center gap-1.5 text-sm text-primary">
-                  <Check className="size-4" strokeWidth={3} /> Voted
-                </span>
-              </Link>
+            <li key={v.electionId} className="flex items-center gap-4 rounded-[1.75rem] border bg-card p-3 pr-3 sm:pr-4">
+              <CandidateAvatar name={v.name} photo={v.photo} party={v.party.code} partyLogo={v.party.logo} size={56} />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">{v.title} · 2027</p>
+                <p className="mt-0.5 truncate text-[17px] font-medium tracking-tight">{v.name}</p>
+                <p className="truncate text-sm text-muted-foreground">{v.party.name}</p>
+              </div>
+              <span className="hidden items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary sm:inline-flex">
+                <Check className="size-3.5" strokeWidth={3} /> Voted
+              </span>
+              <div className="flex items-center">
+                <ShareVoteButton electionId={v.electionId} candidateId={v.candidateId} candidateName={v.name} race={v.title} />
+                <Button asChild size="icon" variant="ghost" aria-label={`${v.title} live results`}>
+                  <Link href={`/elections/${v.electionId}`}>
+                    <ArrowUpRight className="size-[18px]" />
+                  </Link>
+                </Button>
+              </div>
             </li>
           ))}
         </ul>

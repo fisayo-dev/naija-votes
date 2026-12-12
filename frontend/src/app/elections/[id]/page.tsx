@@ -65,7 +65,11 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
             {election.type === "presidential" ? "2027" : "Governor 2027"}
           </span>
         </h1>
-        <VoteCta electionId={id} />
+        <VoteCta
+          electionId={id}
+          race={electionTitle(election)}
+          names={Object.fromEntries(election.candidates.map((c) => [c.id, c.candidate.name]))}
+        />
       </div>
       <div className="mt-12">
         <CandidateResults electionId={id} initial={firstPage} parties={getParties()} />

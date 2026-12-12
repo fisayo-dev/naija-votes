@@ -1,21 +1,43 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "@/components/ui/icons";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Share } from "@/components/ui/icons";
+import { ShareVoteDialog } from "@/components/elections/share-vote-dialog";
+import { FingerprintButton } from "@/components/vote/fingerprint-button";
 import { useMyVote } from "@/hooks/use-my-vote";
 
-/** "Vote in this race", hidden once the signed-in voter has a ballot in it. */
-export function VoteCta({ electionId }: { electionId: string }) {
+/**
+ * "Vote in this race" until the voter has a ballot here, then "Share your vote".
+ * Right after voting (?voted=1) the share dialog opens by itself.
+ */
+export function VoteCta({ electionId, race, names }: { electionId: string; race: string; names: Record<string, string> }) {
   const myVote = useMyVote(electionId);
+  // Read once on the client; the dialog itself only renders after the vote check, so there's no hydration mismatch.
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("voted") === "1");
+
+  if (myVote) {
+    return (
+      <>
+        <Button size="lg" variant="outline" className="h-14 self-start px-7 text-base sm:self-auto" onClick={() => setOpen(true)}>
+          <Share className="size-5" /> Share your vote
+        </Button>
+        <ShareVoteDialog
+          open={open}
+          onOpenChange={setOpen}
+          electionId={electionId}
+          candidateId={myVote}
+          candidateName={names[myVote] ?? "my candidate"}
+          race={race}
+        />
+      </>
+    );
+  }
+
   // undefined = still checking: keep the space so the header doesn't jump.
-  if (myVote) return null;
   return (
-    <Button asChild size="lg" className={`group self-start sm:self-auto ${myVote === undefined ? "invisible" : ""}`}>
-      <Link href={`/vote/${electionId}`}>
-        Vote in this race
-        <ArrowRight className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
-      </Link>
-    </Button>
+    <FingerprintButton href={`/vote/${electionId}`} className={`self-start sm:self-auto ${myVote === undefined ? "invisible" : ""}`}>
+      Vote in this race
+    </FingerprintButton>
   );
 }

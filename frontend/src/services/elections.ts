@@ -80,3 +80,17 @@ export function allElectionIds() {
 export const STATES_WITH_GOVERNORSHIP = elections
   .filter((e) => e.type === "governorship")
   .map((e) => e.state as string);
+
+export function getCandidate(electionId: string, candidateId: string): Candidate | null {
+  return byId.get(electionId)?.candidates.find((c) => c.id === candidateId) ?? null;
+}
+
+/** Public, voter-anonymous link for "I voted for X in this race". */
+export function sharePath(electionId: string, candidateId: string) {
+  return `/share/${electionId}/${candidateId}`;
+}
+
+/** Every (election, candidate) pair, for prerendering share pages. */
+export function allCandidateParams() {
+  return elections.flatMap((e) => e.candidates.map((c) => ({ electionId: e.id, candidateId: c.id })));
+}

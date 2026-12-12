@@ -9,7 +9,7 @@ const PRESIDENTIAL_FEATURED = ["presidential-2027-adc", "presidential-2027-ndc",
 /** Governorship cards: best-known parties first, then candidates with photos. */
 const PROMINENT = ["APC", "ADC", "NDC", "APM", "PDP", "LP"];
 
-async function toOg(c: Candidate): Promise<OgCandidate> {
+export async function toOg(c: Candidate): Promise<OgCandidate> {
   const [photo, partyLogo] = await Promise.all([publicDataUri(c.candidate.photo), publicDataUri(getParty(c.party).logo)]);
   return { name: c.candidate.name, party: c.party, photo, partyLogo };
 }

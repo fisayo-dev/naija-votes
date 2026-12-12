@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
+import { FingerprintButton } from "@/components/vote/fingerprint-button";
 import { HeroHeadline } from "@/components/home/hero-headline";
 import { CandidateResults } from "@/components/elections/candidate-results";
 import { getParties, listCandidates } from "@/services/elections";
@@ -18,13 +19,8 @@ export function Hero() {
           Scan your voter&apos;s card, pick your president and governor, and watch the count move live.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg" className="group">
-            <Link href="/vote">
-              Cast your vote
-              <ArrowRight className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
+          <FingerprintButton href="/vote">Cast your vote</FingerprintButton>
+          <Button asChild size="lg" variant="outline" className="h-14 px-7 text-base">
             <Link href="/elections">See the ballots</Link>
           </Button>
         </div>

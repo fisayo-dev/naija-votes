@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowUpRight, Check } from "@/components/ui/icons";
+import { Check } from "@/components/ui/icons";
 import { Step } from "@/components/vote/step";
 import { VerifyButton } from "@/components/vote/verify-button";
 import { requireUser } from "@/lib/session";
@@ -19,9 +19,7 @@ async function VoteSteps() {
     <ol className="mt-12">
       <Step n={1} title="Create your account" done />
       <Step n={2} title="Scan your voter's card" done={user.verified} active={!user.verified}>
-        {user.verified ? (
-          <p className="text-muted-foreground">Verified{user.state ? ` · ${user.state} State` : ""}</p>
-        ) : (
+        {!user.verified && (
           <div className="space-y-5">
             <p className="max-w-md leading-relaxed text-muted-foreground">
               You&apos;ll take a photo of your voter&apos;s card or NIN slip, then a quick selfie. It takes about a minute.
@@ -30,7 +28,7 @@ async function VoteSteps() {
           </div>
         )}
       </Step>
-      <Step n={3} title="Cast your votes" active={user.verified}>
+      <Step n={3} title="Cast your votes" done={user.votedIn.length > 0} active={user.verified}>
         {user.verified && (
           <div className="space-y-3">
             {user.state && !gov && (
@@ -52,12 +50,10 @@ async function VoteSteps() {
                         <span className="block font-medium">{r!.title}</span>
                         {pick && <span className="block truncate text-sm text-muted-foreground">You voted for {pick.candidate.name}</span>}
                       </span>
-                      {voted ? (
+                      {voted && (
                         <span className="flex items-center gap-1.5 text-sm text-primary">
                           <Check className="size-4" strokeWidth={3} /> Voted
                         </span>
-                      ) : (
-                        <ArrowUpRight className="size-5 text-muted-foreground transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       )}
                     </Link>
                   </li>
