@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight } from "@/components/ui/icons";
-import { Button } from "@/components/ui/button";
 import { CandidateResults } from "@/components/elections/candidate-results";
+import { VoteCta } from "@/components/elections/vote-cta";
 import { VotedToast } from "@/components/elections/voted-toast";
 import { allElectionIds, getElection, getParties, listCandidates, electionTitle } from "@/services/elections";
 import { siteConfig } from "@/configs/site";
@@ -66,12 +65,7 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
             {election.type === "presidential" ? "2027" : "Governor 2027"}
           </span>
         </h1>
-        <Button asChild size="lg" className="group self-start sm:self-auto">
-          <Link href={`/vote/${id}`}>
-            Vote in this race
-            <ArrowRight className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
-          </Link>
-        </Button>
+        <VoteCta electionId={id} />
       </div>
       <div className="mt-12">
         <CandidateResults electionId={id} initial={firstPage} parties={getParties()} />
