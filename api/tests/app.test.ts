@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   createVote: vi.fn(),
   findElection: vi.fn(),
   findCandidate: vi.fn(),
+  votesByUser: vi.fn(),
 }));
 
 vi.mock("../src/repositories/user.repository.js", () => ({
@@ -27,7 +28,7 @@ vi.mock("../src/repositories/user.repository.js", () => ({
     create: mocks.createUser,
     findByEmail: vi.fn().mockResolvedValue(null),
     markVerified: vi.fn(),
-    votedElectionIds: vi.fn().mockResolvedValue([]),
+    votesByUser: mocks.votesByUser,
   },
   sessionRepository: {
     create: vi.fn(),
@@ -55,6 +56,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.findUserByTokenHash.mockResolvedValue(verifiedLagosUser);
   mocks.findCandidate.mockResolvedValue({ id: "c" });
+  mocks.votesByUser.mockResolvedValue({});
 });
 
 describe("errors", () => {
@@ -82,7 +84,7 @@ describe("auth", () => {
     const res = await request(app).post("/v1/auth/signup").send({ firstName: "Ada", lastName: "Obi", email: "ADA@example.com ", password: "correct horse" });
     expect(res.status).toBe(201);
     expect(res.body.token).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(res.body.user).toMatchObject({ email: "ada@example.com", verified: false, votedIn: [] });
+    expect(res.body.user).toMatchObject({ email: "ada@example.com", verified: false, votedIn: [], votes: {} });
     expect(JSON.stringify(res.body)).not.toContain("passwordHash");
     expect(mocks.createUser.mock.calls[0]![0].passwordHash).toMatch(/^\$argon2id\$/);
   });
@@ -108,7 +110,13 @@ describe("auth", () => {
   it("me returns the public user", async () => {
     const res = await request(app).get("/v1/auth/me").set(auth);
     expect(res.status).toBe(200);
-    expect(res.body.user).toEqual({ id: verifiedLagosUser.id, firstName: "Ada", lastName: "Obi", email: "ada@example.com", verified: true, state: "Lagos", votedIn: [] });
+    expect(res.body.user).toEqual({ id: verifiedLagosUser.id, firstName: "Ada", lastName: "Obi", email: "ada@example.com", verified: true, state: "Lagos", votedIn: [], votes: {} });
+  });
+
+  it("me tells the voter who they voted for", async () => {
+    mocks.votesByUser.mockResolvedValue({ "presidential-2027": "c" });
+    const res = await request(app).get("/v1/auth/me").set(auth);
+    expect(res.body.user).toMatchObject({ votedIn: ["presidential-2027"], votes: { "presidential-2027": "c" } });
   });
 });
 

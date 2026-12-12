@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from "@/components/ui/icons";
 import { Step } from "@/components/vote/step";
 import { VerifyButton } from "@/components/vote/verify-button";
 import { requireUser } from "@/lib/session";
-import { getElectionSummary, governorshipForState } from "@/services/elections";
+import { getElection, getElectionSummary, governorshipForState } from "@/services/elections";
 
 export const metadata: Metadata = { title: "Vote", robots: { index: false } };
 
@@ -41,13 +41,17 @@ async function VoteSteps() {
             <ul className="grid gap-2 sm:max-w-md">
               {races.filter(Boolean).map((r) => {
                 const voted = user.votedIn.includes(r!.id);
+                const pick = getElection(r!.id)?.candidates.find((c) => c.id === user.votes?.[r!.id]);
                 return (
                   <li key={r!.id}>
                     <Link
                       href={voted ? `/elections/${r!.id}` : `/vote/${r!.id}`}
                       className="group flex items-center justify-between rounded-full border px-6 py-4 transition-colors hover:border-primary/50 hover:bg-accent/50"
                     >
-                      <span className="font-medium">{r!.title}</span>
+                      <span className="min-w-0">
+                        <span className="block font-medium">{r!.title}</span>
+                        {pick && <span className="block truncate text-sm text-muted-foreground">You voted for {pick.candidate.name}</span>}
+                      </span>
                       {voted ? (
                         <span className="flex items-center gap-1.5 text-sm text-primary">
                           <Check className="size-4" strokeWidth={3} /> Voted

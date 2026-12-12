@@ -9,6 +9,8 @@ export type User = {
   state: string | null;
   /** Election ids this user has already voted in. */
   votedIn: string[];
+  /** Election id -> the candidate this user voted for. */
+  votes: Record<string, string>;
 };
 
 export type ActionState = {

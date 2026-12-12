@@ -7,6 +7,8 @@ export type PublicUser = {
   verified: boolean;
   state: string | null;
   votedIn: string[];
+  /** Election id -> the candidate this user voted for. Only ever sent to the user themselves. */
+  votes: Record<string, string>;
 };
 
 /** The signed-in user attached to a request by `requireAuth`. */

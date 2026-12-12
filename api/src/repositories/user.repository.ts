@@ -23,9 +23,10 @@ export const userRepository = {
       .where(and(eq(users.id, id), isNull(users.verifiedAt)));
   },
 
-  async votedElectionIds(userId: string) {
-    const rows = await db.select({ electionId: votes.electionId }).from(votes).where(eq(votes.userId, userId));
-    return rows.map((r) => r.electionId);
+  /** The user's own ballot: election id -> candidate id. */
+  async votesByUser(userId: string): Promise<Record<string, string>> {
+    const rows = await db.select({ electionId: votes.electionId, candidateId: votes.candidateId }).from(votes).where(eq(votes.userId, userId));
+    return Object.fromEntries(rows.map((r) => [r.electionId, r.candidateId]));
   },
 };
 

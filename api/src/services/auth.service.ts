@@ -22,7 +22,8 @@ export function toAuthUser(u: UserRow): AuthUser {
   return { id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, verifiedAt: u.verifiedAt, state: u.state };
 }
 
-export async function toPublicUser(u: AuthUser, votedIn?: string[]): Promise<PublicUser> {
+export async function toPublicUser(u: AuthUser, ballot?: Record<string, string>): Promise<PublicUser> {
+  const votes = ballot ?? (await userRepository.votesByUser(u.id));
   return {
     id: u.id,
     firstName: u.firstName,
@@ -30,7 +31,8 @@ export async function toPublicUser(u: AuthUser, votedIn?: string[]): Promise<Pub
     email: u.email,
     verified: u.verifiedAt !== null,
     state: u.state,
-    votedIn: votedIn ?? (await userRepository.votedElectionIds(u.id)),
+    votedIn: Object.keys(votes),
+    votes,
   };
 }
 
@@ -45,7 +47,7 @@ export const authService = {
       throw e;
     }
     const token = await issueSession(user.id);
-    return { token, user: await toPublicUser(toAuthUser(user), []) };
+    return { token, user: await toPublicUser(toAuthUser(user), {}) };
   },
 
   async login(input: { email: string; password: string }) {
