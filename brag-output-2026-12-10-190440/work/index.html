@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>NaijaVotes launch</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  @font-face { font-family: "Aspekta"; src: url(assets/fonts/Aspekta-300.woff2) format("woff2"); font-weight: 100 300; }
+  @font-face { font-family: "Aspekta"; src: url(assets/fonts/Aspekta-400.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Aspekta"; src: url(assets/fonts/Aspekta-500.woff2) format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Aspekta"; src: url(assets/fonts/Aspekta-600.woff2) format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Aspekta"; src: url(assets/fonts/Aspekta-700.woff2) format("woff2"); font-weight: 700; }
+  :root { --font-aspekta: "Aspekta"; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; cursor: none; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .mask > span { display: block; will-change: transform; }
+  .cursor { position: absolute; left: 0; top: 0; width: 28px; height: 28px; pointer-events: none; z-index: 40; }
+  .cursor img { position: absolute; inset: 0; width: 28px; height: 28px; }
+  .scanline { position: absolute; left: 0; right: 0; height: 3px; background: var(--primary); }
+  .scanglow { position: absolute; left: 0; right: 0; height: 60px; background: linear-gradient(to top, color-mix(in oklch, var(--primary) 35%, transparent), transparent); }
+  .ghost-bar { height: 8px; border-radius: 999px; background: #2a2a2e; }
+  .counter { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- 1. HOOK -->
+<section class="scene" id="s1">
+  <div class="flex h-full flex-col items-center justify-center text-center" id="s1-wrap">
+    <h1 class="text-[132px] font-extralight leading-[0.95] tracking-[-0.045em]">
+      <span class="relative block overflow-hidden pb-[0.16em]">
+        <span class="block" id="h1a">Nigeria votes in</span>
+        <span class="absolute inset-x-0 top-0 block" id="h1b">You can vote</span>
+      </span>
+      <span class="relative block overflow-hidden pb-[0.16em]">
+        <span class="block text-primary" id="h2a">2027.</span>
+        <span class="absolute inset-x-0 top-0 block text-primary" id="h2b">today.</span>
+      </span>
+    </h1>
+  </div>
+</section>
+
+<!-- 2. REVEAL: the real header + hero -->
+<section class="scene" id="s2">
+  <div id="s2-zoom" class="h-full origin-[50%_45%]">
+    <header id="s2-header" class="border-b border-transparent bg-background/85">
+      <div class="container-page flex h-[72px] items-center justify-between gap-4">
+        <a class="flex items-center gap-2.5 rounded-full">
+          <svg viewBox="0 0 32 32" class="block size-8 shrink-0 overflow-visible"><circle cx="16" cy="16" r="16" class="fill-primary"/><path d="M9.5 22V10.5L19 21l4.5-11" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="stroke-primary-foreground"/></svg>
+          <span class="text-[17px] font-semibold tracking-tight">NaijaVotes</span>
+        </a>
+        <nav class="flex items-center gap-1">
+          <a class="rounded-full px-4 py-2 text-sm text-muted-foreground">Elections</a>
+          <a class="rounded-full px-4 py-2 text-sm text-muted-foreground">Vote</a>
+          <a class="rounded-full px-4 py-2 text-sm text-muted-foreground">FAQ</a>
+        </nav>
+        <div class="flex shrink-0 items-center gap-1">
+          <a class="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-medium">Log in</a>
+          <a class="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground">Sign up</a>
+        </div>
+      </div>
+    </header>
+    <div class="container-page flex flex-col items-center pb-14 pt-24 text-center">
+      <h1 class="text-[6.4rem] font-extralight leading-[0.95] tracking-[-0.045em]">
+        <span class="mask"><span id="s2-l1">Vote in 2027</span></span>
+        <span class="mask"><span id="s2-l2">before <span class="text-primary">2027.</span></span></span>
+      </h1>
+      <p id="s2-sub" class="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Scan your voter's card, pick your president and governor, and watch the count move live.</p>
+      <div id="s2-btns" class="mt-9 flex flex-wrap justify-center gap-3">
+        <a class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-[15px] font-medium text-primary-foreground has-[>svg]:px-6">Cast your vote
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L4.99997 12"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"/></svg></a>
+        <a class="inline-flex h-12 items-center justify-center gap-2 rounded-full border bg-background px-7 text-[15px] font-medium">See the ballots</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VERIFY -->
+<section class="scene" id="s3">
+  <div class="mx-auto grid h-full w-[1120px] grid-cols-[400px_1fr] items-center gap-16">
+    <h2 class="text-[60px] font-extralight leading-[0.98] tracking-[-0.04em]">
+      <span class="mask"><span class="cap">Scan your</span></span>
+      <span class="mask"><span class="cap">voter's <span class="text-primary">card.</span></span></span>
+    </h2>
+    <div class="panel relative rounded-[2rem] border bg-card p-10" id="s3-panel">
+      <h1 class="text-5xl font-extralight tracking-[-0.04em]">Your ballot</h1>
+      <ol class="mt-9">
+        <li class="relative flex gap-5 pb-8">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary bg-primary text-sm font-medium text-primary-foreground">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5"/></svg>
+          </span>
+          <div class="min-w-0 flex-1 pt-1.5"><h2 class="text-xl font-medium tracking-tight">Create your account</h2></div>
+        </li>
+        <li class="relative flex gap-5 pb-8">
+          <span id="s3-n2" class="flex size-10 shrink-0 items-center justify-center rounded-full border border-foreground text-sm font-medium">2</span>
+          <span id="s3-n2done" class="absolute left-0 top-0 hidden size-10 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5"/></svg>
+          </span>
+          <div class="min-w-0 flex-1 pt-1.5">
+            <h2 class="text-xl font-medium tracking-tight">Scan your voter's card</h2>
+            <div class="mt-3" id="s3-pending">
+              <div class="space-y-5">
+                <p class="max-w-md leading-relaxed text-muted-foreground">You'll take a photo of your voter's card or NIN slip, then a quick selfie. It takes about a minute.</p>
+                <a id="s3-btn" class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground">Scan my voter's card
+                  <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L4.99997 12"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"/></svg></a>
+              </div>
+            </div>
+            <div class="mt-3 hidden" id="s3-done"><p class="text-muted-foreground">Verified · Lagos State</p></div>
+          </div>
+        </li>
+        <li class="relative flex gap-5" id="s3-step3">
+          <span id="s3-n3" class="flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-medium">3</span>
+          <div class="min-w-0 flex-1 pt-1.5">
+            <h2 class="text-xl font-medium tracking-tight">Cast your votes</h2>
+            <ul class="mt-3 hidden gap-2" id="s3-races">
+              <li class="race flex items-center justify-between rounded-full border px-6 py-4"><span class="font-medium">Presidential election</span>
+                <svg viewBox="0 0 24 24" class="size-5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L6 18"/><path d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"/></svg></li>
+              <li class="race flex items-center justify-between rounded-full border px-6 py-4"><span class="font-medium">Lagos governorship</span>
+                <svg viewBox="0 0 24 24" class="size-5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L6 18"/><path d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"/></svg></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <!-- placeholder card being scanned: no personal data -->
+      <div id="s3-scan" class="absolute left-1/2 top-1/2 h-[230px] w-[364px] overflow-hidden rounded-[1.5rem] border bg-muted">
+        <div class="absolute left-6 top-6 flex items-center gap-2">
+          <svg viewBox="0 0 32 32" class="size-6"><circle cx="16" cy="16" r="16" class="fill-primary"/><path d="M9.5 22V10.5L19 21l4.5-11" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="stroke-primary-foreground"/></svg>
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Voter's card</span>
+        </div>
+        <div class="absolute bottom-6 left-6 flex size-[92px] items-center justify-center rounded-[1rem] bg-[#202024]">
+          <svg viewBox="0 0 24 24" class="size-12 text-[#3a3a40]" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg>
+        </div>
+        <div class="absolute bottom-[30px] left-[136px] right-6 space-y-3">
+          <div class="ghost-bar w-[70%]"></div><div class="ghost-bar w-[90%]"></div><div class="ghost-bar w-[55%]"></div><div class="ghost-bar w-[78%]"></div>
+        </div>
+        <div id="s3-glow" class="scanglow"></div>
+        <div id="s3-line" class="scanline"></div>
+      </div>
+
+      <div class="cursor" id="s3-cursor"><img src="assets/img/arrow.svg" class="c-arrow"><img src="assets/img/hand.svg" class="c-hand"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. VOTE -->
+<section class="scene" id="s4">
+  <div class="mx-auto grid h-full w-[1120px] grid-cols-[400px_1fr] items-center gap-16">
+    <h2 class="text-[60px] font-extralight leading-[0.98] tracking-[-0.04em]">
+      <span class="mask"><span class="cap">One vote.</span></span>
+      <span class="mask"><span class="cap">Totally <span class="text-primary">secret.</span></span></span>
+    </h2>
+    <div class="panel relative rounded-[2rem] border bg-card p-8" id="s4-panel">
+      <h1 class="text-[2.6rem] font-extralight leading-[0.98] tracking-[-0.04em]">Presidential election</h1>
+      <p class="mt-3 text-muted-foreground">Mark one candidate.</p>
+      <div class="relative mt-6">
+        <div class="grid gap-2.5" id="s4-rows"></div>
+        <div id="s4-frost" class="absolute -inset-1 rounded-[1.75rem] bg-card"></div>
+        <div id="s4-lock" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
+          <span class="flex size-14 items-center justify-center rounded-full bg-background/80 text-primary">
+            <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V17.5M13 14.5C13 15.0523 12.5523 15.5 12 15.5C11.4477 15.5 11 15.0523 11 14.5C11 13.9477 11.4477 13.5 12 13.5C12.5523 13.5 13 13.9477 13 14.5Z"/><path d="M16.5 9V6.5C16.5 4.01472 14.4853 2 12 2C9.51471 2 7.49999 4.01472 7.49999 6.5V9"/><path d="M4.2678 18.8447C4.49268 20.515 5.87612 21.8235 7.55965 21.9009C8.97627 21.966 10.4153 22 12 22C13.5847 22 15.0237 21.966 16.4403 21.9009C18.1239 21.8235 19.5073 20.515 19.7322 18.8447C19.8789 17.7547 20 16.6376 20 15.5C20 14.3624 19.8789 13.2453 19.7322 12.1553C19.5073 10.485 18.1239 9.17649 16.4403 9.09909C15.0237 9.03397 13.5847 9 12 9C10.4153 9 8.97627 9.03397 7.55965 9.09909C5.87612 9.17649 4.49268 10.485 4.2678 12.1553C4.12104 13.2453 3.99999 14.3624 3.99999 15.5C3.99999 16.6376 4.12104 17.7547 4.2678 18.8447Z"/></svg>
+          </span>
+          <span class="rounded-full bg-background/80 px-4 py-1.5 text-lg font-medium tracking-tight">Your vote stays secret</span>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-between gap-4 rounded-full border bg-background/90 p-2 pl-6">
+        <p class="truncate text-sm text-muted-foreground" id="s4-bar"><span id="s4-pick">Pick one candidate</span><span id="s4-sel" class="hidden">Selected <span class="inline-block font-medium text-foreground blur-[5px]">Hidden Name</span></span></p>
+        <a id="s4-review" class="inline-flex h-12 items-center justify-center rounded-full bg-primary px-7 text-[15px] font-medium text-primary-foreground">Review vote</a>
+      </div>
+      <div class="cursor" id="s4-cursor"><img src="assets/img/arrow.svg" class="c-arrow"><img src="assets/img/hand.svg" class="c-hand"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LIVE -->
+<section class="scene" id="s5">
+  <div class="mx-auto grid h-full w-[1120px] grid-cols-[470px_1fr] items-center gap-14">
+    <h2 class="text-[60px] font-extralight leading-[0.98] tracking-[-0.04em]">
+      <span class="mask"><span class="cap">Watch the count</span></span>
+      <span class="mask"><span class="cap">move <span class="text-primary">live.</span></span></span>
+    </h2>
+    <div class="panel rounded-[2rem] border bg-card p-8 pb-0" id="s5-panel">
+      <div class="text-center">
+        <h2 class="text-[2rem] font-extralight tracking-[-0.03em]">Presidential race</h2>
+        <p class="mt-1 text-lg text-muted-foreground"><span class="counter text-2xl font-semibold tracking-tight text-foreground" id="s5-count">0</span> votes cast · 18 candidates</p>
+      </div>
+      <ol class="mx-auto mt-10 grid max-w-3xl grid-cols-3 items-end gap-4">
+        <li class="pod flex min-w-0 flex-col items-center text-center" data-h="190" data-ring="#c5cad2">
+          <span class="seat flex size-[72px] items-center justify-center rounded-full border-2 border-dashed border-[#c5cad2]/60 text-2xl font-light text-muted-foreground">?</span>
+          <div class="step metal metal-silver mt-5 w-full rounded-t-[1.75rem] border-t border-white/50"></div>
+        </li>
+        <li class="pod flex min-w-0 flex-col items-center text-center" data-h="250" data-ring="#d6ad45">
+          <span class="seat flex size-[88px] items-center justify-center rounded-full border-2 border-dashed border-[#d6ad45]/60 text-3xl font-light text-muted-foreground">?</span>
+          <div class="step metal metal-gold mt-5 w-full rounded-t-[1.75rem] border-t border-white/50"></div>
+        </li>
+        <li class="pod flex min-w-0 flex-col items-center text-center" data-h="140" data-ring="#d0895b">
+          <span class="seat flex size-[72px] items-center justify-center rounded-full border-2 border-dashed border-[#d0895b]/60 text-2xl font-light text-muted-foreground">?</span>
+          <div class="step metal metal-bronze mt-5 w-full rounded-t-[1.75rem] border-t border-white/50"></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6. OUTRO -->
+<section class="scene" id="s6">
+  <div class="flex h-full flex-col items-center justify-center text-center">
+    <div id="s6-logo" class="flex items-center gap-3">
+      <svg viewBox="0 0 32 32" class="block size-12 shrink-0 overflow-visible"><circle cx="16" cy="16" r="16" class="fill-primary"/><path d="M9.5 22V10.5L19 21l4.5-11" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="stroke-primary-foreground"/></svg>
+      <span class="text-[28px] font-semibold tracking-tight">NaijaVotes</span>
+    </div>
+    <h1 class="mt-10 text-[7rem] font-extralight leading-[0.95] tracking-[-0.045em]">
+      <span class="mask"><span id="s6-l1">Vote in 2027</span></span>
+      <span class="mask"><span id="s6-l2">before <span class="text-primary">2027.</span></span></span>
+    </h1>
+    <a id="s6-btn" class="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-primary px-8 text-[17px] font-medium text-primary-foreground">Cast your vote
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L4.99997 12"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"/></svg></a>
+    <p id="s6-foot" class="mt-7 text-muted-foreground">18 presidential tickets · 28 governorship races</p>
+  </div>
+</section>
+
+<template id="row-tpl">
+  <label class="row flex items-center gap-4 rounded-full border p-2 pr-4">
+    <span class="av relative inline-flex size-[56px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-[20px] text-primary"></span>
+    <span class="min-w-0 flex-1">
+      <span class="nm block truncate text-[17px] font-medium tracking-tight"></span>
+      <span class="sb block truncate text-sm text-muted-foreground"></span>
+    </span>
+    <span class="pl relative inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-white text-[10px] font-semibold text-neutral-900"></span>
+    <span class="rd flex size-7 shrink-0 items-center justify-center rounded-full border-2"><span class="dot size-3.5 rounded-full bg-primary"></span></span>
+  </label>
+</template>
+
+<script>
+// Ballot rows: INEC's first five presidential tickets, in ballot order (by party code).
+const ROWS = [
+  { name: "Rufai Adekunle Omo-Aje", party: "Action Alliance", mate: "Shehu Hussaini", code: "AA", photo: null, logo: null },
+  { name: "Omoyele Sowore", party: "African Action Congress", mate: "Haruna Garba Magashi", code: "AAC", photo: "assets/img/omoyele-sowore.jpg", logo: null },
+  { name: "Atiku Abubakar", party: "African Democratic Congress", mate: "Chibuike Rotimi Amaechi", code: "ADC", photo: "assets/img/atiku-abubakar.jpg", logo: "assets/img/adc.png" },
+  { name: "Aliyu Abbas-Bin", party: "Action Democratic Party", mate: "Chinazam Ike", code: "ADP", photo: null, logo: null },
+  { name: "Bola Ahmed Tinubu", party: "All Progressives Congress", mate: "Kashim Shettima", code: "APC", photo: "assets/img/bola-ahmed-tinubu.jpg", logo: "assets/img/apc.png" },
+];
+const PICK = 3; // hidden under the privacy blur before the click
+const initials = (n) => n.split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+const rowsEl = document.getElementById("s4-rows");
+const tpl = document.getElementById("row-tpl");
+ROWS.forEach((r) => {
+  const el = tpl.content.firstElementChild.cloneNode(true);
+  el.querySelector(".av").innerHTML = r.photo ? `<img src="${r.photo}" class="absolute inset-0 size-full object-cover object-top">` : `<span class="font-semibold">${initials(r.name)}</span>`;
+  el.querySelector(".nm").textContent = r.name;
+  el.querySelector(".sb").textContent = `${r.party} · with ${r.mate}`;
+  el.querySelector(".pl").innerHTML = r.logo ? `<img src="${r.logo}" class="absolute inset-0 size-full object-contain p-[3px]">` : r.code;
+  rowsEl.appendChild(el);
+});
+
+// ---- timing helpers ----
+const cl = (x) => Math.max(0, Math.min(1, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const expo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const cubic = (x) => 1 - Math.pow(1 - x, 3);
+const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = (id) => document.getElementById(id);
+const S = (el, css) => Object.assign(el.style, css);
+
+const SCENES = [["s1", 0, 3.5], ["s2", 3.5, 6.5], ["s3", 6.5, 10], ["s4", 10, 13.5], ["s5", 13.5, 17], ["s6", 17, 20.01]];
+
+// Element offset inside an ancestor, ignoring transforms.
+function offsetIn(el, anc) {
+  let x = 0, y = 0, n = el;
+  while (n && n !== anc) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+// Mask line reveal: yPercent 105 -> 0.
+const rise = (el, t, a, d = 0.9) => { el.style.transform = `translateY(${lerp(105, 0, expo(pr(t, a, a + d)))}%)`; };
+const exitFade = (sceneEl, t, end) => { const x = pr(t, end - 0.2, end); S(sceneEl, { opacity: 1 - x, transform: `translateY(${-14 * cubic(x)}px)` }); };
+function cursor(el, x, y, hand, press, opacity, blur = 0) {
+  S(el, { transform: `translate(${x}px, ${y}px) scale(${press ? 0.88 : 1})`, opacity, filter: blur ? `blur(${blur}px)` : "none" });
+  el.querySelector(".c-arrow").style.opacity = hand ? 0 : 1;
+  el.querySelector(".c-hand").style.opacity = hand ? 1 : 0;
+}
+let L = null; // layout measurements, taken once
+function measure() {
+  const s3 = $("s3"), s4 = $("s4");
+  s3.style.display = s4.style.display = "block";
+  $("s3-pending").classList.remove("hidden");
+  const p3 = $("s3-panel"), b = offsetIn($("s3-btn"), p3);
+  const p4 = $("s4-panel"), rows = [...rowsEl.children].map((r) => offsetIn(r, p4)), rv = offsetIn($("s4-review"), p4), rws = offsetIn(rowsEl, p4);
+  s3.style.display = s4.style.display = "none";
+  L = { btn: b, p3: { w: p3.offsetWidth, h: p3.offsetHeight }, rows, rv, rws, p4: { w: p4.offsetWidth, h: p4.offsetHeight } };
+}
+
+window.setTime = function (t) {
+  if (!L) measure();
+  for (const [id, a, b] of SCENES) $(id).style.display = t >= a && t < b ? "block" : "none";
+
+  // 1. HOOK
+  if (t < 3.5) {
+    const s = $("s1");
+    S(s, { opacity: 1, transform: "none" });
+    const swap = (t2) => expo(pr(t, t2, t2 + 0.6));
+    const sw1 = swap(1.9), sw2 = swap(1.98);
+    $("h1a").style.transform = `translateY(${lerp(105, 0, expo(pr(t, 0.05, 0.9))) - 140 * sw1}%)`;
+    $("h2a").style.transform = `translateY(${lerp(105, 0, expo(pr(t, 0.13, 0.98))) - 140 * sw2}%)`;
+    $("h1b").style.transform = `translateY(${110 * (1 - sw1)}%)`;
+    $("h2b").style.transform = `translateY(${110 * (1 - sw2)}%)`;
+    exitFade(s, t, 3.5);
+  }
+
+  // 2. REVEAL
+  if (t >= 3.5 && t < 6.5) {
+    const s = $("s2");
+    S(s, { opacity: 1, transform: "none" });
+    const h = expo(pr(t, 3.5, 4.2));
+    S($("s2-header"), { transform: `translateY(${-100 * (1 - h)}%)`, opacity: h });
+    rise($("s2-l1"), t, 3.58, 1.0);
+    rise($("s2-l2"), t, 3.66, 1.0);
+    const sub = cubic(pr(t, 3.95, 4.55));
+    S($("s2-sub"), { opacity: sub, transform: `translateY(${14 * (1 - sub)}px)` });
+    const bt = expo(pr(t, 4.15, 4.7));
+    S($("s2-btns"), { opacity: bt, transform: `translateY(${12 * (1 - bt)}px) scale(${lerp(0.96, 1, bt)})` });
+    $("s2-zoom").style.transform = `scale(${lerp(1, 1.045, io(pr(t, 3.5, 6.5)))})`;
+    exitFade(s, t, 6.5);
+  }
+
+  // 3. VERIFY
+  if (t >= 6.5 && t < 10) {
+    const s = $("s3");
+    S(s, { opacity: 1, transform: "none" });
+    s.querySelectorAll(".cap").forEach((c, i) => rise(c, t, 6.55 + i * 0.08));
+    const pin = expo(pr(t, 6.6, 7.3));
+    S($("s3-panel"), { opacity: pin, transform: `translateY(${28 * (1 - pin)}px)` });
+    const verified = t >= 9.0;
+    $("s3-pending").classList.toggle("hidden", verified);
+    $("s3-done").classList.toggle("hidden", !verified);
+    $("s3-n2").style.visibility = verified ? "hidden" : "visible";
+    $("s3-n2done").style.display = verified ? "flex" : "none";
+    const chk = expo(pr(t, 9.0, 9.35));
+    $("s3-n2done").style.transform = `scale(${lerp(0.6, 1, chk)})`;
+    $("s3-step3").style.opacity = verified ? lerp(0.5, 1, cubic(pr(t, 9.0, 9.3))) : 0.5;
+    $("s3-n3").classList.toggle("border-foreground", verified);
+    const races = $("s3-races");
+    races.classList.toggle("hidden", !verified); races.classList.toggle("grid", verified);
+    races.querySelectorAll(".race").forEach((r, i) => { const x = expo(pr(t, 9.05 + i * 0.08, 9.55 + i * 0.08)); S(r, { opacity: x, transform: `translateY(${10 * (1 - x)}px)` }); });
+    // button press
+    const press = t >= 8.0 && t < 8.15;
+    $("s3-btn").style.transform = `scale(${press ? 0.97 : 1})`;
+    // scanning card (placeholder, no personal data)
+    const sc = $("s3-scan");
+    const cin = expo(pr(t, 8.1, 8.4)), cout = cubic(pr(t, 8.9, 9.1));
+    S(sc, { opacity: cin * (1 - cout), transform: `translate(-50%, -50%) scale(${lerp(0.92, 1, cin) + 0.03 * cout})`, display: t > 8.05 && t < 9.12 ? "block" : "none" });
+    const sweep = io(pr(t, 8.3, 8.9));
+    $("s3-line").style.top = `${lerp(-3, 230, sweep)}px`;
+    $("s3-glow").style.top = `${lerp(-63, 170, sweep)}px`;
+    // cursor
+    const c = $("s3-cursor"), tx = L.btn.x + L.btn.w * 0.62, ty = L.btn.y + L.btn.h * 0.55;
+    const mv = io(pr(t, 7.3, 7.95));
+    const cx = lerp(L.p3.w - 40, tx, mv), cy = lerp(L.p3.h + 10, ty, mv);
+    const op = cubic(pr(t, 7.2, 7.4)) * (1 - cubic(pr(t, 8.15, 8.35)));
+    cursor(c, cx, cy, mv > 0.85, press, op);
+    exitFade(s, t, 10);
+  }
+
+  // 4. VOTE
+  if (t >= 10 && t < 13.5) {
+    const s = $("s4");
+    S(s, { opacity: 1, transform: "none" });
+    s.querySelectorAll(".cap").forEach((c, i) => rise(c, t, 10.05 + i * 0.08));
+    const pin = expo(pr(t, 10.05, 10.7));
+    S($("s4-panel"), { opacity: pin, transform: `translateY(${28 * (1 - pin)}px)` });
+    [...rowsEl.children].forEach((r, i) => {
+      const x = expo(pr(t, 10.2 + i * 0.07, 10.75 + i * 0.07));
+      S(r, { opacity: x, transform: `translateY(${16 * (1 - x)}px)` });
+      const on = i === PICK && t >= 11.5;
+      r.classList.toggle("border-primary", on); r.classList.toggle("bg-primary-soft", on);
+      r.querySelector(".rd").classList.toggle("border-primary", on);
+      r.querySelector(".dot").style.transform = `scale(${on ? expo(pr(t, 11.5, 11.7)) : 0})`;
+    });
+    const bl = io(pr(t, 10.85, 11.2));
+    rowsEl.style.filter = bl > 0 ? `blur(${9 * bl}px)` : "none";
+    rowsEl.style.opacity = lerp(1, 0.75, bl);
+    $("s4-frost").style.opacity = 0.82 * bl;
+    const lk = expo(pr(t, 11.0, 11.4));
+    S($("s4-lock"), { opacity: lk, transform: `scale(${lerp(0.94, 1, lk)})` });
+    const sel = t >= 11.5;
+    $("s4-pick").classList.toggle("hidden", sel); $("s4-sel").classList.toggle("hidden", !sel);
+    const press = t >= 12.5 && t < 12.65;
+    S($("s4-review"), { opacity: sel ? 1 : 0.5, transform: `scale(${press ? 0.97 : 1})` });
+    // cursor: the pick happens under the frost; the cursor only appears once it is made
+    const c = $("s4-cursor");
+    const a = { x: L.rws.x + L.rws.w * 0.62, y: L.rws.y + L.rws.h - 30 }, d = { x: L.rv.x + L.rv.w * 0.6, y: L.rv.y + L.rv.h * 0.55 };
+    const m2 = io(pr(t, 11.6, 12.3));
+    cursor(c, lerp(a.x, d.x, m2), lerp(a.y, d.y, m2), m2 > 0.85, press, cubic(pr(t, 11.5, 11.7)));
+    exitFade(s, t, 13.5);
+  }
+
+  // 5. LIVE
+  if (t >= 13.5 && t < 17) {
+    const s = $("s5");
+    S(s, { opacity: 1, transform: "none" });
+    s.querySelectorAll(".cap").forEach((c, i) => rise(c, t, 13.55 + i * 0.08));
+    const pin = expo(pr(t, 13.55, 14.2));
+    S($("s5-panel"), { opacity: pin, transform: `translateY(${28 * (1 - pin)}px)` });
+    const starts = [14.0, 14.5, 15.0];
+    s.querySelectorAll(".pod").forEach((p, i) => {
+      const x = expo(pr(t, starts[i], starts[i] + 0.7));
+      p.querySelector(".step").style.height = `${Math.round(+p.dataset.h * x)}px`;
+      const st = expo(pr(t, starts[i] + 0.1, starts[i] + 0.55));
+      S(p.querySelector(".seat"), { opacity: st, transform: `scale(${lerp(0.7, 1, st)})` });
+    });
+    // illustrative live count, in the site's compact format
+    const n = Math.round(12408 * cubic(pr(t, 13.8, 16.6)));
+    $("s5-count").textContent = n < 1000 ? String(n) : new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+    exitFade(s, t, 17);
+  }
+
+  // 6. OUTRO
+  if (t >= 17) {
+    const lg = expo(pr(t, 17.05, 17.6));
+    S($("s6-logo"), { opacity: lg, transform: `translateY(${14 * (1 - lg)}px) scale(${lerp(0.9, 1, lg)})` });
+    rise($("s6-l1"), t, 17.15, 1.0);
+    rise($("s6-l2"), t, 17.23, 1.0);
+    const bt = expo(pr(t, 17.5, 18.0));
+    S($("s6-btn"), { opacity: bt, transform: `translateY(${12 * (1 - bt)}px) scale(${lerp(0.94, 1, bt)})` });
+    const ft = cubic(pr(t, 17.6, 18.1));
+    S($("s6-foot"), { opacity: ft, transform: `translateY(${8 * (1 - ft)}px)` });
+  }
+};
+
+window.ready = async function () {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => (i.complete ? i.decode().catch(() => {}) : new Promise((r) => { i.onload = i.onerror = r; }))));
+  measure();
+  return true;
+};
+</script>
+</body>
+</html>

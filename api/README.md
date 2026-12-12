@@ -26,12 +26,12 @@ Create two GitHub environments, `production` and `development`, each with a `DAT
 
 | Method | Path | Auth | Notes |
 | --- | --- | --- | --- |
-| POST | `/auth/signup` | – | `{ firstName, lastName, email, password }` → `{ token, user }` |
+| POST | `/auth/signup` | – | `{ firstName, lastName, email, password, state }` → `{ token, user }` |
 | POST | `/auth/login` | – | `{ email, password }` → `{ token, user }` |
 | GET | `/auth/me` | Bearer | `{ user }` |
 | POST | `/auth/logout` | Bearer | revokes the session |
 | POST | `/verification/session` | Bearer | starts a Didit session → `{ url }` |
-| POST | `/verification/complete` | Bearer | `{ sessionId }` → `{ status, reason?, state? }` |
+| POST | `/verification/complete` | Bearer | `{ sessionId }` → `{ status, reason? }` |
 | POST | `/verification/webhook` | Didit signature | Didit status webhooks |
 | POST | `/votes` | Bearer | `{ electionId, candidateId }` |
 | GET | `/elections` | – | `?cursor&type&q`, at most 20 per page |

@@ -3,11 +3,10 @@ import { userRepository } from "../repositories/user.repository.js";
 import { verificationRepository } from "../repositories/verification.repository.js";
 import { hmacSha256 } from "../utils/crypto.js";
 import { conflict, HttpError, isUniqueViolation, notFound } from "../utils/errors.js";
-import { findStateInText, matchState } from "../utils/states.js";
 import { didit, type DiditDecision, type DiditIdVerification } from "./didit.client.js";
 import type { AuthUser } from "../types/user.js";
 
-export type Outcome = { status: "approved" | "declined" | "in_review" | "pending"; reason?: string; state?: string | null };
+export type Outcome = { status: "approved" | "declined" | "in_review" | "pending"; reason?: string };
 
 export function mapStatus(status: string): Outcome["status"] {
   switch (status.trim().toLowerCase()) {
@@ -29,17 +28,6 @@ export function mapStatus(status: string): Outcome["status"] {
 
 function idDocument(d: DiditDecision): DiditIdVerification | null {
   return d.id_verifications?.[0] ?? d.id_verification ?? null;
-}
-
-/** The state on the card: the parsed region first, then any state named in the address. */
-export function stateFromDocument(doc: DiditIdVerification | null): string | null {
-  if (!doc) return null;
-  return (
-    matchState(doc.parsed_address?.region) ??
-    findStateInText(doc.formatted_address) ??
-    findStateInText(doc.address) ??
-    null
-  );
 }
 
 /**
@@ -70,14 +58,13 @@ async function applyDecision(userId: string, decision: DiditDecision): Promise<O
   if (status === "declined") return { status, reason: declineReason(doc) };
   if (status !== "approved") return { status };
 
-  const state = stateFromDocument(doc);
   try {
-    await userRepository.markVerified(userId, { state, identityHash: identityFingerprint(doc, decision.session_id) });
+    await userRepository.markVerified(userId, identityFingerprint(doc, decision.session_id));
   } catch (e) {
     if (isUniqueViolation(e)) throw conflict("This voter's card is already linked to another account.");
     throw e;
   }
-  return { status, state };
+  return { status };
 }
 
 export const verificationService = {
@@ -94,7 +81,7 @@ export const verificationService = {
     if (!row) throw notFound("We couldn't find that verification. Start again from your ballot.");
     const decision = await didit.getDecision(sessionId);
     if (decision.vendor_data !== user.id) throw notFound("We couldn't find that verification. Start again from your ballot.");
-    if (user.verifiedAt) return { status: "approved", state: user.state };
+    if (user.verifiedAt) return { status: "approved" };
     return applyDecision(user.id, decision);
   },
 

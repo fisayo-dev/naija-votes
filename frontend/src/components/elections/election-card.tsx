@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/ui/icons";
 import { Avatar } from "@/components/elections/avatar";
 import type { ElectionSummary } from "@/types/election";
 
@@ -19,7 +18,6 @@ export function ElectionCard({ election }: { election: ElectionSummary }) {
         <p className="truncate text-[17px] font-medium tracking-tight">{election.title}</p>
         <p className="text-sm text-muted-foreground">{election.candidateCount} candidates</p>
       </div>
-      <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
     </Link>
   );
 }

@@ -30,6 +30,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--border)",
           "--border-radius": "var(--radius)",
+          // Sonner sets its own system font stack on the toaster; use the app's.
+          fontFamily: "var(--font-aspekta), ui-sans-serif, system-ui, sans-serif",
         } as React.CSSProperties
       }
       {...props}

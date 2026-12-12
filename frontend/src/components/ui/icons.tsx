@@ -9,11 +9,16 @@ import {
   CancelCircleIcon,
   CheckmarkCircle02Icon,
   CrownIcon,
+  Download04Icon,
+  FingerPrintIcon,
   InformationCircleIcon,
+  Link01Icon,
   Loading03Icon,
   Menu01Icon,
   Moon02Icon,
+  NewTwitterIcon,
   Search01Icon,
+  Share08Icon,
   Sun03Icon,
   Tick02Icon,
   ViewIcon,
@@ -40,12 +45,17 @@ export const CheckCircle = make(CheckmarkCircle02Icon, "CheckCircle");
 export const ChevronDown = make(ArrowDown01Icon, "ChevronDown");
 export const Close = make(Cancel01Icon, "Close");
 export const Crown = make(CrownIcon, "Crown");
+export const Download = make(Download04Icon, "Download");
 export const ErrorCircle = make(CancelCircleIcon, "ErrorCircle");
 export const Eye = make(ViewIcon, "Eye");
 export const EyeOff = make(ViewOffSlashIcon, "EyeOff");
+export const Fingerprint = make(FingerPrintIcon, "Fingerprint");
 export const Info = make(InformationCircleIcon, "Info");
+export const LinkIcon = make(Link01Icon, "LinkIcon");
 export const Loader = make(Loading03Icon, "Loader");
 export const Menu = make(Menu01Icon, "Menu");
 export const Moon = make(Moon02Icon, "Moon");
+export const XLogo = make(NewTwitterIcon, "XLogo");
 export const Search = make(Search01Icon, "Search");
+export const Share = make(Share08Icon, "Share");
 export const Sun = make(Sun03Icon, "Sun");

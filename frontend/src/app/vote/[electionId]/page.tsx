@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Button } from "@/components/ui/button";
 import { Ballot } from "@/components/vote/ballot";
+import { VerifyButton } from "@/components/vote/verify-button";
 import { requireUser } from "@/lib/session";
-import { electionTitle, getElection, getParties, listCandidates } from "@/services/elections";
+import { electionTitle, getElection, getParties, governorshipForState, listCandidates } from "@/services/elections";
 
 export const metadata: Metadata = { title: "Ballot", robots: { index: false } };
 
@@ -18,13 +21,51 @@ async function BallotGate({ params }: { params: PageProps<"/vote/[electionId]">[
   if (!election || !firstPage) notFound();
 
   const { user } = await requireUser(`/vote/${electionId}`);
-  if (!user.verified) redirect("/vote");
   if (user.votedIn.includes(electionId)) redirect(`/elections/${electionId}`);
-  if (election.type === "governorship" && election.state !== user.state) redirect("/vote");
+
+  const title = <h1 className="text-5xl font-extralight leading-[0.98] tracking-[-0.04em] sm:text-6xl">{electionTitle(election)}</h1>;
+
+  // Stay on this race's page and say why the ballot is locked, rather than bouncing to /vote.
+  if (!user.verified) {
+    return (
+      <>
+        {title}
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+          Scan your voter&apos;s card first. It takes about a minute, then you can come back and vote in this race.
+        </p>
+        <div className="mt-10">
+          <VerifyButton />
+        </div>
+      </>
+    );
+  }
+
+  if (election.type === "governorship" && election.state !== user.state) {
+    const home = user.state ? governorshipForState(user.state) : null;
+    return (
+      <>
+        {title}
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+          Only voters registered in {election.state} can vote in this race.
+          {user.state ? ` You're registered in ${user.state} State.` : ""}
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          {home && (
+            <Button asChild size="lg">
+              <Link href={`/vote/${home.id}`}>Vote for {user.state} governor</Link>
+            </Button>
+          )}
+          <Button asChild size="lg" variant="outline">
+            <Link href={`/elections/${electionId}`}>See live results</Link>
+          </Button>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
-      <h1 className="text-5xl font-extralight leading-[0.98] tracking-[-0.04em] sm:text-6xl">{electionTitle(election)}</h1>
+      {title}
       <p className="mt-4 text-muted-foreground">Mark one candidate.</p>
       <div className="mt-10">
         <Ballot electionId={electionId} initial={firstPage} parties={getParties()} />

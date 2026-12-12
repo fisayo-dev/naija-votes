@@ -3,6 +3,7 @@ import { SESSION_TTL_MS } from "../configs/constants.js";
 import { sessionRepository, userRepository, type UserRow } from "../repositories/user.repository.js";
 import { conflict, isUniqueViolation, unauthorized } from "../utils/errors.js";
 import { randomToken, sha256 } from "../utils/crypto.js";
+import { canonicalState, type NigerianState } from "../utils/states.js";
 import type { AuthUser, PublicUser } from "../types/user.js";
 
 /** OWASP-recommended Argon2id parameters. */
@@ -19,10 +20,11 @@ async function issueSession(userId: string) {
 }
 
 export function toAuthUser(u: UserRow): AuthUser {
-  return { id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, verifiedAt: u.verifiedAt, state: u.state };
+  return { id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, verifiedAt: u.verifiedAt, state: canonicalState(u.state) };
 }
 
-export async function toPublicUser(u: AuthUser, votedIn?: string[]): Promise<PublicUser> {
+export async function toPublicUser(u: AuthUser, ballot?: Record<string, string>): Promise<PublicUser> {
+  const votes = ballot ?? (await userRepository.votesByUser(u.id));
   return {
     id: u.id,
     firstName: u.firstName,
@@ -30,22 +32,29 @@ export async function toPublicUser(u: AuthUser, votedIn?: string[]): Promise<Pub
     email: u.email,
     verified: u.verifiedAt !== null,
     state: u.state,
-    votedIn: votedIn ?? (await userRepository.votedElectionIds(u.id)),
+    votedIn: Object.keys(votes),
+    votes,
   };
 }
 
 export const authService = {
-  async signup(input: { firstName: string; lastName: string; email: string; password: string }) {
+  async signup(input: { firstName: string; lastName: string; email: string; password: string; state: NigerianState }) {
     const passwordHash = await hash(input.password, ARGON);
     let user: UserRow;
     try {
-      user = await userRepository.create({ firstName: input.firstName, lastName: input.lastName, email: input.email, passwordHash });
+      user = await userRepository.create({
+        firstName: input.firstName,
+        lastName: input.lastName,
+        email: input.email,
+        state: input.state,
+        passwordHash,
+      });
     } catch (e) {
       if (isUniqueViolation(e)) throw conflict("That email already has an account.", { email: "Already registered. Sign in instead." });
       throw e;
     }
     const token = await issueSession(user.id);
-    return { token, user: await toPublicUser(toAuthUser(user), []) };
+    return { token, user: await toPublicUser(toAuthUser(user), {}) };
   },
 
   async login(input: { email: string; password: string }) {

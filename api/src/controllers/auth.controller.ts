@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
 import { authService, toPublicUser } from "../services/auth.service.js";
+import { NIGERIAN_STATES } from "../utils/states.js";
 
 const name = z
   .string()
@@ -15,6 +16,8 @@ export const signupSchema = z.object({
   lastName: name,
   email,
   password: z.string().min(8, "Use at least 8 characters").max(128, "Too long"),
+  /** Decides which governorship race the voter can vote in. */
+  state: z.enum(NIGERIAN_STATES, { error: "Pick your state" }),
 });
 export const loginSchema = z.object({
   email,

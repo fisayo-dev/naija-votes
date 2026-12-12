@@ -1,9 +1,10 @@
 "use client";
 
-import { Crown, Loader } from "@/components/ui/icons";
+import { Check, Crown, Loader } from "@/components/ui/icons";
 import { CandidateAvatar } from "@/components/elections/avatar";
 import { useInfiniteList } from "@/hooks/use-infinite-list";
 import { useLiveTally } from "@/hooks/use-live-tally";
+import { useMyVote } from "@/hooks/use-my-vote";
 import { cn, formatCount, formatExact } from "@/lib/utils";
 import type { Candidate, Page, Party } from "@/types/election";
 
@@ -15,6 +16,15 @@ const PODIUM = [
   { order: "order-1", metal: "metal-silver", ring: "#c5cad2", step: "h-28 sm:h-36", avatar: [52, 64] },
   { order: "order-3", metal: "metal-bronze", ring: "#d0895b", step: "h-20 sm:h-28", avatar: [52, 64] },
 ] as const;
+
+function YourVote({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground", className)}>
+      <Check className="size-3" strokeWidth={3} aria-hidden />
+      Your vote
+    </span>
+  );
+}
 
 const ROW = "grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 px-3 sm:grid-cols-[2.5rem_minmax(0,2fr)_minmax(0,1.3fr)_5.5rem_4.5rem] sm:gap-4 sm:px-5";
 
@@ -31,6 +41,7 @@ export function CandidateResults({
 }) {
   const { items, loading, sentinelRef } = useInfiniteList(initial, `/api/elections/${electionId}/candidates`);
   const { tally } = useLiveTally(electionId);
+  const myVote = useMyVote(electionId);
   const votes = new Map(tally?.results.map((r) => [r.candidateId, r.votes]));
   const total = tally?.totalVotes ?? 0;
 
@@ -50,9 +61,9 @@ export function CandidateResults({
       <div className="flex text-center items-center justify-center gap-x-6 gap-y-2">
         <div>
           {title && <h2 className="text-2xl font-extralight tracking-[-0.03em]">{title}</h2>}
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xl text-muted-foreground">
             <span
-              className={cn("font-semibold tabular-nums text-foreground", !title && "text-2xl tracking-tight")}
+              className={cn("font-semibold tabular-nums text-foreground tracking-tight")}
               title={formatExact(total)}
             >
               {formatCount(total)}
@@ -84,6 +95,7 @@ export function CandidateResults({
               <p className="mt-4 line-clamp-2 w-full px-1 text-sm font-semibold leading-snug tracking-tight">
                 {r.c.candidate.name}
               </p>
+              {r.c.id === myVote && <YourVote className="mt-2" />}
               <span className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums">
                 {r.pct.toFixed(1)}%
               </span>
@@ -117,7 +129,10 @@ export function CandidateResults({
           </div>
           <ol start={4}>
             {rest.map((r) => (
-              <li key={r.c.id} className={cn(ROW, "rounded-full py-3 odd:bg-muted/70")}>
+              <li
+                key={r.c.id}
+                className={cn(ROW, "rounded-full py-3", r.c.id === myVote ? "bg-primary-soft ring-1 ring-primary" : "odd:bg-muted/70")}
+              >
                 <span className="text-sm font-semibold tabular-nums">{r.rank}</span>
                 <div className="flex min-w-0 items-center gap-3">
                   <CandidateAvatar
@@ -128,7 +143,10 @@ export function CandidateResults({
                     size={40}
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold tracking-tight">{r.c.candidate.name}</p>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <p className="truncate text-sm font-semibold tracking-tight">{r.c.candidate.name}</p>
+                      {r.c.id === myVote && <YourVote />}
+                    </div>
                     <p className="truncate text-xs text-muted-foreground">
                       <span className="sm:hidden">{r.c.party}</span>
                       {r.c.runningMate && <span className="hidden sm:inline">with {r.c.runningMate.name}</span>}

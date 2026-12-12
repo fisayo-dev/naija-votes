@@ -2,11 +2,13 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Loader } from "@/components/ui/icons";
+import { ChevronDown, Eye, EyeOff, Loader } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { login, signup } from "@/actions/auth";
+import { NIGERIAN_STATES } from "@/configs/states";
+import { cn } from "@/lib/utils";
 import type { ActionState } from "@/types/user";
 
 type Mode = "signup" | "login";
@@ -34,6 +36,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
             <Field id="lastName" label="Last name" autoComplete="family-name" error={err.lastName} />
           </div>
         )}
+        {mode === "signup" && <StateField error={err.state} />}
         <Field
           id="email"
           label="Email"
@@ -85,6 +88,38 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
           {c.altLabel}
         </Link>
       </p>
+    </div>
+  );
+}
+
+/** Native select: the OS picker is the fastest way through 37 options on a phone. */
+function StateField({ error }: { error?: string }) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor="state" className="pl-5 text-muted-foreground">State of registration</Label>
+      <div className="relative">
+        <select
+          id="state"
+          name="state"
+          defaultValue=""
+          required
+          autoComplete="address-level1"
+          aria-invalid={!!error}
+          aria-describedby={error ? "state-error" : undefined}
+          className={cn(
+            "h-12 w-full appearance-none rounded-full border border-input bg-transparent pl-5 pr-12 text-base outline-none transition-[color,box-shadow] md:text-sm dark:bg-input/30",
+            "invalid:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+          )}
+        >
+          <option value="" disabled>Select your state</option>
+          {NIGERIAN_STATES.map((s) => (
+            <option key={s} value={s} className="bg-background text-foreground">{s}</option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      </div>
+      {error && <p id="state-error" className="pl-5 text-sm text-destructive">{error}</p>}
     </div>
   );
 }
