@@ -153,6 +153,12 @@ describe("votes", () => {
     expect(mocks.createVote).not.toHaveBeenCalled();
   });
 
+  it("matches the voter's state whatever its stored casing", async () => {
+    mocks.findUserByTokenHash.mockResolvedValue({ ...verifiedLagosUser, state: " ogun " });
+    mocks.findElection.mockResolvedValue({ id: "governorship-2027-ogun", type: "governorship", state: "Ogun" });
+    expect((await vote("governorship-2027-ogun")).status).toBe(201);
+  });
+
   it("rejects candidates from another ballot", async () => {
     mocks.findElection.mockResolvedValue({ id: "presidential-2027", type: "presidential", state: null });
     mocks.findCandidate.mockResolvedValue(null);

@@ -3,7 +3,7 @@ import { SESSION_TTL_MS } from "../configs/constants.js";
 import { sessionRepository, userRepository, type UserRow } from "../repositories/user.repository.js";
 import { conflict, isUniqueViolation, unauthorized } from "../utils/errors.js";
 import { randomToken, sha256 } from "../utils/crypto.js";
-import type { NigerianState } from "../utils/states.js";
+import { canonicalState, type NigerianState } from "../utils/states.js";
 import type { AuthUser, PublicUser } from "../types/user.js";
 
 /** OWASP-recommended Argon2id parameters. */
@@ -20,7 +20,7 @@ async function issueSession(userId: string) {
 }
 
 export function toAuthUser(u: UserRow): AuthUser {
-  return { id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, verifiedAt: u.verifiedAt, state: u.state };
+  return { id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, verifiedAt: u.verifiedAt, state: canonicalState(u.state) };
 }
 
 export async function toPublicUser(u: AuthUser, ballot?: Record<string, string>): Promise<PublicUser> {
