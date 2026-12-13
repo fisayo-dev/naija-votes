@@ -67,7 +67,7 @@ async function BallotGate({ params }: { params: PageProps<"/vote/[electionId]">[
     <>
       {title}
       <p className="mt-4 text-muted-foreground">Mark one candidate.</p>
-      <div className="mt-10">
+      <div className="mt-6">
         <Ballot electionId={electionId} initial={firstPage} parties={getParties()} />
       </div>
     </>

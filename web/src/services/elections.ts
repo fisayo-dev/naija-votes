@@ -56,9 +56,17 @@ export function getElectionSummary(id: string): ElectionSummary | null {
   return e ? summarize(e) : null;
 }
 
-export function listCandidates(electionId: string, cursor?: number): Page<Candidate> | null {
+/** `q` matches the candidate, running mate, party code or party name. */
+export function listCandidates(electionId: string, cursor?: number, query?: string): Page<Candidate> | null {
   const e = byId.get(electionId);
-  return e ? paginate(e.candidates, cursor) : null;
+  if (!e) return null;
+  const q = query?.trim().toLowerCase();
+  const filtered = q
+    ? e.candidates.filter((c) =>
+        [c.candidate.name, c.runningMate?.name, c.party, parties[c.party]?.name].some((s) => s?.toLowerCase().includes(q)),
+      )
+    : e.candidates;
+  return paginate(filtered, cursor);
 }
 
 export function getParties() {
