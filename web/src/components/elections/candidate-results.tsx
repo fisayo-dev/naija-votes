@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { Check, Crown, Loader } from "@/components/ui/icons";
+import { CandidateDialog } from "@/components/elections/candidate-dialog";
 import { CandidateAvatar } from "@/components/elections/avatar";
 import { useInfiniteList } from "@/hooks/use-infinite-list";
 import { useLiveTally } from "@/hooks/use-live-tally";
@@ -39,6 +41,13 @@ export function CandidateResults({
   parties: Record<string, Party>;
   title?: string;
 }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  // Kept after close so the dialog keeps its content while animating out.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const select = (id: string) => {
+    setSelectedId(id);
+    setOpenId(id);
+  };
   const { items, loading, sentinelRef } = useInfiniteList(initial, `/api/elections/${electionId}/candidates`);
   const { tally } = useLiveTally(electionId);
   const myVote = useMyVote(electionId);
@@ -55,6 +64,7 @@ export function CandidateResults({
   const rest = ranked.slice(3);
   const partyName = (code: string) => parties[code]?.name ?? code;
   const logo = (code: string) => parties[code]?.logo ?? null;
+  const selected = ranked.find((r) => r.c.id === selectedId);
 
   return (
     <div>
@@ -77,42 +87,48 @@ export function CandidateResults({
         {top.map((r, i) => {
           const p = PODIUM[i];
           return (
-            <li key={r.c.id} className={cn("flex min-w-0 flex-col items-center text-center", p.order)}>
-              {i === 0 && total > 0 && <Crown className="mb-2 size-6 text-[#d6ad45]" />}
-              {p.avatar.map((size, k) => (
-                <CandidateAvatar
-                  key={size}
-                  name={r.c.candidate.name}
-                  photo={r.c.candidate.photo}
-                  party={r.c.party}
-                  partyLogo={logo(r.c.party)}
-                  size={size}
-                  ringColor={p.ring}
-                  priority
-                  className={k === 0 ? "sm:hidden" : "hidden sm:inline-flex"}
-                />
-              ))}
-              <p className="mt-4 line-clamp-2 w-full px-1 text-sm font-semibold leading-snug tracking-tight">
-                {r.c.candidate.name}
-              </p>
-              {r.c.id === myVote && <YourVote className="mt-2" />}
-              <span className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums">
-                {r.pct.toFixed(1)}%
-              </span>
-              <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" title={`${formatExact(r.votes)} votes`}>
-                {formatCount(r.votes)} votes
-              </p>
-              <p className="text-xs text-muted-foreground">{r.c.party}</p>
-              <div
-                className={cn(
-                  "metal mt-4 flex w-full items-start justify-center rounded-t-[1.75rem] border-t border-white/50 pt-3 text-3xl font-bold text-black/55 sm:pt-4 sm:text-4xl",
-                  p.metal,
-                  p.step,
-                )}
+            <li key={r.c.id} className={cn("min-w-0", p.order)}>
+              <button
+                type="button"
+                onClick={() => select(r.c.id)}
+                className="group flex w-full min-w-0 flex-col items-center rounded-t-[1.75rem] text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="sr-only">Rank </span>
-                {r.rank}
-              </div>
+                {i === 0 && total > 0 && <Crown className="mb-2 size-6 text-[#d6ad45]" />}
+                {p.avatar.map((size, k) => (
+                  <CandidateAvatar
+                    key={size}
+                    name={r.c.candidate.name}
+                    photo={r.c.candidate.photo}
+                    party={r.c.party}
+                    partyLogo={logo(r.c.party)}
+                    size={size}
+                    ringColor={p.ring}
+                    priority
+                    className={k === 0 ? "sm:hidden" : "hidden sm:inline-flex"}
+                  />
+                ))}
+                <p className="mt-4 line-clamp-2 w-full px-1 text-sm font-semibold leading-snug tracking-tight underline-offset-4 group-hover:underline">
+                  {r.c.candidate.name}
+                </p>
+                {r.c.id === myVote && <YourVote className="mt-2" />}
+                <span className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums">
+                  {r.pct.toFixed(1)}%
+                </span>
+                <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" title={`${formatExact(r.votes)} votes`}>
+                  {formatCount(r.votes)} votes
+                </p>
+                <p className="text-xs text-muted-foreground">{r.c.party}</p>
+                <div
+                  className={cn(
+                    "metal mt-4 flex w-full items-start justify-center rounded-t-[1.75rem] border-t border-white/50 pt-3 text-3xl font-bold text-black/55 sm:pt-4 sm:text-4xl",
+                    p.metal,
+                    p.step,
+                  )}
+                >
+                  <span className="sr-only">Rank </span>
+                  {r.rank}
+                </div>
+              </button>
             </li>
           );
         })}
@@ -131,8 +147,13 @@ export function CandidateResults({
             {rest.map((r) => (
               <li
                 key={r.c.id}
-                className={cn(ROW, "rounded-full py-3", r.c.id === myVote ? "bg-primary-soft ring-1 ring-primary" : "odd:bg-muted/70")}
+                className={cn("rounded-full", r.c.id === myVote ? "bg-primary-soft ring-1 ring-primary" : "odd:bg-muted/70")}
               >
+                <button
+                  type="button"
+                  onClick={() => select(r.c.id)}
+                  className={cn(ROW, "w-full rounded-full py-3 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring")}
+                >
                 <span className="text-sm font-semibold tabular-nums">{r.rank}</span>
                 <div className="flex min-w-0 items-center gap-3">
                   <CandidateAvatar
@@ -164,11 +185,24 @@ export function CandidateResults({
                   <p className="text-xs text-muted-foreground sm:hidden">{r.pct.toFixed(1)}%</p>
                 </div>
                 <p className="hidden text-sm tabular-nums text-muted-foreground sm:block">{r.pct.toFixed(1)}%</p>
+                </button>
               </li>
             ))}
           </ol>
         </div>
       )}
+
+      <CandidateDialog
+        electionId={electionId}
+        candidate={selected?.c ?? null}
+        party={selected ? parties[selected.c.party] : undefined}
+        rank={selected?.rank ?? 0}
+        votes={selected?.votes ?? 0}
+        pct={selected?.pct ?? 0}
+        isMyVote={!!selected && selected.c.id === myVote}
+        open={openId !== null && !!selected}
+        onOpenChange={(o) => !o && setOpenId(null)}
+      />
 
       <div ref={sentinelRef} className="flex justify-center py-4">
         {loading && <Loader className="size-5 animate-spin text-muted-foreground" />}

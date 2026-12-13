@@ -90,7 +90,7 @@
     font-size: 90%;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    cursor: url("/cursors/arrow.svg") 6 3, auto;
+    cursor: url("/cursors/arrow.svg") 5 3, auto;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;

@@ -31,7 +31,34 @@ export async function generateMetadata({ params }: PageProps<"/elections/[id]">)
   };
 }
 
-export default async function ElectionPage({ params }: PageProps<"/elections/[id]">) {
+export default function ElectionPage({ params }: PageProps<"/elections/[id]">) {
+  return (
+    <section className="container-page py-14 sm:py-20">
+      <Suspense>
+        <VotedToast />
+      </Suspense>
+      <Link href="/elections" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+        ← All ballots
+      </Link>
+      <Suspense fallback={<ElectionSkeleton />}>
+        <ElectionBody params={params} />
+      </Suspense>
+    </section>
+  );
+}
+
+/** Same footprint as ElectionBody, so nothing jumps when it streams in. */
+function ElectionSkeleton() {
+  return (
+    <div aria-hidden>
+      <div className="mt-6 h-[6.5rem] w-64 rounded-[2rem] bg-muted/50 sm:h-[7.5rem]" />
+      <div className="mt-12 h-[32rem] rounded-[2rem] bg-muted/50" />
+    </div>
+  );
+}
+
+/** Reads the route param, so it renders inside Suspense and the shell above stays shared across links. */
+async function ElectionBody({ params }: { params: PageProps<"/elections/[id]">["params"] }) {
   const { id } = await params;
   const election = getElection(id);
   const firstPage = listCandidates(id);
@@ -50,14 +77,8 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
   };
 
   return (
-    <section className="container-page py-14 sm:py-20">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Suspense>
-        <VotedToast />
-      </Suspense>
-      <Link href="/elections" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-        ← All ballots
-      </Link>
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <h1 className="text-5xl font-extralight leading-[0.98] tracking-[-0.04em] sm:text-6xl">
           {election.type === "presidential" ? "President" : election.state}
@@ -75,6 +96,6 @@ export default async function ElectionPage({ params }: PageProps<"/elections/[id
         <CandidateResults electionId={id} initial={firstPage} parties={getParties()} />
       </div>
       <p className="mt-6 text-xs text-center text-muted-foreground">Source: {election.source}. Simulation only.</p>
-    </section>
+    </>
   );
 }
