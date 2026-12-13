@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { CandidateAvatar } from "@/components/elections/avatar";
 import { FingerprintButton } from "@/components/vote/fingerprint-button";
@@ -37,14 +38,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SharePage({ params }: Props) {
+export default function SharePage({ params }: Props) {
+  return (
+    <section className="container-page flex max-w-3xl flex-col items-center py-16 text-center sm:py-24">
+      <Suspense fallback={<div aria-hidden className="size-32 rounded-full bg-muted/50" />}>
+        <ShareBody params={params} />
+      </Suspense>
+      <p className="mt-10 text-xs text-muted-foreground">A simulation. Not affiliated with INEC.</p>
+    </section>
+  );
+}
+
+/** Reads the route params, so it renders inside Suspense and the shell stays shared across links. */
+async function ShareBody({ params }: { params: Props["params"] }) {
   const found = await load(params);
   if (!found) notFound();
   const { election, candidate } = found;
   const party = getParty(candidate.party);
 
   return (
-    <section className="container-page flex max-w-3xl flex-col items-center py-16 text-center sm:py-24">
+    <>
       <CandidateAvatar name={candidate.candidate.name} photo={candidate.candidate.photo} party={party.code} partyLogo={party.logo} size={128} priority />
       <p className="mt-8 text-sm uppercase tracking-[0.18em] text-muted-foreground">{electionTitle(election)} · 2027</p>
       <h1 className="mt-4 text-5xl font-extralight leading-[1.02] tracking-[-0.04em] sm:text-6xl">
@@ -58,7 +71,6 @@ export default async function SharePage({ params }: Props) {
           <Link href={`/elections/${election.id}`}>See live results</Link>
         </Button>
       </div>
-      <p className="mt-10 text-xs text-muted-foreground">A simulation. Not affiliated with INEC.</p>
-    </section>
+    </>
   );
 }
