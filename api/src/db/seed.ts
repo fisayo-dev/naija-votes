@@ -2,14 +2,22 @@
  * Loads INEC reference data (elections + candidates) from the frontend's
  * scraped JSON. Idempotent: re-running updates names/parties in place.
  *
- *   npm run db:seed                 # uses ../frontend/src/data/elections.json
+ * Needs only DATABASE_URL, so it can run from CI without the app's other secrets.
+ *
+ *   npm run db:seed                 # uses ../web/src/data/elections.json
  *   npm run db:seed -- path/to.json
  */
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 import { z } from "zod";
-import { db } from "./client.js";
-import { candidates, elections } from "./schema/index.js";
+import * as schema from "./schema/index.js";
+
+const { candidates, elections } = schema;
+const url = process.env.DATABASE_URL;
+if (!url) throw new Error("DATABASE_URL is not set");
+const db = drizzle({ client: neon(url), schema, casing: "snake_case" });
 
 const person = z.object({ name: z.string().min(1).max(160) });
 const file = z.object({
@@ -27,7 +35,7 @@ const file = z.object({
   ),
 });
 
-const path = resolve(process.argv[2] ?? "../frontend/src/data/elections.json");
+const path = resolve(process.argv[2] ?? "../web/src/data/elections.json");
 const data = file.parse(JSON.parse(await readFile(path, "utf8")));
 
 const electionRows = data.elections.map(({ candidates: _, ...e }) => e);

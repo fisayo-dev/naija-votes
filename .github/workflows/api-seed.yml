@@ -1,0 +1,49 @@
+name: Seed database
+
+# Loads the INEC election + candidate data (web/src/data/elections.json) into the database.
+# The seed is idempotent: it upserts by id, so re-running only updates names/parties in place.
+# Production: runs on every push/merge to main that changes the data or the seed script.
+# Either database: run it by hand from the Actions tab (Run workflow -> pick environment).
+on:
+  push:
+    branches: [main]
+    paths: ["web/src/data/elections.json", "api/src/db/seed.ts"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Which database to seed
+        type: choice
+        options: [development, production]
+        default: development
+
+permissions:
+  contents: read
+
+# Same group as the migrate workflow, so seeding never overlaps a migration on the same database.
+concurrency:
+  group: migrate-${{ github.event.inputs.environment || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    # Each GitHub environment holds its own DATABASE_URL secret.
+    environment: ${{ github.event.inputs.environment || 'production' }}
+    defaults:
+      run:
+        working-directory: api
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      # Idempotent; makes sure the tables exist before we write to them.
+      - name: Apply migrations
+        run: npx drizzle-kit migrate
+      - name: Seed elections and candidates
+        run: npm run db:seed
