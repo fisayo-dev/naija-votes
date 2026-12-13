@@ -11,6 +11,7 @@ import {
   CrownIcon,
   Download04Icon,
   FingerPrintIcon,
+  HourglassIcon,
   InformationCircleIcon,
   Link01Icon,
   Loading03Icon,
@@ -50,7 +51,8 @@ export const ErrorCircle = make(CancelCircleIcon, "ErrorCircle");
 export const Eye = make(ViewIcon, "Eye");
 export const EyeOff = make(ViewOffSlashIcon, "EyeOff");
 export const Fingerprint = make(FingerPrintIcon, "Fingerprint");
-export const Info = make(InformationCircleIcon, "Info");
+export const Hourglass = make(HourglassIcon, "Hourglass");
+export const Info =make(InformationCircleIcon, "Info");
 export const LinkIcon = make(Link01Icon, "LinkIcon");
 export const Loader = make(Loading03Icon, "Loader");
 export const Menu = make(Menu01Icon, "Menu");

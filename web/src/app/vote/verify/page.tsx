@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
+import { Hourglass } from "@/components/ui/icons";
 import { VerifyButton } from "@/components/vote/verify-button";
 import { api, ApiError } from "@/lib/api";
 import { requireUser } from "@/lib/session";
@@ -35,7 +36,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify"
   return (
     <>
       <h1 className="text-5xl font-extralight tracking-[-0.04em]">{view.title}</h1>
-      <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{view.body}</p>
+      <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{view.body}</p>
       <div className="mt-10">
         {outcome.status === "approved" ? (
           <Button asChild size="lg"><Link href="/vote">Continue to your ballot</Link></Button>
@@ -51,8 +52,15 @@ async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify"
 
 export default function VerifyPage(props: PageProps<"/vote/verify">) {
   return (
-    <section className="container-page max-w-3xl py-20 sm:py-28">
-      <Suspense fallback={<p className="text-lg text-muted-foreground">Checking your verification…</p>}>
+    <section className="container-page flex min-h-[60vh] max-w-3xl flex-col items-center justify-center py-20 text-center sm:py-28">
+      <Suspense
+        fallback={
+          <div role="status" className="flex flex-col items-center gap-6">
+            <Hourglass className="size-24 animate-hourglass-tilt text-primary" strokeWidth={1.4} />
+            <p className="text-lg text-muted-foreground">Checking your verification…</p>
+          </div>
+        }
+      >
         <Result searchParams={props.searchParams} />
       </Suspense>
     </section>

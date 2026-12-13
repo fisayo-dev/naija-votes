@@ -210,6 +210,16 @@
   width: 10px;
 }
 
+/* Gentle back-and-forth tilt for the "checking" hourglass. */
+@keyframes hourglass-tilt {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+.animate-hourglass-tilt {
+  animation: hourglass-tilt 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
