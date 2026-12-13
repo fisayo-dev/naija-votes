@@ -167,6 +167,49 @@
   }
 }
 
+/*
+ * Scrollbars: transparent track, rounded muted-foreground thumb.
+ * Unlayered on purpose: Radix Select injects an unlayered rule that hides its viewport's
+ * scrollbar, and layered rules always lose to unlayered ones.
+ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  /* Transparent border + padding-box clip = a slim pill floating off the edge. */
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--muted-foreground) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+/* Firefox (no ::-webkit-scrollbar): the standard properties. Kept out of Chromium, where they'd override the rounded thumb above. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+}
+/* Re-show the scrollbar Radix hides in the Select list (specificity beats Radix's single attribute selector). */
+[data-slot="select-content"] [data-radix-select-viewport] {
+  scrollbar-width: auto;
+}
+@supports not selector(::-webkit-scrollbar) {
+  [data-slot="select-content"] [data-radix-select-viewport] {
+    scrollbar-width: thin;
+  }
+}
+[data-slot="select-content"] [data-radix-select-viewport]::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
