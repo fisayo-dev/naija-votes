@@ -62,8 +62,6 @@ export function CandidateResults({
     .sort((a, b) => b.votes - a.votes || a.i - b.i)
     .map(({ c, votes: v }, i) => ({ c, votes: v, pct: total ? (v / total) * 100 : 0, rank: i + 1 }));
 
-  const top = ranked.slice(0, 3);
-  const rest = ranked.slice(3);
   const partyName = (code: string) => parties[code]?.name ?? code;
   const logo = (code: string) => parties[code]?.logo ?? null;
   const selected = ranked.find((r) => r.c.id === selectedId);
@@ -85,57 +83,10 @@ export function CandidateResults({
         </div>
       </div>
 
-      <ol className="mx-auto mt-10 grid max-w-3xl grid-cols-3 items-end gap-2 sm:gap-4" aria-label="Top three">
-        {top.map((r, i) => {
-          const p = PODIUM[i];
-          return (
-            <li key={r.c.id} className={cn("min-w-0", p.order)}>
-              <button
-                type="button"
-                onClick={() => select(r.c.id)}
-                className="group flex w-full min-w-0 flex-col items-center rounded-t-[1.75rem] text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {i === 0 && total > 0 && <Crown className="mb-2 size-6 text-primary" />}
-                {p.avatar.map((size, k) => (
-                  <CandidateAvatar
-                    key={size}
-                    name={r.c.candidate.name}
-                    photo={r.c.candidate.photo}
-                    party={r.c.party}
-                    partyLogo={logo(r.c.party)}
-                    size={size}
-                    ringColor={p.ring}
-                    priority
-                    className={k === 0 ? "sm:hidden" : "hidden sm:inline-flex"}
-                  />
-                ))}
-                <p className="mt-4 line-clamp-2 w-full px-1 text-sm font-semibold leading-snug tracking-tight underline-offset-4 group-hover:underline">
-                  {r.c.candidate.name}
-                </p>
-                {r.c.id === myVote && <YourVote className="mt-2" />}
-                <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" title={`${formatExact(r.votes)} votes`}>
-                  {formatCount(r.votes)} votes
-                </p>
-                <p className="text-xs text-muted-foreground">{r.c.party}</p>
-                <div
-                  className={cn(
-                    "podium-step mt-4 flex w-full items-start justify-center rounded-t-[1.75rem] border-t border-white/40 pt-4 text-3xl font-bold sm:pt-8 sm:text-4xl",
-                    p.fill,
-                    p.step,
-                  )}
-                >
-                  {/*<span className="sr-only">Rank </span>*/}
-                  {r.pct.toFixed(1)}%
-                </div>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
 
-      {rest.length > 0 && (
+      {ranked.length > 0 && (
         <ol start={4} className="mt-6 border-t border-dashed">
-          {rest.map((r) => {
+          {ranked.map((r) => {
             const mine = r.c.id === myVote;
             return (
               <li key={r.c.id} className="border-b border-dashed py-1.5 last:border-b-0">
