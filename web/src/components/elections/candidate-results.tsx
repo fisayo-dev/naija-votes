@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Crown, Loader } from "@/components/ui/icons";
+import { Check, Loader } from "@/components/ui/icons";
 import { CandidateDialog } from "@/components/elections/candidate-dialog";
 import { CandidateAvatar } from "@/components/elections/avatar";
 import { useInfiniteList } from "@/hooks/use-infinite-list";
@@ -11,13 +11,6 @@ import { cn, formatCount, formatExact } from "@/lib/utils";
 import type { Candidate, Page, Party } from "@/types/election";
 
 type Ranked = { c: Candidate; votes: number; pct: number; rank: number };
-
-/** DOM order stays 1-2-3 for screen readers; visually 2-1-3. Greens deepen with rank (globals.css `.podium-*`). */
-const PODIUM = [
-  { order: "order-2", fill: "podium-1 text-white/85", ring: "#16934f", step: "h-36 sm:h-48", avatar: [64, 80] },
-  { order: "order-1", fill: "podium-2 text-white/80", ring: "#3fb673", step: "h-28 sm:h-36", avatar: [52, 64] },
-  { order: "order-3", fill: "podium-3 text-black/55", ring: "#8ad4a8", step: "h-20 sm:h-28", avatar: [52, 64] },
-] as const;
 
 function YourVote({ className }: { className?: string }) {
   return (
@@ -83,9 +76,8 @@ export function CandidateResults({
         </div>
       </div>
 
-
       {ranked.length > 0 && (
-        <ol start={4} className="mt-6 border-t border-dashed">
+        <ol className="mt-6 border-t border-dashed">
           {ranked.map((r) => {
             const mine = r.c.id === myVote;
             return (
@@ -125,7 +117,7 @@ export function CandidateResults({
                   {/* Share meter: second line on mobile, own column from sm. */}
                   <div className="order-last col-span-2 col-start-2 min-w-0 sm:order-none sm:col-span-1 sm:col-start-auto">
                     <p className="mb-1.5 hidden truncate text-xs text-muted-foreground sm:block">{partyName(r.c.party)}</p>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
                       <div
                         className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
                         style={{ width: `${r.pct}%` }}

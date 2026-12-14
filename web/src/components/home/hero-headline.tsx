@@ -22,7 +22,7 @@ export function HeroHeadline({ lines, accent }: { lines: string[]; accent?: stri
   return (
     <h1 ref={ref} className="text-[clamp(2.5rem,7vw,5.25rem)] font-extralight leading-[0.95] tracking-[-0.045em]">
       {lines.map((line) => (
-        <span key={line} className="block overflow-hidden pb-[0.08em]">
+        <span key={line} className="block overflow-hidden pb-[0.14em]">
           <span data-line className="block">
             {accent && line.includes(accent) ? (
               <>
@@ -38,7 +38,7 @@ export function HeroHeadline({ lines, accent }: { lines: string[]; accent?: stri
                     <path
                       data-scribble
                       pathLength={1}
-                      d="M4 16C60 6 120 4 180 8s96 8 112 4M40 21c50-6 120-8 210-4"
+                      d="M4 16C70 6 150 3 220 8c30 2 55 5 76 2"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="5"
