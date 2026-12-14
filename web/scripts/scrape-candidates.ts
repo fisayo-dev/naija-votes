@@ -4,8 +4,10 @@
  *  - governorship tickets: scripts/data/inec-governorship-2027.json
  *    (generated from INEC PDFs by scripts/inec_governorship_2027.py)
  *  - photos + party logos: Wikipedia, only when an article is a confident match
+ *  - more photos: scripts/data/candidate-photos.json, checked by hand, each with its source
  *
  * Run: node scripts/scrape-candidates.ts
+ * Only re-apply candidate-photos.json to the existing data: node scripts/scrape-candidates.ts --photos-only
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -17,6 +19,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const IMG_DIR = path.join(ROOT, "public/images");
 const OUT = path.join(ROOT, "src/data/elections.json");
 const INEC_GOV = path.join(import.meta.dirname, "data/inec-governorship-2027.json");
+const PHOTO_LIST = path.join(import.meta.dirname, "data/candidate-photos.json");
 
 /** INEC party code → [display name, Wikipedia article]. */
 const PARTIES: Record<string, [string, string]> = {
@@ -201,7 +204,52 @@ async function download(url: string, dir: string, slug: string): Promise<string 
   return null;
 }
 
+type PhotoSource = { credit: string; url: string };
+type OutPerson = { name: string; photo: string | null; photoSource: PhotoSource | null; wikipedia: string | null };
+type OutCandidate = { id: string; candidate: OutPerson | null; runningMate: OutPerson | null };
+type OutData = { elections: { candidates: OutCandidate[] }[] };
+
+/**
+ * One entry of candidate-photos.json: a photo found outside Wikipedia (image already saved in
+ * public/images/candidates) or a correction. `photo: null` / `wikipedia: null` remove a wrong match.
+ */
+type PhotoEntry = {
+  id: string;
+  role: "candidate" | "runningMate";
+  name: string;
+  photo?: string | null;
+  credit?: string;
+  source?: string;
+  wikipedia?: null;
+  note?: string;
+};
+
+/** Applies the hand-checked photo list; the INEC name must match so a reordered list fails loudly. */
+async function applyPhotoList(data: OutData) {
+  const entries: PhotoEntry[] = JSON.parse(await readFile(PHOTO_LIST, "utf8"));
+  const byId = new Map(data.elections.flatMap((e) => e.candidates).map((c) => [c.id, c]));
+  for (const c of byId.values())
+    for (const p of [c.candidate, c.runningMate])
+      if (p) p.photoSource ??= p.photo && p.wikipedia ? { credit: "Wikipedia", url: p.wikipedia } : null;
+  for (const entry of entries) {
+    const person = byId.get(entry.id)?.[entry.role];
+    if (!person || person.name !== entry.name) throw new Error(`candidate-photos.json: no ${entry.role} "${entry.name}" in ${entry.id}`);
+    if ("wikipedia" in entry) person.wikipedia = null;
+    if ("photo" in entry) {
+      person.photo = entry.photo ?? null;
+      person.photoSource = entry.photo ? { credit: entry.credit!, url: entry.source! } : null;
+    }
+  }
+  console.log(`applied ${entries.length} entries from candidate-photos.json`);
+}
+
 async function main() {
+  if (process.argv.includes("--photos-only")) {
+    const data: OutData = JSON.parse(await readFile(OUT, "utf8"));
+    await applyPhotoList(data);
+    await writeFile(OUT, JSON.stringify(data, null, 2));
+    return;
+  }
   await mkdir(path.join(IMG_DIR, "candidates"), { recursive: true });
   await mkdir(path.join(IMG_DIR, "parties"), { recursive: true });
   await mkdir(path.dirname(OUT), { recursive: true });
@@ -238,12 +286,15 @@ async function main() {
   const toPerson = async (p: Person | null) => {
     if (!p) return null;
     const src = p.wiki ? photoUrls.get(p.wiki) : undefined;
+    const wikipedia = p.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki.replaceAll(" ", "_"))}` : null;
+    const photo = src ? await download(src, "candidates", slugify(p.name)) : null;
     return {
       name: p.name,
       age: p.age ?? null,
       gender: p.gender ?? null,
-      photo: src ? await download(src, "candidates", slugify(p.name)) : null,
-      wikipedia: p.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki.replaceAll(" ", "_"))}` : null,
+      photo,
+      photoSource: photo && wikipedia ? { credit: "Wikipedia", url: wikipedia } : null,
+      wikipedia,
     };
   };
   const toCandidates = async (id: string, tickets: Ticket[]) =>
@@ -271,6 +322,7 @@ async function main() {
     });
   }
 
+  await applyPhotoList({ elections });
   await writeFile(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), parties, elections }, null, 2));
   const people = elections.flatMap((e) => e.candidates.flatMap((c) => [c.candidate, c.runningMate])).filter(Boolean);
   console.log(`wrote ${elections.length} elections, ${people.length} people (${people.filter((p) => p!.photo).length} with photos), ${Object.keys(parties).length} parties (${Object.values(parties).filter((p) => p.logo).length} with logos)`);

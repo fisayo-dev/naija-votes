@@ -68,6 +68,16 @@ export function CandidateDialog({
             {party?.name ?? candidate.party}
             {personFacts && ` · ${personFacts}`}
           </DialogDescription>
+          {person.photoSource && (
+            <a
+              href={person.photoSource.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
+            >
+              Photo: {person.photoSource.credit}
+            </a>
+          )}
           {isMyVote && (
             <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
               <Check className="size-3" strokeWidth={3} aria-hidden />
