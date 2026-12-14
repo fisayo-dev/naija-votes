@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders plain <img>. */
-import type { OgCandidate } from "@/components/og/podium-card";
+import type { OgCandidate } from "@/types/og";
 import { OgFlag, OgStates } from "@/components/og/og-decor";
 
 const C = { bg: "#0a0a0b", fg: "#f4f4f5", muted: "#9a9aa1", chip: "#161618", border: "#232326", primary: "#16934f", primaryText: "#3ccf7c" };

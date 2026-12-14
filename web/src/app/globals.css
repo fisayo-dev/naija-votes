@@ -132,22 +132,6 @@
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  /* Podium steps: one green per rank, deepest for first, fading into the page. */
-  .podium-step {
-    background-image:
-      radial-gradient(120% 70% at 30% 0%, rgb(255 255 255 / 0.32), transparent 60%),
-      var(--step);
-    mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  }
-  .podium-1 {
-    --step: linear-gradient(165deg, #5fd894 0%, #16934f 38%, #0c6a38 68%, #053a1e 100%);
-  }
-  .podium-2 {
-    --step: linear-gradient(165deg, #9be6b9 0%, #3fb673 50%, #23854f 68%, #10482a 100%);
-  }
-  .podium-3 {
-    --step: linear-gradient(165deg, #d2f4df 0%, #8ad4a8 38%, #56a57a 68%, #24573a 100%);
-  }
   .pressable {
     transition: transform 160ms var(--ease-out);
   }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Loader } from "@/components/ui/icons";
 import { CandidateDialog } from "@/components/elections/candidate-dialog";
 import { CandidateAvatar } from "@/components/elections/avatar";
+import { RankMedal } from "@/components/elections/rank-medal";
 import { useInfiniteList } from "@/hooks/use-infinite-list";
 import { useLiveTally } from "@/hooks/use-live-tally";
 import { useMyVote } from "@/hooks/use-my-vote";
@@ -91,10 +92,14 @@ export function CandidateResults({
                     mine && "bg-primary-soft outline-1 outline-primary hover:bg-primary-soft",
                   )}
                 >
-                  <span className="font-extralight leading-none tracking-[-0.06em] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground sm:text-[1.5rem]">
-                    <span className="sr-only">Rank </span>
-                    {String(r.rank).padStart(2, "0")}
-                  </span>
+                  {r.rank <= 3 ? (
+                    <RankMedal rank={r.rank as 1 | 2 | 3} className="transition-transform duration-200 ease-out group-hover:-rotate-6" />
+                  ) : (
+                    <span className="font-extralight leading-none tracking-[-0.06em] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground sm:text-[1.5rem]">
+                      <span className="sr-only">Rank </span>
+                      {String(r.rank).padStart(2, "0")}
+                    </span>
+                  )}
                   <div className="flex min-w-0 items-center gap-3">
                     <CandidateAvatar
                       name={r.c.candidate.name}
