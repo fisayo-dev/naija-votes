@@ -1,7 +1,7 @@
 import "server-only";
 import data from "@/data/elections.json";
 import { PAGE_SIZE } from "@/configs/site";
-import type { Candidate, Election, ElectionSummary, Page, Party } from "@/types/election";
+import type { Candidate, Election, ElectionSummary, Page, Party, Person } from "@/types/election";
 
 /**
  * Candidate data is reference data published by INEC, so it ships with the
@@ -125,4 +125,31 @@ export function sharePath(electionId: string, candidateId: string) {
 /** Every (election, candidate) pair, for prerendering share pages. */
 export function allCandidateParams() {
   return elections.flatMap((e) => e.candidates.map((c) => ({ electionId: e.id, candidateId: c.id })));
+}
+
+/** Well-known presidential faces, as [ticket, which half]. Order alternates parties so nothing reads as a ranking. */
+const FEATURED_PRESIDENTIAL: [ticket: string, who: "candidate" | "runningMate"][] = [
+  ["presidential-2027-apc", "candidate"],
+  ["presidential-2027-ndc", "candidate"],
+  ["presidential-2027-adc", "candidate"],
+  ["presidential-2027-ndc", "runningMate"],
+  ["presidential-2027-aac", "candidate"],
+  ["presidential-2027-apm", "candidate"],
+  ["presidential-2027-apc", "runningMate"],
+  ["presidential-2027-adc", "runningMate"],
+];
+/** Governorship races: best-known parties first. */
+const PROMINENT_PARTIES = ["APC", "ADC", "NDC", "APM", "PDP", "LP"];
+
+/** Up to 8 photographed people to decorate a race's hero or share image. Not a ranking. */
+export function featuredFaces(electionId: string): Person[] {
+  const election = byId.get(electionId);
+  if (!election) return [];
+  const people =
+    election.type === "presidential"
+      ? FEATURED_PRESIDENTIAL.map(([ticket, who]) => election.candidates.find((c) => c.id === ticket)?.[who])
+      : [...election.candidates]
+          .sort((a, b) => (PROMINENT_PARTIES.indexOf(a.party) + 1 || 99) - (PROMINENT_PARTIES.indexOf(b.party) + 1 || 99))
+          .map((c) => c.candidate);
+  return people.filter((p): p is Person => !!p?.photo).slice(0, 8);
 }

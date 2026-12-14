@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders plain <img>. */
-import type { OgCandidate } from "@/components/og/podium-card";
+import type { OgCandidate } from "@/types/og";
+import { OgFlag, OgStates } from "@/components/og/og-decor";
 
 const C = { bg: "#0a0a0b", fg: "#f4f4f5", muted: "#9a9aa1", chip: "#161618", border: "#232326", primary: "#16934f", primaryText: "#3ccf7c" };
 
@@ -9,7 +10,8 @@ const initials = (name: string) => name.split(" ").filter(Boolean).slice(0, 2).m
 export function VotedCard({ race, candidate }: { race: string; candidate: OgCandidate }) {
   const size = 300;
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", background: C.bg, color: C.fg, fontFamily: "Aspekta", padding: "60px 72px" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: C.bg, color: C.fg, fontFamily: "Aspekta", padding: "60px 72px" }}>
+      <OgStates />
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <svg width="44" height="44" viewBox="0 0 32 32">
@@ -23,6 +25,9 @@ export function VotedCard({ race, candidate }: { race: string; candidate: OgCand
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", marginBottom: 28 }}>
+            <OgFlag width={72} />
+          </div>
           <span style={{ fontSize: 40, fontWeight: 300, color: C.muted, letterSpacing: -1 }}>I voted for</span>
           <span style={{ marginTop: 8, fontSize: 76, fontWeight: 300, letterSpacing: -3.5, lineHeight: 1, maxWidth: 640 }}>{candidate.name}</span>
           <span style={{ marginTop: 18, fontSize: 30, fontWeight: 500, color: C.primaryText }}>{candidate.party}</span>

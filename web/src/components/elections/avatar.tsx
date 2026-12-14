@@ -50,7 +50,7 @@ export function CandidateAvatar({
   size?: number;
   className?: string;
   priority?: boolean;
-  /** Optional outer ring, e.g. a medal colour on the podium. */
+  /** Optional outer ring, e.g. a rank colour. */
   ringColor?: string;
 }) {
   const badge = Math.round(size * 0.38);

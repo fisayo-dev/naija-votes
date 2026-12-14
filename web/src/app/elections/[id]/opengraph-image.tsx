@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { PodiumCard } from "@/components/og/podium-card";
+import { HeroCard } from "@/components/og/hero-card";
 import { OG_SIZE, ogFonts } from "@/lib/og";
 import { allElectionIds, getElection } from "@/services/elections";
-import { ogPodium } from "@/services/og";
+import { ogFaces } from "@/services/og";
 
 export const alt = "NaijaVotes 2027 mock poll";
 export const size = OG_SIZE;
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const election = getElection(id);
-  const [fonts, podium] = await Promise.all([ogFonts(), ogPodium(id)]);
+  const [fonts, faces] = await Promise.all([ogFonts(), ogFaces(id)]);
 
   const isPres = election?.type === "presidential";
   const lines = !election ? ["2027", "mock poll."] : isPres ? ["Who should be", "president?"] : ["Who should", `govern ${election.state}?`];
@@ -23,13 +23,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const count = election?.candidates.length ?? 0;
 
   return new ImageResponse(
-    <PodiumCard
-      lines={lines}
-      accent={accent}
-      chip={isPres ? "Presidential · 2027" : `Governorship · ${election?.state ?? ""}`}
-      footnote={`${count} candidates · live results`}
-      podium={podium}
-    />,
+    <HeroCard lines={lines} accent={accent} sub={`${count} candidates · live results · cast yours before 2027`} faces={faces} />,
     { ...size, fonts },
   );
 }

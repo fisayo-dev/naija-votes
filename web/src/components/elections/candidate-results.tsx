@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Crown, Loader } from "@/components/ui/icons";
+import { Check, Loader } from "@/components/ui/icons";
 import { CandidateDialog } from "@/components/elections/candidate-dialog";
 import { CandidateAvatar } from "@/components/elections/avatar";
+import { RankMedal } from "@/components/elections/rank-medal";
 import { useInfiniteList } from "@/hooks/use-infinite-list";
 import { useLiveTally } from "@/hooks/use-live-tally";
 import { useMyVote } from "@/hooks/use-my-vote";
@@ -11,13 +12,6 @@ import { cn, formatCount, formatExact } from "@/lib/utils";
 import type { Candidate, Page, Party } from "@/types/election";
 
 type Ranked = { c: Candidate; votes: number; pct: number; rank: number };
-
-/** DOM order stays 1-2-3 for screen readers; visually 2-1-3. */
-const PODIUM = [
-  { order: "order-2", metal: "metal-gold", ring: "#d6ad45", step: "h-36 sm:h-48", avatar: [64, 80] },
-  { order: "order-1", metal: "metal-silver", ring: "#c5cad2", step: "h-28 sm:h-36", avatar: [52, 64] },
-  { order: "order-3", metal: "metal-bronze", ring: "#d0895b", step: "h-20 sm:h-28", avatar: [52, 64] },
-] as const;
 
 function YourVote({ className }: { className?: string }) {
   return (
@@ -28,7 +22,9 @@ function YourVote({ className }: { className?: string }) {
   );
 }
 
-const ROW = "grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 px-3 sm:grid-cols-[2.5rem_minmax(0,2fr)_minmax(0,1.3fr)_5.5rem_4.5rem] sm:gap-4 sm:px-5";
+/** Mobile: rank · candidate · share, with the meter on a second line. sm+: one line, meter in its own column. */
+const ROW =
+  "grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5 px-3 sm:grid-cols-[4rem_minmax(0,1.25fr)_minmax(0,1fr)_6.5rem] sm:gap-x-6 sm:px-5";
 
 export function CandidateResults({
   electionId,
@@ -60,8 +56,6 @@ export function CandidateResults({
     .sort((a, b) => b.votes - a.votes || a.i - b.i)
     .map(({ c, votes: v }, i) => ({ c, votes: v, pct: total ? (v / total) * 100 : 0, rank: i + 1 }));
 
-  const top = ranked.slice(0, 3);
-  const rest = ranked.slice(3);
   const partyName = (code: string) => parties[code]?.name ?? code;
   const logo = (code: string) => parties[code]?.logo ?? null;
   const selected = ranked.find((r) => r.c.id === selectedId);
@@ -83,113 +77,69 @@ export function CandidateResults({
         </div>
       </div>
 
-      <ol className="mx-auto mt-10 grid max-w-3xl grid-cols-3 items-end gap-2 sm:gap-4" aria-label="Top three">
-        {top.map((r, i) => {
-          const p = PODIUM[i];
-          return (
-            <li key={r.c.id} className={cn("min-w-0", p.order)}>
-              <button
-                type="button"
-                onClick={() => select(r.c.id)}
-                className="group flex w-full min-w-0 flex-col items-center rounded-t-[1.75rem] text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {i === 0 && total > 0 && <Crown className="mb-2 size-6 text-[#d6ad45]" />}
-                {p.avatar.map((size, k) => (
-                  <CandidateAvatar
-                    key={size}
-                    name={r.c.candidate.name}
-                    photo={r.c.candidate.photo}
-                    party={r.c.party}
-                    partyLogo={logo(r.c.party)}
-                    size={size}
-                    ringColor={p.ring}
-                    priority
-                    className={k === 0 ? "sm:hidden" : "hidden sm:inline-flex"}
-                  />
-                ))}
-                <p className="mt-4 line-clamp-2 w-full px-1 text-sm font-semibold leading-snug tracking-tight underline-offset-4 group-hover:underline">
-                  {r.c.candidate.name}
-                </p>
-                {r.c.id === myVote && <YourVote className="mt-2" />}
-                <span className="mt-2 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums">
-                  {r.pct.toFixed(1)}%
-                </span>
-                <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" title={`${formatExact(r.votes)} votes`}>
-                  {formatCount(r.votes)} votes
-                </p>
-                <p className="text-xs text-muted-foreground">{r.c.party}</p>
-                <div
-                  className={cn(
-                    "metal mt-4 flex w-full items-start justify-center rounded-t-[1.75rem] border-t border-white/50 pt-3 text-3xl font-bold text-black/55 sm:pt-4 sm:text-4xl",
-                    p.metal,
-                    p.step,
-                  )}
-                >
-                  <span className="sr-only">Rank </span>
-                  {r.rank}
-                </div>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-
-      {rest.length > 0 && (
-        <div className="mt-2">
-          <div aria-hidden className={cn(ROW, "py-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground")}>
-            <span>#</span>
-            <span>Candidate</span>
-            <span className="hidden sm:block">Party</span>
-            <span className="text-right sm:text-left">Votes</span>
-            <span className="hidden sm:block">Share</span>
-          </div>
-          <ol start={4}>
-            {rest.map((r) => (
-              <li
-                key={r.c.id}
-                className={cn("rounded-full", r.c.id === myVote ? "bg-primary-soft ring-1 ring-primary" : "odd:bg-muted/70")}
-              >
+      {ranked.length > 0 && (
+        <ol className="mt-6 border-t border-dashed">
+          {ranked.map((r) => {
+            const mine = r.c.id === myVote;
+            return (
+              <li key={r.c.id} className="border-b border-dashed py-1.5 last:border-b-0">
                 <button
                   type="button"
                   onClick={() => select(r.c.id)}
-                  className={cn(ROW, "w-full rounded-full py-3 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring")}
+                  className={cn(
+                    ROW,
+                    "group w-full rounded-full py-3 text-left outline-none transition-colors duration-200 hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring",
+                    mine && "bg-primary-soft outline-1 outline-primary hover:bg-primary-soft",
+                  )}
                 >
-                <span className="text-sm font-semibold tabular-nums">{r.rank}</span>
-                <div className="flex min-w-0 items-center gap-3">
-                  <CandidateAvatar
-                    name={r.c.candidate.name}
-                    photo={r.c.candidate.photo}
-                    party={r.c.party}
-                    partyLogo={logo(r.c.party)}
-                    size={40}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <p className="truncate text-sm font-semibold tracking-tight">{r.c.candidate.name}</p>
-                      {r.c.id === myVote && <YourVote />}
+                  {r.rank <= 3 ? (
+                    <RankMedal rank={r.rank as 1 | 2 | 3} className="transition-transform duration-200 ease-out group-hover:-rotate-6" />
+                  ) : (
+                    <span className="font-extralight leading-none tracking-[-0.06em] tabular-nums text-muted-foreground transition-colors group-hover:text-foreground sm:text-[1.5rem]">
+                      <span className="sr-only">Rank </span>
+                      {String(r.rank).padStart(2, "0")}
+                    </span>
+                  )}
+                  <div className="flex min-w-0 items-center gap-3">
+                    <CandidateAvatar
+                      name={r.c.candidate.name}
+                      photo={r.c.candidate.photo}
+                      party={r.c.party}
+                      partyLogo={logo(r.c.party)}
+                      size={44}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <p className="truncate text-[15px] font-semibold tracking-tight">{r.c.candidate.name}</p>
+                        {mine && <YourVote />}
+                      </div>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {r.c.party}
+                        {r.c.runningMate && <span className="hidden sm:inline"> · with {r.c.runningMate.name}</span>}
+                      </p>
                     </div>
-                    <p className="truncate text-xs text-muted-foreground">
-                      <span className="sm:hidden">{r.c.party}</span>
-                      {r.c.runningMate && <span className="hidden sm:inline">with {r.c.runningMate.name}</span>}
+                  </div>
+                  {/* Share meter: second line on mobile, own column from sm. */}
+                  <div className="order-last col-span-2 col-start-2 min-w-0 sm:order-none sm:col-span-1 sm:col-start-auto">
+                    <p className="mb-1.5 hidden truncate text-xs text-muted-foreground sm:block">{partyName(r.c.party)}</p>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
+                      <div
+                        className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
+                        style={{ width: `${r.pct}%` }}
+                      />
+                    </div>
+                  </div>
+                  <div className="text-right tabular-nums">
+                    <p className="text-xl font-light leading-none tracking-tight">{r.pct.toFixed(1)}%</p>
+                    <p className="mt-1 text-xs text-muted-foreground" title={`${formatExact(r.votes)} votes`}>
+                      {formatCount(r.votes)} votes
                     </p>
                   </div>
-                </div>
-                <div className="hidden min-w-0 sm:block">
-                  <p className="text-sm font-semibold">{r.c.party}</p>
-                  <p className="truncate text-xs text-muted-foreground">{partyName(r.c.party)}</p>
-                </div>
-                <div className="text-right tabular-nums sm:text-left">
-                  <p className="text-sm font-semibold" title={`${formatExact(r.votes)} votes`}>
-                    {formatCount(r.votes)}
-                  </p>
-                  <p className="text-xs text-muted-foreground sm:hidden">{r.pct.toFixed(1)}%</p>
-                </div>
-                <p className="hidden text-sm tabular-nums text-muted-foreground sm:block">{r.pct.toFixed(1)}%</p>
                 </button>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       )}
 
       <CandidateDialog

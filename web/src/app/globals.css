@@ -86,6 +86,7 @@
     @apply border-border outline-ring/50;
   }
   html {
+    scroll-behavior: smooth;
     /* Everything is rem-based, so this scales type and spacing down ~10% site-wide. */
     font-size: 90%;
     -webkit-text-size-adjust: 100%;
@@ -109,17 +110,6 @@
   ::view-transition-new(root) {
     z-index: 1;
   }
-  /* Lenis */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
   /* Apple-style cursors: arrow everywhere, hand on anything clickable, I-beam in text fields. */
   :is(a[href], button:not(:disabled), [role="button"], [role="tab"], [role="option"], [role="menuitem"], summary, select, label:has(input:not(:disabled)), .cursor-pointer) {
     cursor: url("/cursors/hand.svg") 10 4, pointer;
@@ -141,23 +131,6 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-  }
-  /* Brushed-metal podium steps. */
-  .metal {
-    background-image:
-      repeating-linear-gradient(100deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
-      radial-gradient(120% 70% at 30% 0%, rgb(255 255 255 / 0.55), transparent 60%),
-      var(--metal);
-    mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  }
-  .metal-gold {
-    --metal: linear-gradient(165deg, #f4e3a1 0%, #d6ad45 35%, #a97d1c 65%, #5c430c 100%);
-  }
-  .metal-silver {
-    --metal: linear-gradient(165deg, #f3f5f8 0%, #c5cad2 38%, #959ca7 68%, #5d636c 100%);
-  }
-  .metal-bronze {
-    --metal: linear-gradient(165deg, #f4cdb0 0%, #d0895b 38%, #a25d35 68%, #5f321a 100%);
   }
   .pressable {
     transition: transform 160ms var(--ease-out);
@@ -210,6 +183,26 @@
   width: 10px;
 }
 
+/* Hero: the flag's ripple travels across its slices; portraits drift. */
+@keyframes flag-wave {
+  0%, 100% { transform: translateY(calc(var(--amp, 4%) * -1)); }
+  50% { transform: translateY(var(--amp, 4%)); }
+}
+@keyframes flag-shade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes orbit-dash {
+  to { stroke-dashoffset: -400; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.animate-drift {
+  animation: drift 6s ease-in-out infinite;
+}
+
 /* Gentle back-and-forth tilt for the "checking" hourglass. */
 @keyframes hourglass-tilt {
   0%, 100% { transform: rotate(-12deg); }
@@ -221,6 +214,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

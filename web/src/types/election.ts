@@ -11,6 +11,8 @@ export type Person = {
   age: number | null;
   gender: "M" | "F" | null;
   photo: string | null;
+  /** Where `photo` came from: who published it and the page it was taken from. */
+  photoSource: { credit: string; url: string } | null;
   wikipedia: string | null;
 };
 

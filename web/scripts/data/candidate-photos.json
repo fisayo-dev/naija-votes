@@ -1,0 +1,777 @@
+[
+  {
+    "id": "governorship-2027-taraba-nnpp",
+    "role": "candidate",
+    "name": "Uba Sani Abdullahi",
+    "photo": null,
+    "wikipedia": null,
+    "note": "Was matched to Kaduna governor Uba Sani, a different person."
+  },
+  {
+    "id": "governorship-2027-jigawa-pdp",
+    "role": "candidate",
+    "name": "Sule Mustapha Lamido",
+    "wikipedia": null,
+    "note": "Wikipedia link pointed to his father, former governor Sule Lamido."
+  },
+  {
+    "id": "governorship-2027-abia-adc",
+    "role": "candidate",
+    "name": "Kalu Kalu Agu",
+    "photo": "/images/candidates/kalu-kalu-agu.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-apc",
+    "role": "candidate",
+    "name": "Opah Eric Chinemeucheya",
+    "photo": "/images/candidates/opah-eric-chinemeucheya.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-app",
+    "role": "candidate",
+    "name": "Ijioma Nwokoro Ijioma",
+    "photo": "/images/candidates/ijioma-nwokoro-ijioma.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-lp",
+    "role": "candidate",
+    "name": "Otti Alex Chioma",
+    "photo": "/images/candidates/otti-alex-chioma.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-ndc",
+    "role": "candidate",
+    "name": "Ogah Iroetugo Ndubuisi",
+    "photo": "/images/candidates/ogah-iroetugo-ndubuisi.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-nnpp",
+    "role": "candidate",
+    "name": "Anthony Kelechi Apugo",
+    "photo": "/images/candidates/anthony-kelechi-apugo.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-pdp",
+    "role": "candidate",
+    "name": "Anosike Kelechi",
+    "photo": "/images/candidates/anosike-kelechi.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-abia-sdp",
+    "role": "candidate",
+    "name": "Obasi Uba Ekeagbara",
+    "photo": "/images/candidates/obasi-uba-ekeagbara.jpg",
+    "credit": "YNaija",
+    "source": "https://ynaija.com/who-are-the-prospective-2027-abia-state-governors-and-how-well-do-you-know-them/"
+  },
+  {
+    "id": "governorship-2027-adamawa-apc",
+    "role": "candidate",
+    "name": "Aminu Ahmed Galadima",
+    "photo": "/images/candidates/aminu-ahmed-galadima.jpg",
+    "credit": "Voice of Nigeria",
+    "source": "https://von.gov.ng/tijjani-galadima-emerges-apc-governorship-candidate-in-adamawa/"
+  },
+  {
+    "id": "governorship-2027-adamawa-apm",
+    "role": "candidate",
+    "name": "Abdulrahman Bashir Haske",
+    "photo": "/images/candidates/abdulrahman-bashir-haske.jpg",
+    "credit": "Wikimedia Commons (CC BY 4.0, ElsieIReed)",
+    "source": "https://commons.wikimedia.org/wiki/File:IMG-20260215-WA0004(1).jpg"
+  },
+  {
+    "id": "governorship-2027-adamawa-lp",
+    "role": "candidate",
+    "name": "Ishaku Elisha Cliff",
+    "photo": "/images/candidates/ishaku-elisha-cliff.jpg",
+    "credit": "Wikimedia Commons (CC0, Jmjandsonsgm)",
+    "source": "https://commons.wikimedia.org/wiki/File:Senator_Ishaku_Abbo_2.jpg"
+  },
+  {
+    "id": "governorship-2027-adamawa-pdp",
+    "role": "candidate",
+    "name": "Vunobolki Maurice Michael",
+    "photo": "/images/candidates/vunobolki-maurice-michael.jpg",
+    "credit": "Nigerian Tribune",
+    "source": "https://tribuneonlineng.com/why-i-left-apc-adamawa-pdp-guber-candidate/"
+  },
+  {
+    "id": "governorship-2027-akwa-ibom-adc",
+    "role": "candidate",
+    "name": "John James Akpanudoedehe",
+    "photo": "/images/candidates/john-james-akpanudoedehe.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/akpanudoedehe-john-james/"
+  },
+  {
+    "id": "governorship-2027-akwa-ibom-apc",
+    "role": "candidate",
+    "name": "Eno Umo Bassey",
+    "photo": "/images/candidates/eno-umo-bassey.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/eno-umo-bassey/"
+  },
+  {
+    "id": "governorship-2027-akwa-ibom-apc",
+    "role": "runningMate",
+    "name": "Eyakenyi Akon Etim",
+    "photo": "/images/candidates/eyakenyi-akon-etim.jpg",
+    "credit": "Wikimedia Commons (CC BY-SA 4.0, TessiDon)",
+    "source": "https://commons.wikimedia.org/wiki/File:Akon_Eyakenyi.jpg"
+  },
+  {
+    "id": "governorship-2027-akwa-ibom-ndc",
+    "role": "candidate",
+    "name": "Enyong Michael Okon",
+    "photo": "/images/candidates/enyong-michael-okon.jpg",
+    "credit": "New Telegraph",
+    "source": "https://newtelegraphng.com/enos-defection-pdp-still-intact-enyong/"
+  },
+  {
+    "id": "governorship-2027-bauchi-adc",
+    "role": "candidate",
+    "name": "Halliru Dauda Jika",
+    "photo": "/images/candidates/halliru-dauda-jika.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/halliru-dauda-jika/"
+  },
+  {
+    "id": "governorship-2027-bauchi-ndc",
+    "role": "candidate",
+    "name": "Kashim Ibrahim Muhammad",
+    "photo": "/images/candidates/kashim-ibrahim-muhammad.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/bauchi-ndc-govship-candidate-resigns-from-party/"
+  },
+  {
+    "id": "governorship-2027-bauchi-prp",
+    "role": "candidate",
+    "name": "Umar Shehu Buba",
+    "photo": "/images/candidates/umar-shehu-buba.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/senator-buba-withdraws-from-bauchi-apc-guber-primaries/"
+  },
+  {
+    "id": "governorship-2027-benue-adc",
+    "role": "candidate",
+    "name": "Hembe Iorwase Herman",
+    "photo": "/images/candidates/hembe-iorwase-herman.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/hembe-herman-iorwase-c/"
+  },
+  {
+    "id": "governorship-2027-benue-lp",
+    "role": "candidate",
+    "name": "Byuan Mathias Terwase",
+    "photo": "/images/candidates/byuan-mathias-terwase.jpg",
+    "credit": "Blueprint",
+    "source": "https://blueprint.ng/im-lp-guber-aspirant-not-apc-says-benue-philanthropist-byuan/"
+  },
+  {
+    "id": "governorship-2027-benue-pdp",
+    "role": "candidate",
+    "name": "Aondoakaa Michael Kaase",
+    "photo": "/images/candidates/aondoakaa-michael-kaase.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/ex-agf-aondoakaa-vows-to-end-insecurity-if-elected-governor/"
+  },
+  {
+    "id": "governorship-2027-borno-adc",
+    "role": "candidate",
+    "name": "Babagana Buhari",
+    "photo": "/images/candidates/babagana-buhari.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/12/05/borno-gubio-buhari-set-for-showdown/"
+  },
+  {
+    "id": "governorship-2027-borno-apc",
+    "role": "candidate",
+    "name": "Gubio Alhaji Mustapha",
+    "photo": "/images/candidates/gubio-alhaji-mustapha.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/12/05/borno-gubio-buhari-set-for-showdown/"
+  },
+  {
+    "id": "governorship-2027-delta-adc",
+    "role": "candidate",
+    "name": "Ogboru Ovedje Great",
+    "photo": "/images/candidates/ogboru-ovedje-great.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/ogboru-great-ovedje/"
+  },
+  {
+    "id": "governorship-2027-ebonyi-ndc",
+    "role": "candidate",
+    "name": "Igwe Nwagu Paulinus",
+    "photo": "/images/candidates/igwe-nwagu-paulinus.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/10/24/ebonyi-ndc-guber-candidate-senator-nwagu-rejects-zoning/"
+  },
+  {
+    "id": "governorship-2027-ebonyi-pdp",
+    "role": "candidate",
+    "name": "Chukwuma Odii Ifeanyi",
+    "photo": "/images/candidates/chukwuma-odii-ifeanyi.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/chukwuma-odii-ifeanyi/"
+  },
+  {
+    "id": "governorship-2027-enugu-apc",
+    "role": "runningMate",
+    "name": "Ossai Ifeanyi Martins",
+    "photo": "/images/candidates/ossai-ifeanyi-martins.jpg",
+    "credit": "Wikimedia Commons (CC BY-SA 4.0, Dreal-12)",
+    "source": "https://commons.wikimedia.org/wiki/File:Ifeanyi_Ossai.jpg"
+  },
+  {
+    "id": "governorship-2027-enugu-pdp",
+    "role": "candidate",
+    "name": "Nnaji Uchechukwu Geoffrey",
+    "photo": "/images/candidates/nnaji-uchechukwu-geoffrey.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/nnaji-geoffrey-uchechukwu/"
+  },
+  {
+    "id": "governorship-2027-gombe-apc",
+    "role": "candidate",
+    "name": "Gwamna Jamil Isyaku",
+    "photo": "/images/candidates/gwamna-jamil-isyaku.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/gombe-jamilu-gwamna-clinches-apc-govship-ticket/"
+  },
+  {
+    "id": "governorship-2027-jigawa-pdp",
+    "role": "candidate",
+    "name": "Sule Mustapha Lamido",
+    "photo": "/images/candidates/sule-mustapha-lamido.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/lamido-mustapha-sule/"
+  },
+  {
+    "id": "governorship-2027-kaduna-adc",
+    "role": "candidate",
+    "name": "Isa Mohammed Ashiru",
+    "photo": "/images/candidates/isa-mohammed-ashiru.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/mohammed-ashiru-isa/"
+  },
+  {
+    "id": "governorship-2027-kaduna-apc",
+    "role": "runningMate",
+    "name": "Adams Jerry",
+    "photo": "/images/candidates/adams-jerry.jpg",
+    "credit": "NAN",
+    "source": "https://nannews.ng/kaduna-2027-associates-laud-adams-nomination-as-deputy-gov-candidate/"
+  },
+  {
+    "id": "governorship-2027-kano-apc",
+    "role": "candidate",
+    "name": "Yusuf Abba Kabir",
+    "photo": "/images/candidates/yusuf-abba-kabir.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/yusuf-abba-kabir/"
+  },
+  {
+    "id": "governorship-2027-kano-apc",
+    "role": "runningMate",
+    "name": "Garo Murtala Sule",
+    "photo": "/images/candidates/garo-murtala-sule.jpg",
+    "credit": "Voice of Nigeria",
+    "source": "https://von.gov.ng/president-tinubu-congratulates-kano-deputy-governor-murtala-garo/"
+  },
+  {
+    "id": "governorship-2027-kano-bp",
+    "role": "candidate",
+    "name": "Ahmad Furera",
+    "photo": "/images/candidates/ahmad-furera.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/kano-lone-female-govship-candidate-vows-to-tackle-drug-abuse/"
+  },
+  {
+    "id": "governorship-2027-kano-pdp",
+    "role": "candidate",
+    "name": "Abacha Muhammed Sani",
+    "photo": "/images/candidates/abacha-muhammed-sani.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/how-abachas-son-emerged-pdp-govship-candidate-in-kano/"
+  },
+  {
+    "id": "governorship-2027-katsina-adc",
+    "role": "candidate",
+    "name": "Ahmad Babba Kaita",
+    "photo": "/images/candidates/ahmad-babba-kaita.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/kaita-promises-anti-graft-agency-in-katsina/"
+  },
+  {
+    "id": "governorship-2027-katsina-apc",
+    "role": "candidate",
+    "name": "Umaru Dikko Radda",
+    "photo": "/images/candidates/umaru-dikko-radda.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/umaru-dikko-radda/"
+  },
+  {
+    "id": "governorship-2027-katsina-pdp",
+    "role": "candidate",
+    "name": "Garba Yakubu Lado",
+    "photo": "/images/candidates/garba-yakubu-lado.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/garba-yakubu-lado/"
+  },
+  {
+    "id": "governorship-2027-kebbi-adc",
+    "role": "candidate",
+    "name": "Malami Abubakar",
+    "photo": "/images/candidates/malami-abubakar.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/malami-petitions-police-over-demolition-of-kebbi-property/"
+  },
+  {
+    "id": "governorship-2027-kebbi-apc",
+    "role": "candidate",
+    "name": "Idris Nasir",
+    "photo": "/images/candidates/idris-nasir.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/idris-nasir/"
+  },
+  {
+    "id": "governorship-2027-kwara-adc",
+    "role": "candidate",
+    "name": "Zakari Mohammed",
+    "photo": "/images/candidates/zakari-mohammed.jpg",
+    "credit": "PRNigeria",
+    "source": "https://prnigeria.com/2026/05/26/chambers-campaign-trail-zakari/"
+  },
+  {
+    "id": "governorship-2027-kwara-apc",
+    "role": "candidate",
+    "name": "Yakubu Danladi Salihu",
+    "photo": "/images/candidates/yakubu-danladi-salihu.jpg",
+    "credit": "Blueprint",
+    "source": "https://blueprint.ng/2027-elections-ill-be-next-kwara-governor-apc-s-yakubu-danladi/"
+  },
+  {
+    "id": "governorship-2027-kwara-pdp",
+    "role": "candidate",
+    "name": "Kawu Sulaiman Bolakale",
+    "photo": "/images/candidates/kawu-sulaiman-bolakale.jpg",
+    "credit": "The Source",
+    "source": "https://thesourceng.com/kwara-2027-sule-kawu-emerges-pdp-consensus-candidate/"
+  },
+  {
+    "id": "governorship-2027-kwara-pdp",
+    "role": "runningMate",
+    "name": "Fawenu Cornelius Olaosebikan Sunday",
+    "photo": "/images/candidates/fawenu-cornelius-olaosebikan-sunday.jpg",
+    "credit": "Voice of Nigeria",
+    "source": "https://von.gov.ng/kwara-pdp-unveils-fawenu-as-agakas-running-mate/"
+  },
+  {
+    "id": "governorship-2027-lagos-apc",
+    "role": "candidate",
+    "name": "Hamzat Kadri Obafemi",
+    "photo": "/images/candidates/hamzat-kadri-obafemi.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/10/31/obafemi-hamzat-and-the-lagos-promise/"
+  },
+  {
+    "id": "governorship-2027-lagos-apc",
+    "role": "runningMate",
+    "name": "James Damilola Sonayon",
+    "photo": "/images/candidates/james-damilola-sonayon.jpg",
+    "credit": "WithinNigeria",
+    "source": "https://www.withinnigeria.com/2026/06/21/lagos-2027-how-sonayon-james-moved-from-grassroots-politics-to-apc-deputy-governorship-ticket/"
+  },
+  {
+    "id": "governorship-2027-lagos-apm",
+    "role": "candidate",
+    "name": "Adeoye Adelaja Azeez",
+    "photo": "/images/candidates/adeoye-adelaja-azeez.jpg",
+    "credit": "New Telegraph",
+    "source": "https://newtelegraphng.com/lagosians-should-elect-a-governor-they-can-hold-accountable-adeoye/"
+  },
+  {
+    "id": "governorship-2027-lagos-lp",
+    "role": "candidate",
+    "name": "Odunaike Oluwapemilerin Olurotimi",
+    "photo": "/images/candidates/odunaike-oluwapemilerin-olurotimi.jpg",
+    "credit": "New Telegraph",
+    "source": "https://newtelegraphng.com/lagos-has-underachieved-under-apc-ill-work-to-correct-developmental-deficit-odunaike/"
+  },
+  {
+    "id": "governorship-2027-lagos-nrm",
+    "role": "candidate",
+    "name": "Onigbokun Ademola Joseph",
+    "photo": "/images/candidates/onigbokun-ademola-joseph.jpg",
+    "credit": "New Telegraph",
+    "source": "https://newtelegraphng.com/ill-build-a-lagos-that-works-for-all-onigbokun/"
+  },
+  {
+    "id": "governorship-2027-lagos-pdp",
+    "role": "candidate",
+    "name": "Doherty Adedeji Olugbemiga",
+    "photo": "/images/candidates/doherty-adedeji-olugbemiga.jpg",
+    "credit": "WithinNigeria",
+    "source": "https://www.withinnigeria.com/2026/10/19/felabration-2026-roundup-major-performances-lagos-governorship-candidates-debate-fela-art-and-fashion-winners/"
+  },
+  {
+    "id": "governorship-2027-nasarawa-apc",
+    "role": "candidate",
+    "name": "Aliyu Ahmed Wadada",
+    "photo": "/images/candidates/aliyu-ahmed-wadada.jpg",
+    "credit": "Blueprint",
+    "source": "https://blueprint.ng/2027-elections-nasarawa-apc-governorship-candidate-wadada-promises-to-revive-obi-oil-exploration/"
+  },
+  {
+    "id": "governorship-2027-nasarawa-apm",
+    "role": "candidate",
+    "name": "Onawo Mohammed Ogoshi",
+    "photo": "/images/candidates/onawo-mohammed-ogoshi.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/09/14/onawo-is-nasarawa-apm-guber-candidate/"
+  },
+  {
+    "id": "governorship-2027-nasarawa-pdp",
+    "role": "candidate",
+    "name": "Emmanuel David Ombugadu",
+    "photo": "/images/candidates/emmanuel-david-ombugadu.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/ombugadu-wins-nasarawa-pdp-governorship-ticket/"
+  },
+  {
+    "id": "governorship-2027-nasarawa-sdp",
+    "role": "candidate",
+    "name": "Mohammed Abubakar Adamu",
+    "photo": "/images/candidates/mohammed-abubakar-adamu.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/nasarawa-2027-sdps-adamu-empowers-women-leaders/"
+  },
+  {
+    "id": "governorship-2027-niger-adc",
+    "role": "candidate",
+    "name": "Mohammed Kpautagi",
+    "photo": "/images/candidates/mohammed-kpautagi.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/12/05/niger-bago-nami-kpautagi-in-high-stakes-governorship-battle/"
+  },
+  {
+    "id": "governorship-2027-niger-apc",
+    "role": "candidate",
+    "name": "Mohammed Umaru Bago",
+    "photo": "/images/candidates/mohammed-umaru-bago.jpg",
+    "credit": "Wikimedia Commons (CC BY 4.0, Yusuf Muhammed Thanni)",
+    "source": "https://commons.wikimedia.org/wiki/File:Mohammed_Umar_Bago.jpg"
+  },
+  {
+    "id": "governorship-2027-niger-pdp",
+    "role": "candidate",
+    "name": "Muhammad Mamman Nami",
+    "photo": "/images/candidates/muhammad-mamman-nami.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/12/05/niger-bago-nami-kpautagi-in-high-stakes-governorship-battle/"
+  },
+  {
+    "id": "governorship-2027-niger-sdp",
+    "role": "candidate",
+    "name": "Mohammed Ndarani Mohammed",
+    "photo": "/images/candidates/mohammed-ndarani-mohammed.jpg",
+    "credit": "Blueprint",
+    "source": "https://blueprint.ng/ndaranis-philanthropy-legal-advocacy-highlighted-ahead-of-niger-2027-governorship-poll/"
+  },
+  {
+    "id": "governorship-2027-oyo-a",
+    "role": "candidate",
+    "name": "Oriyomi Hamzat Abdulrahman",
+    "photo": "/images/candidates/oriyomi-hamzat-abdulrahman.jpg",
+    "credit": "Wikimedia Commons (CC BY-SA 4.0, Ayomitunde Trinity)",
+    "source": "https://commons.wikimedia.org/wiki/File:Oriyomi1.jpg"
+  },
+  {
+    "id": "governorship-2027-oyo-adc",
+    "role": "candidate",
+    "name": "Adegoke Taofeek Adegboyega",
+    "photo": "/images/candidates/adegoke-taofeek-adegboyega.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/09/24/im-the-beautiful-bride-in-oyo-says-adc-guber-candidate-adegoke/"
+  },
+  {
+    "id": "governorship-2027-oyo-apm",
+    "role": "candidate",
+    "name": "Adekanmbi Abimbola",
+    "photo": "/images/candidates/adekanmbi-abimbola.jpg",
+    "credit": "New Telegraph",
+    "source": "https://newtelegraphng.com/oyo-students-pledge-support-for-adekanmbis-govship-bid/"
+  },
+  {
+    "id": "governorship-2027-oyo-pdp",
+    "role": "candidate",
+    "name": "Gbolarumi Hazeem Ola",
+    "photo": "/images/candidates/gbolarumi-hazeem-ola.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/05/27/meet-hazeem-gbolarumi-pdp-governorship-candidate-and-veteran-politician/"
+  },
+  {
+    "id": "governorship-2027-plateau-pdp",
+    "role": "candidate",
+    "name": "Ropshik Kefas Wungak",
+    "photo": "/images/candidates/ropshik-kefas-wungak.jpg",
+    "credit": "Channels TV",
+    "source": "https://www.channelstv.com/2026/05/26/kefas-ropsik-emerges-plateau-pdp-guber-candidate-pledges-to-serve-one-term/"
+  },
+  {
+    "id": "governorship-2027-rivers-apc",
+    "role": "candidate",
+    "name": "Chinda Kingsley Ogundu",
+    "photo": "/images/candidates/chinda-kingsley-ogundu.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/10/18/kingsley-chindas-politics-of-conviction/"
+  },
+  {
+    "id": "governorship-2027-rivers-ndc",
+    "role": "candidate",
+    "name": "Lilu-Briggs Dumo Owukori",
+    "photo": "/images/candidates/lilu-briggs-dumo-owukori.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/11/29/dumo-lulu-briggs-political-influence-soars-higher/"
+  },
+  {
+    "id": "governorship-2027-rivers-pdp",
+    "role": "candidate",
+    "name": "Ejekwu Samuel Soni",
+    "photo": "/images/candidates/ejekwu-samuel-soni.jpg",
+    "credit": "The Source",
+    "source": "https://thesourceng.com/wikes-camp-produces-rivers-state-pdp-governorship-candidate/"
+  },
+  {
+    "id": "governorship-2027-sokoto-adc",
+    "role": "candidate",
+    "name": "Manir Muhammad Dan'iya",
+    "photo": "/images/candidates/manir-muhammad-dan-iya.jpg",
+    "credit": "Wikimedia Commons (CC0, Gwanki)",
+    "source": "https://commons.wikimedia.org/wiki/File:Mannir_Muhammad_Daniya.jpg"
+  },
+  {
+    "id": "governorship-2027-sokoto-apc",
+    "role": "candidate",
+    "name": "Aliyu Ahmed Sokoto",
+    "photo": "/images/candidates/aliyu-ahmed-sokoto.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/aliyu-ahmed-sokoto/"
+  },
+  {
+    "id": "governorship-2027-taraba-adc",
+    "role": "candidate",
+    "name": "Abubakar Umar Tutare",
+    "photo": "/images/candidates/abubakar-umar-tutare.jpg",
+    "credit": "ThisDay",
+    "source": "https://www.thisdaylive.com/2026/11/07/taraba-2027-can-bwacha-tutare-others-dislodge-kefas/"
+  },
+  {
+    "id": "governorship-2027-taraba-apc",
+    "role": "candidate",
+    "name": "Kefas Agbu",
+    "photo": "/images/candidates/kefas-agbu.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/kefas-agbu/"
+  },
+  {
+    "id": "governorship-2027-taraba-pdp",
+    "role": "candidate",
+    "name": "Bwacha Emmanuel",
+    "photo": "/images/candidates/bwacha-emmanuel.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/gov_candidates/bwacha-emmanuel/"
+  },
+  {
+    "id": "governorship-2027-yobe-adc",
+    "role": "candidate",
+    "name": "Kassim Gaidam",
+    "photo": "/images/candidates/kassim-gaidam.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/yobe-adc-adopts-kassim-gana-gaidam-as-consensus-guber-candidate/"
+  },
+  {
+    "id": "governorship-2027-yobe-apc",
+    "role": "candidate",
+    "name": "Wali Baba Mallam",
+    "photo": "/images/candidates/wali-baba-mallam.jpg",
+    "credit": "Legit.ng",
+    "source": "https://www.legit.ng/politics/1711293-2027-elections-ssg-wins-apc-governorship-ticket/"
+  },
+  {
+    "id": "governorship-2027-zamfara-adc",
+    "role": "candidate",
+    "name": "Shinkafi Bilyaminu Yusuf",
+    "photo": "/images/candidates/shinkafi-bilyaminu-yusuf.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/zamfara-adc-guber-candidate-reshuffles-campaign-council/"
+  },
+  {
+    "id": "governorship-2027-zamfara-lp",
+    "role": "runningMate",
+    "name": "Sani Mailafiya Asmau",
+    "photo": "/images/candidates/sani-mailafiya-asmau.jpg",
+    "credit": "Channels TV",
+    "source": "https://www.channelstv.com/2026/11/15/2027-zamfara-dep-gov-candidate-pledges-support-for-women-children/"
+  },
+  {
+    "id": "governorship-2027-zamfara-ndc",
+    "role": "candidate",
+    "name": "Marafa Kabiru Garba",
+    "photo": "/images/candidates/marafa-kabiru-garba.jpg",
+    "credit": "Blueprint",
+    "source": "https://blueprint.ng/zamfara-2027-is-marafa-the-man-for-the-job/"
+  },
+  {
+    "id": "governorship-2027-zamfara-pdp",
+    "role": "candidate",
+    "name": "Shehu-Gusau Ibrahim",
+    "photo": "/images/candidates/shehu-gusau-ibrahim.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/ive-not-withdrawn-from-governorship-race-gusau/"
+  },
+  {
+    "id": "presidential-2027-aa",
+    "role": "candidate",
+    "name": "Rufai Adekunle Omo-Aje",
+    "photo": "/images/candidates/rufai-adekunle-omo-aje.jpg",
+    "credit": "Zikoko (photo: The Sun)",
+    "source": "https://www.zikoko.com/citizen/meet-the-18-nigerians-who-want-to-be-president/"
+  },
+  {
+    "id": "presidential-2027-adp",
+    "role": "candidate",
+    "name": "Aliyu Abbas-Bin",
+    "photo": "/images/candidates/aliyu-abbas-bin.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/abbas-bin-aliyu-2027/"
+  },
+  {
+    "id": "presidential-2027-apm",
+    "role": "candidate",
+    "name": "Oluseyi Abiodun Makinde",
+    "photo": "/images/candidates/oluseyi-abiodun-makinde.jpg",
+    "credit": "Wikimedia Commons (CC BY-SA 4.0, Oduola Matthew)",
+    "source": "https://commons.wikimedia.org/wiki/File:Oluseyi_Makinde_(3x4_crop).png"
+  },
+  {
+    "id": "presidential-2027-apm",
+    "role": "runningMate",
+    "name": "Musa Lawal Daura",
+    "photo": "/images/candidates/musa-lawal-daura.jpg",
+    "credit": "Daily Trust",
+    "source": "https://dailytrust.com/how-lawal-daura-emerged-apm-vice-presidential-candidate/"
+  },
+  {
+    "id": "presidential-2027-app",
+    "role": "candidate",
+    "name": "Kabiru Yusuf",
+    "photo": "/images/candidates/kabiru-yusuf.jpg",
+    "credit": "Zikoko (photo: Nairametrics)",
+    "source": "https://www.zikoko.com/citizen/meet-the-18-nigerians-who-want-to-be-president/"
+  },
+  {
+    "id": "presidential-2027-bp",
+    "role": "candidate",
+    "name": "Sunday Adenuga",
+    "photo": "/images/candidates/sunday-adenuga.jpg",
+    "credit": "News Central",
+    "source": "https://newscentraltv.com/2027-election-profiles-of-nigerian-presidential-hopefuls/"
+  },
+  {
+    "id": "presidential-2027-dla",
+    "role": "candidate",
+    "name": "Moses Olusoji Adebisi",
+    "photo": "/images/candidates/moses-olusoji-adebisi.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/moses-adebisi-2027/"
+  },
+  {
+    "id": "presidential-2027-lp",
+    "role": "candidate",
+    "name": "Sunday Chibuzo Okereke",
+    "photo": "/images/candidates/sunday-chibuzo-okereke.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/okereke-sunday-chibuzor-2027/"
+  },
+  {
+    "id": "presidential-2027-lp",
+    "role": "runningMate",
+    "name": "Hajja Bintu Konto",
+    "photo": "/images/candidates/hajja-bintu-konto.jpg",
+    "credit": "The Sun",
+    "source": "https://thesun.ng/lp-2027-candidate-says-running-mate-chosen-in-nigerias-interest/"
+  },
+  {
+    "id": "presidential-2027-ndp",
+    "role": "candidate",
+    "name": "Ada Elizabeth Fredrick Okwori",
+    "photo": "/images/candidates/ada-elizabeth-fredrick-okwori.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/okwori-ada-elizabeth-fredrick-2027/"
+  },
+  {
+    "id": "presidential-2027-nrm",
+    "role": "candidate",
+    "name": "Nkem Esther Okereke",
+    "photo": "/images/candidates/nkem-esther-okereke.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/okereke-nkem-esther-2027/"
+  },
+  {
+    "id": "presidential-2027-pdp",
+    "role": "candidate",
+    "name": "Sandy Ojang Onor",
+    "photo": "/images/candidates/sandy-ojang-onor.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/sandy-onor-2027/"
+  },
+  {
+    "id": "presidential-2027-prp",
+    "role": "candidate",
+    "name": "Donald Duke",
+    "photo": "/images/candidates/donald-duke.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/donald-duke-2027/"
+  },
+  {
+    "id": "presidential-2027-sdp",
+    "role": "runningMate",
+    "name": "Usman Muhammed Bugaje",
+    "photo": "/images/candidates/usman-muhammed-bugaje.jpg",
+    "credit": "TheNigeriaLawyer",
+    "source": "https://thenigerialawyer.com/apc-fears-defeat-in-2027-sdps-bugaje-accuses-ruling-party-of-sabotaging-opposition-insists-adebayo-remains-presidential-candidate/"
+  },
+  {
+    "id": "presidential-2027-ypp",
+    "role": "candidate",
+    "name": "Peter Ada Agada",
+    "photo": "/images/candidates/peter-ada-agada.jpg",
+    "credit": "Zikoko (photo: Nairametrics)",
+    "source": "https://www.zikoko.com/citizen/meet-the-18-nigerians-who-want-to-be-president/"
+  },
+  {
+    "id": "presidential-2027-zlp",
+    "role": "candidate",
+    "name": "Daniel Daberechukwu Nwanyanwu",
+    "photo": "/images/candidates/daniel-daberechukwu-nwanyanwu.jpg",
+    "credit": "CivicHive",
+    "source": "https://elections.civichive.org/candidates/nwanyanwu-daniel-daberechukwu-2027/"
+  }
+]
