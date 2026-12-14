@@ -61,8 +61,7 @@ function SelectContent({
         )}
         {...props}
       >
-        {/* data-lenis-prevent: Lenis smooth-scroll otherwise swallows wheel events, so the list wouldn't scroll. */}
-        <SelectPrimitive.Viewport data-lenis-prevent className="scroll-my-2 p-2 pr-1">{children}</SelectPrimitive.Viewport>
+        <SelectPrimitive.Viewport className="scroll-my-2 p-2 pr-1">{children}</SelectPrimitive.Viewport>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   )
