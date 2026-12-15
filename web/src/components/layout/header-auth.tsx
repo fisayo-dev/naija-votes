@@ -36,6 +36,15 @@ export async function HeaderAuth() {
   );
 }
 
+/** "Log in" row for the mobile menu, where the header hides that button. */
+export async function MobileNavAuth() {
+  const user = await getCurrentUser().catch(() => null);
+  if (user) return null;
+  return (
+    <Link href="/login">Log in</Link>
+  );
+}
+
 export function HeaderAuthFallback() {
   return <div className="h-10 w-[84px] rounded-full bg-muted" aria-hidden />;
 }

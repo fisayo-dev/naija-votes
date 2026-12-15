@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
@@ -25,8 +26,11 @@ export async function getSessionToken() {
   return (await cookies()).get(COOKIE)?.value ?? null;
 }
 
-/** Current user, or null. Reads cookies, so render it inside <Suspense>. */
-export async function getCurrentUser(): Promise<User | null> {
+/**
+ * Current user, or null. Reads cookies, so render it inside <Suspense>.
+ * Cached per request: the header and mobile menu both ask without a second API call.
+ */
+export const getCurrentUser = cache(async (): Promise<User | null> => {
   const token = await getSessionToken();
   if (!token) return null;
   try {
@@ -36,7 +40,7 @@ export async function getCurrentUser(): Promise<User | null> {
     if (e instanceof ApiError && e.status === 401) return null;
     throw e;
   }
-}
+});
 
 export async function requireUser(next: string): Promise<{ user: User; token: string }> {
   const token = await getSessionToken();

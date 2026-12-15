@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { HeaderAuth, HeaderAuthFallback } from "@/components/layout/header-auth";
+import { HeaderAuth, HeaderAuthFallback, MobileNavAuth } from "@/components/layout/header-auth";
 import { siteConfig } from "@/configs/site";
 
 export function SiteHeader() {
@@ -27,7 +27,11 @@ export function SiteHeader() {
           <Suspense fallback={<HeaderAuthFallback />}>
             <HeaderAuth />
           </Suspense>
-          <MobileNav />
+          <MobileNav>
+            <Suspense fallback={null}>
+              <MobileNavAuth />
+            </Suspense>
+          </MobileNav>
         </div>
       </div>
     </header>
