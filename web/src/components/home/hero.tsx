@@ -26,7 +26,7 @@ export function Hero() {
             <NigeriaFlag className="mb-10 h-16 w-24 animate-in fade-in slide-in-from-bottom-3 duration-700 ease-out sm:h-[4.5rem] sm:w-28" />
             <HeroHeadline lines={["Vote in 2027", "before 2027."]} accent="2027." />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-              Scan your voter&apos;s card, pick your president and governor, and watch the count move live.
+              Pick your president and governor, and watch the count move live.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <FingerprintButton href="/vote">Cast your vote</FingerprintButton>
