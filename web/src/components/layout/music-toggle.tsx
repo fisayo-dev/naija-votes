@@ -37,7 +37,13 @@ export function MusicToggle() {
 
   const play = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || !audio.paused) return;
+    if (!audio) return;
+    if (!audio.paused) {
+      // Still fading out from a pause: turn it back up instead.
+      setPlaying(true);
+      fadeTo(MUSIC_VOLUME);
+      return;
+    }
     audio.volume = 0;
     audio
       .play()
