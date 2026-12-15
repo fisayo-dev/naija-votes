@@ -17,6 +17,7 @@ import {
   Loading03Icon,
   Menu01Icon,
   Moon02Icon,
+  MusicNote03Icon,
   NewTwitterIcon,
   Search01Icon,
   Share08Icon,
@@ -24,6 +25,7 @@ import {
   Tick02Icon,
   ViewIcon,
   ViewOffSlashIcon,
+  VolumeOffIcon,
 } from "@hugeicons/core-free-icons";
 
 type IconProps = Omit<HugeiconsIconProps, "icon">;
@@ -57,6 +59,8 @@ export const LinkIcon = make(Link01Icon, "LinkIcon");
 export const Loader = make(Loading03Icon, "Loader");
 export const Menu = make(Menu01Icon, "Menu");
 export const Moon = make(Moon02Icon, "Moon");
+export const MusicNote = make(MusicNote03Icon, "MusicNote");
+export const VolumeOff = make(VolumeOffIcon, "VolumeOff");
 export const XLogo = make(NewTwitterIcon, "XLogo");
 export const Search = make(Search01Icon, "Search");
 export const Share = make(Share08Icon, "Share");
