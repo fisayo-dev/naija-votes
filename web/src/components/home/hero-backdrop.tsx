@@ -9,8 +9,10 @@ const STATES = Object.entries(NIGERIA_STATE_PATHS) as [NigeriaMapState, (typeof 
  * highlight and its label stay clear of the headline. The `state-spotlight` keyframes in globals.css
  * are timed for exactly this many states.
  */
-const SPOTLIGHT: NigeriaMapState[] = ["Lagos", "Kano", "Borno", "Rivers", "Sokoto", "Cross River", "Oyo", "Adamawa"];
+const SPOTLIGHT: NigeriaMapState[] = ["Lagos", "Borno", "Rivers", "Sokoto", "Cross River", "Adamawa", "Oyo", "Kebbi"];
 const STEP = 3;
+/** Map units to drop a label by, where the state's centre sits under a portrait. */
+const LABEL_NUDGE: Partial<Record<NigeriaMapState, number>> = { Sokoto: 42 };
 
 /**
  * The map of Nigeria behind the hero: every state drawn in faint dots with its border, the country
@@ -23,28 +25,32 @@ export function HeroBackdrop({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden",
-        "[mask-image:radial-gradient(ellipse_50%_46%_at_50%_47%,rgba(0,0,0,0.3)_35%,#000_95%)]",
+        "pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden [container-type:size]",
         className,
       )}
     >
       <div
-        className="relative w-[118%] shrink-0 animate-in fade-in duration-1000 sm:h-[94%] sm:w-auto"
-        style={{ aspectRatio: `${w + 8} / ${h + 8}` }}
+        className="relative shrink-0 animate-in fade-in duration-1000"
+        // As big as fits: nearly the full width on phones, nearly the full height on wide screens.
+        style={{ aspectRatio: `${w + 8} / ${h + 8}`, width: `min(96cqw, ${((94 * (w + 8)) / (h + 8)).toFixed(2)}cqh)` }}
       >
-        <svg viewBox={`-4 -4 ${w + 8} ${h + 8}`} className="absolute inset-0 size-full overflow-visible">
+        {/* The map fades back behind the copy; the labels below stay outside the fade so they read. */}
+        <svg
+          viewBox={`-4 -4 ${w + 8} ${h + 8}`}
+          className="absolute inset-0 size-full overflow-visible [mask-image:radial-gradient(ellipse_46%_40%_at_50%_50%,rgba(0,0,0,0.35)_45%,#000_100%)]"
+        >
           <defs>
             <pattern id="ng-map-dots" width="7" height="7" patternUnits="userSpaceOnUse">
-              <circle cx="3.5" cy="3.5" r="1.05" fill="currentColor" />
+              <circle cx="3.5" cy="3.5" r="0.95" fill="currentColor" fillOpacity="0.55" />
             </pattern>
           </defs>
 
-          <g className="text-foreground/[0.13] dark:text-foreground/[0.1]">
+          <g className="text-foreground/[0.16] dark:text-foreground/[0.13]">
             {STATES.map(([name, s]) => (
-              <path key={name} d={s.d} fill="url(#ng-map-dots)" stroke="currentColor" strokeOpacity="0.8" strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <path key={name} d={s.d} fill="url(#ng-map-dots)" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             ))}
-            <path d={outline} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </g>
+          <path d={outline} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="text-foreground/25 dark:text-foreground/20" />
 
           <g className="text-primary">
             {SPOTLIGHT.map((name, i) => (
@@ -65,7 +71,8 @@ export function HeroBackdrop({ className }: { className?: string }) {
         </svg>
 
         {SPOTLIGHT.map((name, i) => {
-          const { x, y } = NIGERIA_STATE_PATHS[name];
+          const { x } = NIGERIA_STATE_PATHS[name];
+          const y = NIGERIA_STATE_PATHS[name].y + (LABEL_NUDGE[name] ?? 0);
           return (
             <span
               key={name}

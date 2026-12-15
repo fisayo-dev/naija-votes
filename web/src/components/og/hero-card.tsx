@@ -10,16 +10,16 @@ const C = { bg: "#0a0a0b", fg: "#f4f4f5", muted: "#9a9aa1", border: "#232326", p
 const SPOTS = [
   { x: 150, y: 215, d: 104 },
   { x: 1050, y: 225, d: 104 },
-  { x: 215, y: 445, d: 84 },
+  { x: 200, y: 430, d: 84 },
   { x: 985, y: 455, d: 84 },
-  { x: 330, y: 95, d: 66 },
+  { x: 316, y: 110, d: 66 },
   { x: 870, y: 90, d: 66 },
   { x: 360, y: 575, d: 58 },
   { x: 840, y: 578, d: 58 },
 ] as const;
 
 /** States lit on the home card: spread around the edge of the map, clear of the headline. */
-const HOME_HIGHLIGHT: NigeriaMapState[] = ["Lagos", "Kano", "Borno", "Rivers"];
+const HOME_HIGHLIGHT: NigeriaMapState[] = ["Lagos", "Sokoto", "Borno", "Rivers"];
 
 const initials = (name: string) => name.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
 
