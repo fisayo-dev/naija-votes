@@ -37,11 +37,11 @@ export function HeroBackdrop({ className }: { className?: string }) {
         {/* The map fades back behind the copy; the labels below stay outside the fade so they read. */}
         <svg
           viewBox={`-4 -4 ${w + 8} ${h + 8}`}
-          className="absolute inset-0 size-full overflow-visible [mask-image:radial-gradient(ellipse_46%_40%_at_50%_50%,rgba(0,0,0,0.35)_45%,#000_100%)]"
+          className="absolute inset-0 size-full overflow-visible [mask-image:radial-gradient(ellipse_46%_40%_at_50%_50%,rgba(0,0,0,0.2)_45%,#000_100%)]"
         >
           <defs>
             <pattern id="ng-map-dots" width="7" height="7" patternUnits="userSpaceOnUse">
-              <circle cx="3.5" cy="3.5" r="0.95" fill="currentColor" fillOpacity="0.55" />
+              <circle cx="3.5" cy="3.5" r="0.85" fill="currentColor" fillOpacity="0.3" />
             </pattern>
           </defs>
 
@@ -58,7 +58,7 @@ export function HeroBackdrop({ className }: { className?: string }) {
                 key={name}
                 d={NIGERIA_STATE_PATHS[name].d}
                 fill="currentColor"
-                fillOpacity="0.16"
+                fillOpacity="0.1"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
