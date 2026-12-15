@@ -25,7 +25,7 @@ export function ShareVoteDialog({
   const [copied, setCopied] = useState(false);
   const path = `/share/${electionId}/${candidateId}`;
   const url = typeof window === "undefined" ? path : `${window.location.origin}${path}`;
-  const text = `I just voted for ${candidateName} in the ${race.toLowerCase()} on NaijaVotes. Verify with your voter's card and cast yours:`;
+  const text = `I just voted for ${candidateName} in the ${race.toLowerCase()} on NaijaVotes. Do a test verification and cast yours:`;
   const xHref = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 
   async function copy() {

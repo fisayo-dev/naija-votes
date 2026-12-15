@@ -6,7 +6,7 @@ import type { AuthUser } from "../types/user.js";
 
 export const voteService = {
   async cast(user: AuthUser, electionId: string, candidateId: string) {
-    if (!user.verifiedAt) throw forbidden("Verify your voter's card before you vote.");
+    if (!user.verifiedAt) throw forbidden("Do a test verification before you vote.");
 
     const [election, candidate] = await Promise.all([
       electionRepository.findById(electionId),

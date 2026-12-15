@@ -61,7 +61,7 @@ async function applyDecision(userId: string, decision: DiditDecision): Promise<O
   try {
     await userRepository.markVerified(userId, identityFingerprint(doc, decision.session_id));
   } catch (e) {
-    if (isUniqueViolation(e)) throw conflict("This voter's card is already linked to another account.");
+    if (isUniqueViolation(e)) throw conflict("This ID has already been used for a test verification on another account.");
     throw e;
   }
   return { status };

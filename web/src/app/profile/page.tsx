@@ -32,7 +32,7 @@ async function Profile() {
       </h1>
       <p className="mt-3 text-muted-foreground">{user.email}</p>
 
-      <h2 className="mt-14 text-xl font-medium tracking-tight">ID verification</h2>
+      <h2 className="mt-14 text-xl font-medium tracking-tight">Test verification</h2>
       <div className="mt-4 flex items-center gap-4 rounded-full border bg-card p-2.5 pr-6">
         {user.verified ? (
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -46,7 +46,7 @@ async function Profile() {
         <div className="min-w-0">
           <p className="font-medium">{user.verified ? "Verified" : "Not verified yet"}</p>
           <p className="text-sm text-muted-foreground">
-            {user.verified ? "Your voter's card checks out." : "Scan your voter's card or NIN slip to unlock your ballot."}
+            {user.verified ? "Your test verification passed." : "Do a test verification to unlock your ballot."}
           </p>
         </div>
       </div>

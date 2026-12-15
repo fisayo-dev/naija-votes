@@ -20,11 +20,11 @@ async function VoteSteps() {
   return (
     <ol className="mt-12">
       <Step n={1} title="Create your account" done />
-      <Step n={2} title="Scan your voter's card" done={user.verified} active={!user.verified}>
+      <Step n={2} title="Do a test verification" done={user.verified} active={!user.verified}>
         {!user.verified && (
           <div className="space-y-5">
             <p className="max-w-md leading-relaxed text-muted-foreground">
-              You&apos;ll take a photo of your voter&apos;s card or NIN slip, then a quick selfie. It takes about a minute.
+              This is a test run, not a real check of your voter&apos;s card. Didit runs it in sandbox mode and nothing is matched against INEC records. It takes about a minute.
             </p>
             <VerifyButton />
           </div>

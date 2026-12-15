@@ -27,10 +27,10 @@ async function Result({ searchParams }: { searchParams: PageProps<"/vote/verify"
   }
 
   const view = {
-    approved: { title: "You're verified", body: "Your card checks out." },
-    in_review: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
-    pending: { title: "Almost there", body: "Didit is still checking your card. This page will be ready to retry in a minute." },
-    declined: { title: "We couldn't verify you", body: outcome.reason ?? "The card or selfie didn't pass. Good light and a flat card usually fix it." },
+    approved: { title: "You're verified", body: "Your test verification passed." },
+    in_review: { title: "Almost there", body: "Didit is still checking your test verification. This page will be ready to retry in a minute." },
+    pending: { title: "Almost there", body: "Didit is still checking your test verification. This page will be ready to retry in a minute." },
+    declined: { title: "We couldn't verify you", body: outcome.reason ?? "The test verification didn't pass. Good light and a flat card usually fix it." },
   }[outcome.status];
 
   return (
@@ -57,7 +57,7 @@ export default function VerifyPage(props: PageProps<"/vote/verify">) {
         fallback={
           <div role="status" className="flex flex-col items-center gap-6">
             <Hourglass className="size-24 animate-hourglass-tilt text-primary" strokeWidth={1.4} />
-            <p className="text-lg text-muted-foreground">Checking your verification…</p>
+            <p className="text-lg text-muted-foreground">Checking your test verification…</p>
           </div>
         }
       >

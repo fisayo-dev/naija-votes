@@ -13,7 +13,7 @@ export default async function Image() {
     <HeroCard
       lines={["Vote in 2027", "before 2027."]}
       accent="2027."
-      sub="Scan your voter's card, pick your president and governor."
+      sub="Do a test verification, pick your president and governor."
       faces={faces}
     />,
     { ...size, fonts },

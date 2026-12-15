@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/elections/[id]">)
   const names = election.candidates.slice(0, 4).map((c) => `${c.candidate.name} (${c.party})`);
   const description =
     election.type === "presidential"
-      ? `Live mock poll for Nigeria's 2027 presidential election. ${election.candidates.length} tickets including ${names.join(", ")}. Verify with your voter's card and cast your vote.`
-      : `Live mock poll for the 2027 ${election.state} State governorship election. ${election.candidates.length} candidates on INEC's final list. Verify and cast your vote.`;
+      ? `Live mock poll for Nigeria's 2027 presidential election. ${election.candidates.length} tickets including ${names.join(", ")}. Do a test verification and cast your vote.`
+      : `Live mock poll for the 2027 ${election.state} State governorship election. ${election.candidates.length} candidates on INEC's final list. Do a test verification and cast your vote.`;
   return {
     title,
     description,

@@ -6,11 +6,11 @@ const faqs = [
     a: "No. NaijaVotes is a simulation of the 2027 general election. Nothing you do here is sent to INEC or counts toward any official result.",
   },
   {
-    q: "Why do I need to scan my voter's card?",
-    a: "To keep it to one person, one vote. We use Didit to check that your voter's card or national ID is genuine and that it's really you holding it. It also tells us your state, so you get the right governorship ballot.",
+    q: "Why do I need to do a test verification?",
+    a: "It's a test, not a real check of your voter's card. Didit runs in sandbox mode and nothing is matched against INEC records. It keeps the simulation to one person, one vote, and tells us your state, so you get the right governorship ballot.",
   },
   {
-    q: "What do you keep from my card?",
+    q: "What do you keep from the test verification?",
     a: "Your verification status, your state, and a one-way fingerprint of your VIN or ID number, so the same card can't be used twice. We don't store photos of your card or your face.",
   },
   {

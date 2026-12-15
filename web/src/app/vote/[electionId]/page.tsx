@@ -31,7 +31,7 @@ async function BallotGate({ params }: { params: PageProps<"/vote/[electionId]">[
       <>
         {title}
         <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
-          Scan your voter&apos;s card first. It takes about a minute, then you can come back and vote in this race.
+          Do a test verification first. It takes about a minute, then you can come back and vote in this race.
         </p>
         <div className="mt-10">
           <VerifyButton />

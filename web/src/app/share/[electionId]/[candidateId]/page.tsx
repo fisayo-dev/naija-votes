@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { election, candidate } = found;
   const path = sharePath(election.id, candidate.id);
   const title = `I voted for ${candidate.candidate.name}`;
-  const description = `${electionTitle(election)} 2027 on ${siteConfig.name}. Verify with your voter's card and cast yours.`;
+  const description = `${electionTitle(election)} 2027 on ${siteConfig.name}. Do a test verification and cast yours.`;
   const image = { url: `${path}/card`, width: 1200, height: 630, alt: title };
   return {
     title,
