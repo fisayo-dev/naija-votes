@@ -19,6 +19,7 @@ import {
   Moon02Icon,
   MusicNote03Icon,
   NewTwitterIcon,
+  Playlist01Icon,
   Search01Icon,
   Share08Icon,
   Sun03Icon,
@@ -62,6 +63,7 @@ export const Moon = make(Moon02Icon, "Moon");
 export const MusicNote = make(MusicNote03Icon, "MusicNote");
 export const VolumeOff = make(VolumeOffIcon, "VolumeOff");
 export const XLogo = make(NewTwitterIcon, "XLogo");
+export const PlaylistIcon = make(Playlist01Icon, "PlaylistIcon");
 export const Search = make(Search01Icon, "Search");
 export const Share = make(Share08Icon, "Share");
 export const Sun = make(Sun03Icon, "Sun");
