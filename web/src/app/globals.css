@@ -203,6 +203,13 @@
   animation: drift 6s ease-in-out infinite;
 }
 
+/* Hero map: one state lit at a time. Timed for 8 states (each holds ~1/8 of the cycle, then hands over). */
+@keyframes state-spotlight {
+  0% { opacity: 0; }
+  3%, 11% { opacity: 1; }
+  15%, 100% { opacity: 0; }
+}
+
 /* Gentle back-and-forth tilt for the "checking" hourglass. */
 @keyframes hourglass-tilt {
   0%, 100% { transform: rotate(-12deg); }

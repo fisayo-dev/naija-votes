@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders plain <img>. */
-import { OgFlag, OgStates } from "@/components/og/og-decor";
+import { OgFlag, OgNigeria } from "@/components/og/og-decor";
+import type { NigeriaMapState } from "@/configs/nigeria-map";
 import type { OgFace } from "@/types/og";
 
 /** Site tokens (dark theme), as hex for Satori. */
@@ -17,6 +18,9 @@ const SPOTS = [
   { x: 840, y: 578, d: 58 },
 ] as const;
 
+/** States lit on the home card: spread around the edge of the map, clear of the headline. */
+const HOME_HIGHLIGHT: NigeriaMapState[] = ["Lagos", "Kano", "Borno", "Rivers"];
+
 const initials = (name: string) => name.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("");
 
 function Sparkle({ x, y, size, color }: { x: number; y: number; size: number; color: string }) {
@@ -28,14 +32,28 @@ function Sparkle({ x, y, size, color }: { x: number; y: number; size: number; co
 }
 
 /**
- * Share card as a small version of the home hero: faint states, dashed orbits with
- * portraits on them, the flag, the light headline with a scribbled green accent,
- * and the two calls to action.
+ * Share card as a small version of the home hero: the map of Nigeria with a few states lit,
+ * dashed orbits with portraits on them, the flag, the light headline with a scribbled green
+ * accent, and the two calls to action.
  */
-export function HeroCard({ lines, accent, sub, faces }: { lines: string[]; accent?: string; sub: string; faces: OgFace[] }) {
+export function HeroCard({
+  lines,
+  accent,
+  sub,
+  faces,
+  highlight = HOME_HIGHLIGHT,
+}: {
+  lines: string[];
+  accent?: string;
+  sub: string;
+  faces: OgFace[];
+  highlight?: NigeriaMapState[];
+}) {
   return (
     <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", alignItems: "center", justifyContent: "center", background: C.bg, color: C.fg, fontFamily: "Aspekta" }}>
-      <OgStates />
+      <OgNigeria left={229} top={18} height={600} highlight={highlight} />
+      {/* Darken the middle of the map so the headline reads, like the hero's fade. */}
+      <div style={{ display: "flex", position: "absolute", left: 0, top: 0, width: "100%", height: "100%", backgroundImage: `radial-gradient(ellipse 34% 36% at 50% 52%, ${C.bg}d9 0%, ${C.bg}99 55%, ${C.bg}00 100%)` }} />
 
       <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
         <ellipse cx="600" cy="335" rx="500" ry="250" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" strokeDasharray="2 12" />

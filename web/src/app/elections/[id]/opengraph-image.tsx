@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { HeroCard } from "@/components/og/hero-card";
+import { isMapState } from "@/components/og/og-decor";
 import { OG_SIZE, ogFonts } from "@/lib/og";
 import { allElectionIds, getElection } from "@/services/elections";
 import { ogFaces } from "@/services/og";
@@ -23,7 +24,13 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const count = election?.candidates.length ?? 0;
 
   return new ImageResponse(
-    <HeroCard lines={lines} accent={accent} sub={`${count} candidates · live results · cast yours before 2027`} faces={faces} />,
+    <HeroCard
+      lines={lines}
+      accent={accent}
+      sub={`${count} candidates · live results · cast yours before 2027`}
+      faces={faces}
+      highlight={!isPres && isMapState(election?.state) ? [election.state] : undefined}
+    />,
     { ...size, fonts },
   );
 }
