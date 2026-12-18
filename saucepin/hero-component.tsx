@@ -11,14 +11,27 @@
  *  1. A map of Nigeria: every state in faint dots with its border, a stronger country outline, and
  *     8 edge states lighting up green with their name, one every 3s. It fades back behind the copy.
  *  2. Dashed orbit rings, sparkles, a ballot tick and a curly arrow.
- *  3. Eight round portraits drifting around the edges.
+ *  3. Eight round portraits drifting around the edges: drawn SVG avatars, or photos when given.
  *  4. A waving flag, a headline that rises line by line with a scribble under the accent word,
  *     a subtitle and two pill buttons.
  * All motion stops for people who ask for reduced motion.
  */
 import { useState, type CSSProperties, type ReactNode } from "react";
 
-export type HeroPerson = { name: string; photo?: string | null };
+/** How a drawn SVG avatar looks. Anything left out is picked from the person's name. */
+export type AvatarLook = {
+  bg?: string;
+  skin?: string;
+  hair?: string;
+  outfit?: string;
+  /** "suit" draws a jacket, shirt and tie; "kaftan" a plain neckline. */
+  style?: "suit" | "kaftan";
+  hat?: { kind: "fila" | "kufi"; color: string; band?: string } | null;
+  glasses?: boolean;
+  beard?: string | null;
+};
+
+export type HeroPerson = { name: string; photo?: string | null; avatar?: AvatarLook };
 
 export type HeroComponentProps = {
   /** Headline, one entry per line. */
@@ -28,7 +41,7 @@ export type HeroComponentProps = {
   subtitle?: ReactNode;
   primaryCta?: { label: string; href: string } | null;
   secondaryCta?: { label: string; href: string } | null;
-  /** Up to 8 faces placed around the edges. Without a photo (or if it fails to load), initials. */
+  /** Up to 8 faces placed around the edges. Without a photo (or if it fails to load), a drawn SVG avatar. */
   people?: HeroPerson[];
   /** States that take turns lighting up on the map (names as in NIGERIA_STATE_PATHS). */
   spotlight?: NigeriaMapState[];
@@ -50,15 +63,16 @@ const THEME = {
   hover: "oklch(0.95 0.015 150)",
 };
 
+/** Drawn avatars, so the hero needs no image files. Pass `photo` to use real pictures instead. */
 const DEFAULT_PEOPLE: HeroPerson[] = [
-  { name: "Bola Ahmed Tinubu", photo: "/images/candidates/bola-ahmed-tinubu.jpg" },
-  { name: "Peter Gregory Obi", photo: "/images/candidates/peter-gregory-obi.jpg" },
-  { name: "Atiku Abubakar", photo: "/images/candidates/atiku-abubakar.jpg" },
-  { name: "Rabiu Musa Kwankwaso", photo: "/images/candidates/rabiu-musa-kwankwaso.jpg" },
-  { name: "Omoyele Sowore", photo: "/images/candidates/omoyele-sowore.jpg" },
-  { name: "Oluseyi Abiodun Makinde", photo: "/images/candidates/oluseyi-abiodun-makinde.jpg" },
-  { name: "Kashim Shettima", photo: "/images/candidates/kashim-shettima.jpg" },
-  { name: "Chibuike Rotimi Amaechi", photo: "/images/candidates/chibuike-rotimi-amaechi.jpg" },
+  { name: "Bola Ahmed Tinubu", avatar: { bg: "#e4efe7", skin: "#8a5a3c", outfit: "#dbe7f2", hat: { kind: "fila", color: "#7a2a3a" }, glasses: true } },
+  { name: "Peter Gregory Obi", avatar: { bg: "#1f2622", skin: "#6b4430", hair: "#1c1a19", outfit: "#f5f5f2", glasses: true } },
+  { name: "Atiku Abubakar", avatar: { bg: "#e6edf6", skin: "#7a4e35", hair: "#b9b4ad", outfit: "#2a3b5e", style: "suit" } },
+  { name: "Rabiu Musa Kwankwaso", avatar: { bg: "#f3ebe2", skin: "#7d5236", outfit: "#f6f6f3", hat: { kind: "kufi", color: "#c8302e", band: "#f4f4f2" } } },
+  { name: "Omoyele Sowore", avatar: { bg: "#e5eee8", skin: "#5e3b28", hair: "#1c1a19", outfit: "#e6e0d4", beard: "#2a2422" } },
+  { name: "Oluseyi Abiodun Makinde", avatar: { bg: "#e4ebf5", skin: "#6e4630", outfit: "#f2f2ef", hat: { kind: "fila", color: "#2a5aa8" } } },
+  { name: "Kashim Shettima", avatar: { bg: "#e8eee6", skin: "#7a4f34", outfit: "#e9e9e4", hat: { kind: "kufi", color: "#3d4b40", band: "#c9a54a" }, glasses: true, beard: "#9a948c" } },
+  { name: "Chibuike Rotimi Amaechi", avatar: { bg: "#efe6dc", skin: "#6a432e", hair: "#1c1a19", outfit: "#2b2f36", style: "suit" } },
 ];
 
 /** Kept to the edges of the map so the highlight and its label stay clear of the headline. */
@@ -105,8 +119,83 @@ const POWER2_IN_OUT = "cubic-bezier(0.45, 0, 0.55, 1)";
 /** `color` at `pct`% opacity. */
 const alpha = (color: string, pct: number) => `color-mix(in oklab, ${color} ${pct}%, transparent)`;
 
-const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+const SKINS = ["#5e3b28", "#6b4430", "#7a4e35", "#8a5a3c", "#9b6a48"];
+const OUTFITS = ["#f4f4f1", "#dbe7f2", "#2a3b5e", "#2b2f36", "#e6e0d4", "#0f6b45"];
+const BGS = ["#e4efe7", "#e6edf6", "#f3ebe2", "#efe6dc", "#e8eee6"];
+
+/** A stable look picked from the name, for people passed without `avatar`. */
+function lookFor(name: string, look: AvatarLook = {}): Required<Omit<AvatarLook, "hat" | "beard">> & Pick<AvatarLook, "hat" | "beard"> {
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const outfit = look.outfit ?? OUTFITS[h % OUTFITS.length]!;
+  return {
+    bg: look.bg ?? BGS[(h >> 3) % BGS.length]!,
+    skin: look.skin ?? SKINS[(h >> 6) % SKINS.length]!,
+    hair: look.hair ?? "#1c1a19",
+    outfit,
+    style: look.style ?? (outfit === "#2a3b5e" || outfit === "#2b2f36" ? "suit" : "kaftan"),
+    hat: look.hat ?? null,
+    glasses: look.glasses ?? false,
+    beard: look.beard ?? null,
+  };
+}
+
+/** A friendly head-and-shoulders portrait drawn in SVG, on a 64×64 canvas, framed close like a headshot. */
+function Avatar({ name, look }: { name: string; look?: AvatarLook }) {
+  const a = lookFor(name, look);
+  const ink = "#1f1a17";
+  return (
+    <svg viewBox="8 7 48 48" role="img" aria-label={name} className="absolute inset-0 size-full">
+      <rect width="64" height="64" fill={a.bg} />
+      {/* Shoulders */}
+      <path d="M6 64c0-13.5 11.5-21.5 26-21.5S58 50.5 58 64Z" fill={a.outfit} />
+      {a.style === "suit" ? (
+        <>
+          <path d="M26 43.5L32 56l6-12.5Z" fill="#f5f5f2" />
+          <path d="M31 46h2l1.4 8L32 57.5 29.6 54Z" fill="#9b2c2c" />
+          <path d="M26 43.5L32 56l-8-4Zm12 0L32 56l8-4Z" fill="#000" fillOpacity="0.18" />
+        </>
+      ) : (
+        <path d="M26.5 43.5q5.5 6 11 0" fill="none" stroke="#000" strokeOpacity="0.15" strokeWidth="1.4" strokeLinecap="round" />
+      )}
+      {/* Neck, ears, head */}
+      <path d="M27.5 35h9v9.5q-4.5 3-9 0Z" fill={a.skin} />
+      <path d="M27.5 39q4.5 3 9 0v-3h-9Z" fill="#000" fillOpacity="0.15" />
+      <circle cx="20.8" cy="28.5" r="2.4" fill={a.skin} />
+      <circle cx="43.2" cy="28.5" r="2.4" fill={a.skin} />
+      <ellipse cx="32" cy="27.5" rx="11" ry="12.5" fill={a.skin} />
+      {/* Hair, under any hat */}
+      {!a.hat && <path d="M21 26c-.6-9 4.6-14 11-14s11.6 5 11 14c-1.6-4.6-5.6-7.2-11-7.2S22.6 21.4 21 26Z" fill={a.hair} />}
+      {a.beard && <path d="M21.4 29c.6 8.4 4.8 12.6 10.6 12.6S42 37.4 42.6 29c-1.6 4.6-5 6.6-10.6 6.6S23 33.6 21.4 29Z" fill={a.beard} />}
+      {/* Face */}
+      <circle cx="27.6" cy="28.4" r="1.15" fill={ink} />
+      <circle cx="36.4" cy="28.4" r="1.15" fill={ink} />
+      <path d="M28.8 34.3q3.2 2.2 6.4 0" fill="none" stroke={ink} strokeWidth="1.1" strokeLinecap="round" />
+      {a.glasses && (
+        <g fill="#fff" fillOpacity="0.18" stroke={ink} strokeWidth="0.9">
+          <circle cx="27.6" cy="28.4" r="3.3" />
+          <circle cx="36.4" cy="28.4" r="3.3" />
+          <path d="M30.9 28.2h2.2" fill="none" />
+        </g>
+      )}
+      {/* Headwear */}
+      {a.hat?.kind === "fila" && (
+        <>
+          <path d="M19.8 23.5C18.6 14.6 24.6 8.6 33 8.6c7.4 0 12.6 4.2 13.6 9.6l.8 4.4C40 19.6 28.6 19.6 19.8 23.5Z" fill={a.hat.color} />
+          <path d="M40.6 10c4.6.8 8.2 3.6 9.4 7.8l-4.2 1.6c-.6-3.8-2.6-7-5.2-9.4Z" fill={a.hat.color} />
+          <path d="M40.6 10c4.6.8 8.2 3.6 9.4 7.8l-4.2 1.6c-.6-3.8-2.6-7-5.2-9.4ZM19.8 23.5c8.8-3.9 20.2-3.9 27.6-.9" fill="none" stroke="#000" strokeOpacity="0.2" strokeWidth="0.9" />
+        </>
+      )}
+      {a.hat?.kind === "kufi" && (
+        <>
+          <path d="M20.6 22.6c0-7.6 5-12.2 11.4-12.2s11.4 4.6 11.4 12.2Z" fill={a.hat.color} />
+          <rect x="20.6" y="19.8" width="22.8" height="3.2" rx="1.6" fill={a.hat.band ?? a.hat.color} />
+          <path d="M26 14.5l2 2.6 2-2.6 2 2.6 2-2.6 2 2.6 2-2.6" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="0.8" strokeLinejoin="round" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 function Sparkle({ className, color }: { className: string; color: string }) {
   return (
@@ -221,12 +310,12 @@ function Doodles({ t }: { t: typeof THEME }) {
 function Portrait({ person, t }: { person: HeroPerson; t: typeof THEME }) {
   const [failed, setFailed] = useState(false);
   return (
-    <span className="relative flex size-full items-center justify-center overflow-hidden rounded-full font-semibold" style={{ background: t.primarySoft, color: t.primary }}>
+    <span className="relative block size-full overflow-hidden rounded-full" style={{ background: t.primarySoft }}>
       {person.photo && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element -- framework-free on purpose
         <img src={person.photo} alt={person.name} onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover object-top" />
       ) : (
-        <span aria-label={person.name}>{initials(person.name)}</span>
+        <Avatar name={person.name} look={person.avatar} />
       )}
     </span>
   );
@@ -331,7 +420,7 @@ export function HeroComponent({
 }: HeroComponentProps) {
   const t = { ...THEME, ...theme };
   return (
-    <section className={`hc-root relative isolate ${className}`} style={{ background: t.background, color: t.foreground }}>
+    <section className={`hc-root relative isolate w-full min-w-0 self-stretch overflow-hidden ${className}`} style={{ background: t.background, color: t.foreground }}>
       <style>{KEYFRAMES}</style>
       <MapBackdrop spotlight={spotlight} t={t} />
 
@@ -344,7 +433,7 @@ export function HeroComponent({
             return (
               <li key={person.name} className={`absolute ${spot.className}`} style={{ animation: `hc-pop 700ms ${EASE_OUT} ${0.5 + i * 0.08}s backwards` }}>
                 <div className="size-full" style={{ animation: "hc-drift 6s ease-in-out infinite", animationDelay: spot.delay }}>
-                  <div className="size-full rounded-full border p-[3px]" style={{ borderColor: alpha(t.primary, 40) }}>
+                  <div className="size-full rounded-full border p-[3px]" style={{ borderColor: alpha(t.primary, 40), background: t.background }}>
                     <Portrait person={person} t={t} />
                   </div>
                 </div>
